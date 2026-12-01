@@ -160,8 +160,9 @@
 	if(!hidden_uplink)
 		var/datum/mind/target_mind
 		var/list/backup_players = list()
+		var/target_role = target.saved_job_role || target.saved_job
 		for(var/datum/mind/player as anything in get_crewmember_minds())
-			if(player.assigned_role?.title == target.saved_job)
+			if(target_role && player.assigned_role?.title == target_role)
 				backup_players += player
 			if(player.name == target.saved_identification)
 				target_mind = player

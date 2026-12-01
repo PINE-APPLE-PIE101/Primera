@@ -2,6 +2,8 @@
 	abstract_type = /datum/job
 	/// The name of the job , used for preferences, bans and more. Make sure you know what you're doing before changing this.
 	var/title = "NOPE"
+	/// Allowed display-only titles. These are never registered as job identifiers.
+	var/list/alt_titles
 
 	/// The description of the job, used for preferences menu.
 	/// Keep it short and useful. Avoid in-jokes, these are for new players.
@@ -245,6 +247,10 @@
 	dna.species.pre_equip_species_outfit(equipping, src, visual_only)
 	equip_outfit_and_loadout(equipping.get_outfit(consistent), player_client?.prefs, visual_only)
 
+/// Returns a display title only if it is one of this job's supported alternatives.
+/datum/job/proc/get_alt_title(chosen_title)
+	return istext(chosen_title) && (chosen_title in alt_titles) ? chosen_title : null
+
 /datum/job/proc/announce_head(mob/living/carbon/human/human, channels) //tells the given channel that the given mob is the new department head. See communications.dm for valid channels.
 	if(human)
 		//timer because these should come after the captain announcement
@@ -418,10 +424,18 @@
 	if(!equipped_job)
 		equipped_job = SSjob.get_job(equipped.job)
 
+	var/job_title = equipped_job?.title || equipped.job
+	var/display_title = job_title
 	var/obj/item/card/id/card = equipped.wear_id
 
 	if(istype(card))
 		ADD_TRAIT(card, TRAIT_JOB_FIRST_ID_CARD, ROUNDSTART_TRAIT)
+		var/alt_title
+		if(equipped_job && equipped_job == equipped.mind?.assigned_role)
+			alt_title = equipped_job.get_alt_title(equipped.mind.assigned_job_title)
+		if(alt_title)
+			card.assignment = alt_title
+		display_title = card.assignment || card.get_trim_assignment() || job_title
 		shuffle_inplace(card.access) // Shuffle access list to make NTNet passkeys less predictable
 		card.registered_name = equipped.real_name
 
@@ -448,9 +462,8 @@
 		stack_trace("pda_slot was set but we couldn't find a PDA!")
 		return
 
-	pda.imprint_id(equipped.real_name, equipped_job?.title || equipped.job)
+	pda.imprint_id(equipped.real_name, display_title, job_title)
 	pda.update_ringtone(equipped_job?.job_tone)
-	pda.UpdateDisplay()
 
 	var/client/equipped_client = GLOB.directory[ckey(equipped.mind?.key)]
 
@@ -623,6 +636,8 @@
 			)
 	dna.update_dna_identity()
 	updateappearance()
+	if(!fully_randomize && !randomise_job_slot)
+		bind_tattoo_character(player_client.prefs, player_client.prefs.default_slot)
 	return TRUE
 
 /mob/living/silicon/ai/apply_prefs_job(client/player_client, datum/job/job)

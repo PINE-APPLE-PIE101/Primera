@@ -133,14 +133,18 @@ GLOBAL_LIST_EMPTY(security_officer_distribution)
 	// If there's a departmental sec trim to apply to the card, overwrite.
 	if(dep_trim)
 		var/obj/item/card/id/worn_id = spawning.get_idcard(hand_first = FALSE)
-		SSid_access.apply_trim_to_card(worn_id, dep_trim)
-		spawning.update_ID_card()
+		if(worn_id && SSid_access.apply_trim_to_card(worn_id, dep_trim))
+			var/alt_title
+			if(spawning.mind?.assigned_role == src)
+				alt_title = get_alt_title(spawning.mind.assigned_job_title)
+			if(alt_title)
+				worn_id.assignment = alt_title
+				worn_id.update_label()
+			spawning.update_ID_card()
 
-		// Update PDA to match new trim.
-		var/obj/item/modular_computer/pda/pda = spawning.get_item_by_slot(ITEM_SLOT_BELT)
-		var/assignment = worn_id.get_trim_assignment()
-		if(istype(pda) && !isnull(assignment))
-			pda.imprint_id(spawning.real_name, assignment)
+			var/obj/item/modular_computer/pda/pda = spawning.get_item_by_slot(ITEM_SLOT_BELT)
+			if(istype(pda) && (pda.saved_identification != spawning.real_name || pda.saved_job != worn_id.assignment || pda.saved_job_role != title))
+				pda.imprint_id(spawning.real_name, worn_id.assignment, title)
 
 	var/spawn_point = pick(LAZYACCESS(GLOB.department_security_spawns, department))
 

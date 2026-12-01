@@ -100,7 +100,7 @@ GLOBAL_LIST_INIT_TYPED(paper_replacements, /datum/paper_replacement, init_paper_
 		return "отсутствует"
 
 	var/mob/living/carbon/human/human_user = user
-	var/job = human_user.get_assignment(if_no_id = null, if_no_job = null) || human_user?.mind?.assigned_role?.title
+	var/job = human_user.get_assignment(if_no_id = null, if_no_job = null) || human_user.mind?.get_job_title()
 
 	return isnull(job) ? "отсутствует" : job_title_ru(job)
 
@@ -113,7 +113,7 @@ GLOBAL_LIST_INIT_TYPED(paper_replacements, /datum/paper_replacement, init_paper_
 		return "отсутствует"
 
 	var/mob/living/carbon/human/human_user = user
-	var/job = human_user.get_assignment(if_no_id = null, if_no_job = null) || human_user?.mind?.assigned_role?.title
+	var/job = human_user.get_assignment(if_no_id = null, if_no_job = null, resolve_role = TRUE) || human_user?.mind?.assigned_role?.title
 
 	var/datum/job/user_job = SSjob.get_job(job)
 	if(isnull(user_job))

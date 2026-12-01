@@ -22,6 +22,8 @@
 	var/model_select_icon = "nomod"
 	///Produces the icon for the borg and, if no special_light_key is set, the lights
 	var/cyborg_base_icon = "robot"
+	/// Sprite file selected for this chassis. Falls back to the robot's original icon.
+	var/cyborg_icon
 	///If we want specific lights, use this instead of copying lights in the dmi
 	var/special_light_key
 	///Holds all the usable modules (tools)
@@ -48,6 +50,8 @@
 	var/canDispose = FALSE
 	///The pixel offset of the hat. List of "north" "south" "east" "west" x, y offsets
 	var/list/hat_offset = list("north" = list(0, -3), "south" = list(0, -3), "east" = list(4, -3), "west" = list(-4, -3))
+	/// The stock hat offsets of this model, before a skin replaces them.
+	var/list/default_hat_offset
 	///The offsets of a person riding the borg of this model.
 	/// Format like list("north" = list(x, y, layer), ...)
 	/// Leave null to use defaults
@@ -57,6 +61,7 @@
 
 /obj/item/robot_model/Initialize(mapload)
 	. = ..()
+	default_hat_offset = hat_offset
 	robot = loc
 	if(!istype(robot))
 		stack_trace("Robot model ([src]) initialized outside of a robot at [AREACOORD(robot)]! \
@@ -240,6 +245,7 @@
 		return
 	cyborg.drop_all_held_items()
 	cyborg.model = new_model
+	cyborg.icon = new_model.cyborg_icon || initial(cyborg.icon)
 	cyborg.update_module_innate()
 	new_model.rebuild_modules()
 	cyborg.radio.recalculateChannels()
@@ -249,6 +255,7 @@
 	cyborg.diag_hud_set_borgcell()
 	cyborg.diag_hud_set_aishell()
 	log_silicon("CYBORG: [key_name(cyborg)] has transformed into the [new_model] model.")
+	new_model.offer_preset_skin_choice(forced)
 
 	if(transform)
 		INVOKE_ASYNC(new_model, PROC_REF(do_transform_animation))
@@ -260,29 +267,9 @@
 		robot.balloon_alert(robot, "can't transform right now!")
 		return FALSE
 	if(islist(borg_skins) && !forced)
-		var/mob/living/silicon/robot/cyborg = loc
-		var/list/reskin_icons = list()
-		for(var/skin in borg_skins)
-			var/list/details = borg_skins[skin]
-			reskin_icons[skin] = image(icon = details[SKIN_ICON] || 'icons/mob/silicon/robots.dmi', icon_state = details[SKIN_ICON_STATE])
-		var/borg_skin = show_radial_menu(cyborg, cyborg, reskin_icons, custom_check = CALLBACK(src, PROC_REF(check_menu), cyborg, old_model), radius = 38, require_near = TRUE)
-		if(!borg_skin)
+		var/skin = select_skin(old_model)
+		if(!apply_skin(skin))
 			return FALSE
-		var/list/details = borg_skins[borg_skin]
-		if(!isnull(details[SKIN_ICON_STATE]))
-			cyborg_base_icon = details[SKIN_ICON_STATE]
-		if(!isnull(details[SKIN_ICON]))
-			cyborg.icon = details[SKIN_ICON]
-		if(!isnull(details[SKIN_PIXEL_X]))
-			cyborg.base_pixel_x = details[SKIN_PIXEL_X]
-		if(!isnull(details[SKIN_PIXEL_Y]))
-			cyborg.base_pixel_z = details[SKIN_PIXEL_Y]
-		if(!isnull(details[SKIN_LIGHT_KEY]))
-			special_light_key = details[SKIN_LIGHT_KEY]
-		if(!isnull(details[SKIN_HAT_OFFSET]))
-			hat_offset = details[SKIN_HAT_OFFSET]
-		if(!isnull(details[SKIN_TRAITS]))
-			model_traits += details[SKIN_TRAITS]
 	for(var/i in old_model.added_modules)
 		added_modules += i
 		old_model.added_modules -= i
@@ -343,12 +330,13 @@
  *
  * Arguments:
  * * user The cyborg mob interacting with the menu
- * * old_model The old cyborg's model
+ * * old_model The model that must remain installed while choosing
+ * * player The client that opened the menu
  */
-/obj/item/robot_model/proc/check_menu(mob/living/silicon/robot/user, obj/item/robot_model/old_model)
-	if(!istype(user))
+/obj/item/robot_model/proc/check_menu(mob/living/silicon/robot/user, obj/item/robot_model/old_model, client/player)
+	if(QDELETED(src) || QDELETED(user) || QDELETED(old_model) || !player || user.client != player)
 		return FALSE
-	if(user.incapacitated)
+	if(user.incapacitated || HAS_TRAIT(user, TRAIT_NO_TRANSFORM))
 		return FALSE
 	if(user.model != old_model)
 		return FALSE
@@ -510,7 +498,6 @@
 	desc = "Trade speed and water for a clean floor."
 	button_icon = 'icons/mob/actions/actions_silicon.dmi'
 	button_icon_state = "activate_wash"
-	var/static/datum/callback/allow_buffer_activate
 	var/block_buffer_change	= FALSE
 	var/buffer_on = FALSE
 	///The bucket we draw water from
@@ -519,11 +506,6 @@
 	var/datum/looping_sound/wash/wash_audio
 	///Toggle cooldown to prevent sound spam
 	COOLDOWN_DECLARE(toggle_cooldown)
-
-/datum/action/toggle_buffer/New(Target)
-	if(!allow_buffer_activate)
-		allow_buffer_activate = CALLBACK(src, PROC_REF(allow_buffer_activate))
-	return ..()
 
 /datum/action/toggle_buffer/Destroy()
 	if(buffer_on)
@@ -573,7 +555,7 @@
 			var/z_offset = base_z + rand(-1, 1)
 			animate(pixel_w = w_offset, pixel_z = z_offset, time = 0.1 SECONDS)
 
-		if(!do_after(robot_owner, 4 SECONDS, interaction_key = "auto_wash_toggle", extra_checks = allow_buffer_activate))
+		if(!do_after(robot_owner, 4 SECONDS, interaction_key = "auto_wash_toggle", extra_checks = CALLBACK(src, PROC_REF(allow_buffer_activate))))
 			wash_audio.stop() // Coward
 			animate(robot_owner, pixel_w = base_w, pixel_z = base_z, time = 0.1 SECONDS)
 			return FALSE

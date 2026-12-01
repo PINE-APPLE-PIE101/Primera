@@ -94,6 +94,7 @@ export type Job = {
   donor_tier?: number;
   job_icon?: string;
   variant_titles?: string[];
+  alt_titles?: string[] | null;
 };
 
 export type Quirk = {
@@ -191,6 +192,7 @@ export type PreferencesMenuData = {
   job_bans?: string[];
   locked_donor_jobs?: Record<string, number>;
   donor_job_titles?: Record<string, string>;
+  alt_job_titles: Record<string, string>;
   job_days_left?: Record<string, number>;
   job_required_experience?: Record<
     string,

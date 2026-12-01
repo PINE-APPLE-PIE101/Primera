@@ -1,6 +1,5 @@
-#define BOND_FIRST_STAGE (22.5 SECONDS)
-#define BOND_SECOND_STAGE (BOND_FIRST_STAGE + 45 SECONDS)
-#define BOND_FULL_STAGE (BOND_SECOND_STAGE + 90 SECONDS)
+#define BOND_MEDITATION_DURATION (45 SECONDS)
+#define MEDITATION_AURA_HALF_PERIOD (1.2 SECONDS)
 
 /obj/item/dualsaber/legendary_saber
 	/// Mind that first meditated with this sword.
@@ -11,9 +10,10 @@
 	var/meditating = FALSE
 	/// Time of incoming damage during the active meditation.
 	var/meditation_damage_time
-	/// Last bond milestone addressed in prayer, so resuming a session does not repeat its verse.
-	var/last_prayer_milestone = 0
-	COOLDOWN_DECLARE(bond_rest)
+	/// Blade tint for the meditation outline when it differs from the sword's emitted light.
+	var/meditation_color
+	/// Number of Malice's verses already spoken, including earlier interrupted sessions.
+	var/prayer_verses_spoken = 0
 
 /// Checks the original wielding permissions and the individual bond, if established.
 /obj/item/dualsaber/legendary_saber/proc/has_legendary_bond_access(mob/living/user)
@@ -32,13 +32,9 @@
 		return FALSE
 	return get_legendary_bond() >= required_bond
 
-/// Converts earned time to bond percent with a different pace for each stage.
+/// Converts time spent meditating into a percentage of one full session.
 /obj/item/dualsaber/legendary_saber/proc/get_legendary_bond(elapsed = bond_meditation_time)
-	if(elapsed < BOND_FIRST_STAGE)
-		return FLOOR(25 * elapsed / BOND_FIRST_STAGE, 1)
-	if(elapsed < BOND_SECOND_STAGE)
-		return 25 + FLOOR(25 * (elapsed - BOND_FIRST_STAGE) / (BOND_SECOND_STAGE - BOND_FIRST_STAGE), 1)
-	return min(100, 50 + FLOOR(50 * (elapsed - BOND_SECOND_STAGE) / (BOND_FULL_STAGE - BOND_SECOND_STAGE), 1))
+	return clamp(FLOOR(100 * elapsed / BOND_MEDITATION_DURATION, 1), 0, 100)
 
 /obj/item/dualsaber/legendary_saber/examine(mob/user)
 	. = ..()
@@ -58,11 +54,8 @@
 		return CLICK_ACTION_BLOCKING
 	if(meditating)
 		return CLICK_ACTION_BLOCKING
-	if(bond_meditation_time >= BOND_FULL_STAGE)
+	if(get_legendary_bond() >= 100)
 		to_chat(user, span_notice("Узы с клинком уже достигли 100%."))
-		return CLICK_ACTION_BLOCKING
-	if(!COOLDOWN_FINISHED(src, bond_rest))
-		to_chat(user, span_notice("До следующей медитации: [CEILING(COOLDOWN_TIMELEFT(src, bond_rest) / (1 SECONDS), 1)] сек."))
 		return CLICK_ACTION_BLOCKING
 	INVOKE_ASYNC(src, PROC_REF(meditate), meditator)
 	return CLICK_ACTION_SUCCESS
@@ -71,32 +64,32 @@
 /obj/item/dualsaber/legendary_saber/proc/can_meditate(mob/living/user, turf/user_start, turf/sword_start)
 	return can_use_legendary_ability(user, require_wielded = FALSE) && isturf(loc) && isturf(user.loc) && loc == sword_start && user.loc == user_start && !HAS_TRAIT(src, TRAIT_WIELDED) && IsReachableBy(user)
 
-/// Saves partial time and enforces a rest between completed stages.
+/// A single session completes the bond. An interrupted session can be resumed.
 /obj/item/dualsaber/legendary_saber/proc/meditate(mob/living/user)
-	if(meditating || !COOLDOWN_FINISHED(src, bond_rest) || bond_meditation_time >= BOND_FULL_STAGE || !can_meditate(user, user?.loc, loc) || !user.mind)
+	var/starting_bond = get_legendary_bond()
+	if(meditating || starting_bond >= 100 || !can_meditate(user, user?.loc, loc) || !user.mind)
 		return
 	bonded_mind ||= WEAKREF(user.mind)
 	meditating = TRUE
 	meditation_damage_time = null
-	var/stage_end = BOND_FULL_STAGE
-	if(bond_meditation_time < BOND_FIRST_STAGE)
-		stage_end = BOND_FIRST_STAGE
-	else if(bond_meditation_time < BOND_SECOND_STAGE)
-		stage_end = BOND_SECOND_STAGE
 	var/start_time = world.time
-	var/remaining_time = stage_end - bond_meditation_time
-	var/datum/progressbar/bond_bar = new(user, 100, src, get_legendary_bond())
+	var/remaining_time = BOND_MEDITATION_DURATION - bond_meditation_time
+	var/datum/progressbar/bond_bar = new(user, 100, src, starting_bond)
 	var/datum/callback/validate = CALLBACK(src, PROC_REF(update_meditation), user, user.loc, loc, bond_bar, start_time, user.health)
 	RegisterSignal(user, COMSIG_MOB_AFTER_APPLY_DAMAGE, PROC_REF(on_meditation_damage))
+	var/aura_filter = "legendary_meditation_[REF(src)]"
+	var/aura_color = meditation_color || light_color
+	user.add_filter(aura_filter, 2, outline_filter(size = 1, color = aura_color))
+	animate(user.get_filter(aura_filter), color = "[aura_color]50", time = MEDITATION_AURA_HALF_PERIOD, easing = SINE_EASING, loop = INDEFINITE)
+	animate(color = aura_color, time = MEDITATION_AURA_HALF_PERIOD, easing = SINE_EASING)
 	to_chat(user, span_notice("Вы сосредотачиваетесь на клинке."))
 	if(type == /obj/item/dualsaber/legendary_saber)
 		if(ishuman(user) && user.body_position == STANDING_UP && !user.buckled)
 			user.face_atom(src)
-		if(stage_end > last_prayer_milestone)
-			last_prayer_milestone = stage_end
-			speak_malice_prayer(user, stage_end)
+		speak_malice_prayer(user, starting_bond)
 	var/completed = do_after(user, remaining_time, src, IGNORE_HELD_ITEM | IGNORE_SLOWDOWNS | DO_AFTER_CHECK_NEXT_MOVE, show_progress = FALSE, extra_checks = validate)
-	if(user)
+	if(!QDELETED(user))
+		user.remove_filter(aura_filter)
 		UnregisterSignal(user, COMSIG_MOB_AFTER_APPLY_DAMAGE)
 	qdel(bond_bar)
 	if(QDELETED(src))
@@ -106,30 +99,28 @@
 	bond_meditation_time += completed ? remaining_time : clamp(elapsed, 0, remaining_time - 1)
 	meditation_damage_time = null
 	meditating = FALSE
-	if(completed)
-		COOLDOWN_START(src, bond_rest, 30 SECONDS)
-		if(type == /obj/item/dualsaber/legendary_saber && !recall && user?.mind && bonded_mind.resolve() == user.mind)
-			recall = new(user.mind, src)
-			recall.Grant(user)
-			to_chat(user, span_notice("Теперь вы можете призвать Злобу, даже выпустив её из рук."))
+	if(completed && type == /obj/item/dualsaber/legendary_saber && !recall && user?.mind && bonded_mind.resolve() == user.mind)
+		recall = new(user.mind, src)
+		recall.Grant(user)
+		to_chat(user, span_notice("Теперь вы можете призвать Злобу, даже выпустив её из рук."))
 	if(!QDELETED(user))
 		var/bond_percent = get_legendary_bond()
-		to_chat(user, span_notice("[completed ? "Ступень медитации завершена." : "Медитация прервана."] Узы с клинком: [bond_percent]%."))
+		to_chat(user, span_notice("[completed ? "Медитация завершена." : "Медитация прервана."] Узы с клинком: [bond_percent]%."))
 
-/// Each stage addresses the anger sleeping in Malice, even when the wielder cannot speak aloud.
-/obj/item/dualsaber/legendary_saber/proc/speak_malice_prayer(mob/living/user, milestone)
+/// Speak each of Malice's verses once, even when the wielder cannot speak aloud.
+/obj/item/dualsaber/legendary_saber/proc/speak_malice_prayer(mob/living/user, bond_percent)
 	var/verse
-	switch(milestone)
-		if(BOND_FIRST_STAGE)
-			verse = "Злоба, ты помнишь руку, что тебя выковала. Запомни и мою. Я узнаю в тебе свой гнев. Он тоже умеет ждать."
-		if(BOND_SECOND_STAGE)
-			verse = "Я слышу твой гнев и в погасшем клинке. Ты рвёшься на волю. Тише, Злоба. Пока моя ладонь раскрыта, пусть твой кровавый свет спит в рукояти."
-		if(BOND_FULL_STAGE)
-			verse = "Когда нас разделят время и пустота, узнай мой голос, Злоба. Вернись в мою руку. Клянусь обуздать наш гнев. По моему слову вспыхни, по моему слову угасни."
-		else
-			return
+	if(!prayer_verses_spoken)
+		verse = "Злоба, ты помнишь руку, что тебя выковала. Запомни и мою. Я узнаю в тебе свой гнев. Он тоже умеет ждать."
+	else if(prayer_verses_spoken == 1 && bond_percent >= 25)
+		verse = "Я слышу твой гнев и в погасшем клинке. Ты рвёшься на волю. Тише, Злоба. Пока моя ладонь раскрыта, пусть твой кровавый свет спит в рукояти."
+	else if(prayer_verses_spoken == 2 && bond_percent >= 50)
+		verse = "Когда нас разделят время и пустота, узнай мой голос, Злоба. Вернись в мою руку. Клянусь обуздать наш гнев. По моему слову вспыхни, по моему слову угасни."
+	else
+		return
+	prayer_verses_spoken++
 	if(user.can_speak() && !HAS_TRAIT(user, TRAIT_SIGN_LANG))
-		user.whisper(verse)
+		INVOKE_ASYNC(user, TYPE_PROC_REF(/mob, whisper), verse)
 	else
 		to_chat(user, span_notice("Вы произносите про себя: «[verse]»"))
 
@@ -137,7 +128,10 @@
 /obj/item/dualsaber/legendary_saber/proc/update_meditation(mob/living/user, turf/user_start, turf/sword_start, datum/progressbar/bond_bar, start_time, start_health)
 	if(!isnull(meditation_damage_time) || !can_meditate(user, user_start, sword_start) || user.health < start_health)
 		return FALSE
-	bond_bar.update(get_legendary_bond(bond_meditation_time + world.time - start_time))
+	var/bond_percent = get_legendary_bond(bond_meditation_time + world.time - start_time)
+	bond_bar.update(bond_percent)
+	if(type == /obj/item/dualsaber/legendary_saber)
+		speak_malice_prayer(user, bond_percent)
 	return TRUE
 
 /// Interrupts meditation when the user takes damage.
@@ -197,13 +191,16 @@
 	var/required_bond
 	/// Prevents our pre-attack signal from canceling the sequence's own strike.
 	var/performing_strike = FALSE
+	/// Most sequences occupy the wielder's hands until their attacks finish.
+	var/locks_manual_attacks = TRUE
 
 /datum/status_effect/legendary_sword_sequence/on_apply(obj/item/dualsaber/legendary_saber/saber, required_bond)
 	src.saber = saber
 	src.required_bond = required_bond
 	if(!can_continue())
 		return FALSE
-	RegisterSignals(owner, list(COMSIG_USER_PRE_ITEM_ATTACK, COMSIG_USER_PRE_ITEM_ATTACK_SECONDARY), PROC_REF(block_manual_attack))
+	if(locks_manual_attacks)
+		RegisterSignals(owner, list(COMSIG_USER_PRE_ITEM_ATTACK, COMSIG_USER_PRE_ITEM_ATTACK_SECONDARY), PROC_REF(block_manual_attack))
 	RegisterSignal(owner, COMSIG_MOB_STATCHANGE, PROC_REF(check_stat))
 	RegisterSignals(owner, list(SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED), SIGNAL_ADDTRAIT(TRAIT_IMMOBILIZED), SIGNAL_ADDTRAIT(TRAIT_HANDS_BLOCKED)), PROC_REF(stop_sequence))
 	RegisterSignals(saber, list(COMSIG_TWOHANDED_UNWIELD, COMSIG_ITEM_DROPPED, COMSIG_MOVABLE_MOVED, COMSIG_QDELETING), PROC_REF(stop_sequence))
@@ -247,6 +244,5 @@
 	SIGNAL_HANDLER
 	qdel(src)
 
-#undef BOND_FIRST_STAGE
-#undef BOND_SECOND_STAGE
-#undef BOND_FULL_STAGE
+#undef BOND_MEDITATION_DURATION
+#undef MEDITATION_AURA_HALF_PERIOD

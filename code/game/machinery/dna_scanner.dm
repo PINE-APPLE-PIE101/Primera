@@ -117,7 +117,7 @@
 	..()
 
 	if(linked_console)
-		linked_console.on_scanner_open()
+		linked_console.reset_scanner_subject()
 
 	return TRUE
 

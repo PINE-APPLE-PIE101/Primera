@@ -4,6 +4,8 @@
 
 #include "code/clothing/items.dm"
 #include "code/clothing/resomi_generated.dm"
+#include "code/clothing/lesser_form_uniform.dm"
+#include "code/food/kentucky_fried_vox.dm"
 
 #include "code/human/species/skills.dm"
 #include "code/human/species_type/moth.dm"
@@ -44,6 +46,8 @@
 #include "code/human/species_type/skrell.dm"
 #include "code/human/species_type/tajaran.dm"
 #include "code/human/species_type/vulpkanin.dm"
+#include "code/human/species_type/wolpin.dm"
+#include "code/human/species_type/lesser_forms.dm"
 
 #include "code/human/sprite_accessories/skrell/skrell_cloth_wrap.dm"
 #include "code/human/sprite_accessories/skrell/skrell_cloth_wrap_toggle.dm"
@@ -66,6 +70,7 @@
 #include "code/human/sprite_accessories/tajaran/tajaran_tails.dm"
 
 #include "code/human/sprite_accessories/hair.dm"
+#include "code/human/sprite_accessories/mechanical_tails.dm"
 #include "code/human/sprite_accessories/ipc/ipc_appearance.dm"
 #include "code/human/ipc_display.dm"
 #include "code/human/ipc_emotes.dm"

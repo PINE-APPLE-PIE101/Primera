@@ -420,8 +420,12 @@
 		preserved_mind.transfer_to(spawning_mob) //won't transfer key since the mind is not active
 		preserved_mind.set_original_character(spawning_mob)
 
+	var/datum/mind/spawned_mind = spawning_mob.mind
+	var/datum/job/spawned_job = spawned_mind?.assigned_role
+	if(spawned_job)
+		spawned_mind.assigned_job_title = spawned_job.get_alt_title(preferences.alt_job_titles[spawned_job.title])
 	// BANDASTATION ADDITION - Freeze only after job-specific profile selection and the final mind transfer.
-	spawning_mob.mind?.capture_sierra_antagonist_background(player_client.prefs)
+	spawned_mind?.capture_sierra_antagonist_background(preferences)
 
 	LAZYADD(player_client.persistent_client.joined_as_slots, "[player_client.prefs.default_slot]")
 	player_client.init_verbs()

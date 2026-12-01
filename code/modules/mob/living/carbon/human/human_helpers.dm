@@ -6,16 +6,17 @@
 
 //gets assignment from ID or ID inside PDA or PDA itself
 //Useful when player do something with computers
-/mob/living/carbon/human/proc/get_assignment(if_no_id = "No id", if_no_job = "No job", hand_first = TRUE)
+// resolve_role resolves cosmetic titles through the document without overriding ordinary assignments.
+/mob/living/carbon/human/proc/get_assignment(if_no_id = "No id", if_no_job = "No job", hand_first = TRUE, resolve_role = FALSE)
 	var/obj/item/card/id/id = get_idcard(hand_first)
 	if(HAS_TRAIT(src, TRAIT_UNKNOWN_APPEARANCE))
 		return if_no_id
 	if(id)
-		. = id.assignment
+		. = resolve_role ? id.get_role_assignment() : id.assignment
 	else
 		var/obj/item/modular_computer/pda = wear_id
 		if(istype(pda))
-			. = pda.saved_job
+			. = resolve_role ? (pda.saved_job_role || pda.saved_job) : pda.saved_job
 		else
 			return if_no_id
 	if(!.)

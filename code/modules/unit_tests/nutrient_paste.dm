@@ -15,18 +15,47 @@
 	TEST_ASSERT_NULL(locate(/obj/item/food/nutrient_paste) in run_loc_floor_bottom_left, "The dispenser must start empty.")
 	user.dropItemToGround(beaker)
 
+	var/obj/item/plastic_packet = allocate(/obj/item/trash/semki)
+	TEST_ASSERT(user.put_in_hands(plastic_packet), "The user must be holding the empty seed packet.")
+	TEST_ASSERT_EQUAL(processor.item_interaction(user, plastic_packet, list()), ITEM_INTERACT_BLOCKING, "The processor must reject plastic packaging.")
+	TEST_ASSERT(user.is_holding(plastic_packet), "Rejecting the packaging must leave it in the user's hand.")
+	user.dropItemToGround(plastic_packet)
+
 	var/obj/item/apple = allocate(/obj/item/food/grown/apple)
 	var/obj/item/heart = allocate(/obj/item/organ/heart)
 	var/obj/item/cotton = allocate(/obj/item/grown/cotton)
+	var/obj/item/seeds/tomato/seeds = allocate(/obj/item/seeds/tomato)
+	var/obj/item/graft/graft = allocate(/obj/item/graft, null, seeds)
+	allocated += graft.plant_dna
 	var/obj/item/stack/sheet/mineral/wood/wood = allocate(/obj/item/stack/sheet/mineral/wood, null, 25)
-	for(var/obj/item/scrap in list(apple, heart, cotton, wood))
+	var/list/inputs = list(
+		apple, heart, cotton, seeds, graft,
+		allocate(/obj/item/trash/popcorn),
+		allocate(/obj/item/trash/semki/healthy),
+		allocate(/obj/item/stack/sheet/bone),
+		allocate(/obj/item/stack/sheet/sinew),
+		wood,
+	)
+	for(var/obj/item/scrap in inputs)
 		TEST_ASSERT(user.put_in_hands(scrap), "The user must be holding the input.")
 		TEST_ASSERT_EQUAL(processor.item_interaction(user, scrap, list()), ITEM_INTERACT_SUCCESS, "The processor must accept [scrap].")
 	processor.interact(user)
 	var/deadline = world.time + 15 SECONDS
 	UNTIL(QDELETED(cotton) || world.time >= deadline)
 	TEST_ASSERT(QDELETED(apple) && QDELETED(heart) && QDELETED(cotton), "The batch must consume edible and inedible harvests as well as the loose heart.")
-	TEST_ASSERT_EQUAL(wood.get_amount(), 11, "Only fourteen boards fit in this batch.")
+	TEST_ASSERT_EQUAL(processor.reagents.get_reagent_amount(concentrate_type), 79, "The mixed batch must leave one unit free after processing whole boards.")
+	TEST_ASSERT_EQUAL(wood.get_amount(), 14, "Only eleven boards fit in the first batch.")
+	processor.interact(user)
+	TEST_ASSERT_NULL(processor.cycle_timer, "The processor must stay idle while none of the queued material fits.")
+
+	var/obj/item/stick = allocate(/obj/item/popsicle_stick)
+	TEST_ASSERT(user.put_in_hands(stick), "The user must be holding the popsicle stick.")
+	TEST_ASSERT_EQUAL(processor.item_interaction(user, stick, list()), ITEM_INTERACT_SUCCESS, "The processor must accept a wooden popsicle stick.")
+	processor.interact(user)
+	deadline = world.time + 15 SECONDS
+	UNTIL(QDELETED(stick) || world.time >= deadline)
+	TEST_ASSERT(QDELETED(stick), "The processor must consume the stick when only one unit fits.")
+	TEST_ASSERT_EQUAL(wood.get_amount(), 14, "The boards too large for the remaining space must survive the second cycle.")
 
 	TEST_ASSERT(user.put_in_hands(beaker), "The user must be holding the beaker to draw the concentrate.")
 	processor.item_interaction(user, beaker, list())

@@ -128,7 +128,7 @@
 /// An unloaded organic waste processor that dispenses toxic concentrate into open containers.
 /obj/machinery/nutrient_paste/processor
 	name = "organic waste processor"
-	desc = "Перерабатывает урожай, пищевые отходы, бумагу, древесину и отдельные органические органы. Сырой концентрат ядовит."
+	desc = "Перерабатывает еду, урожай, бумагу, картон и древесину в ядовитый концентрат."
 	icon_state = "processor"
 	base_icon_state = "processor"
 	circuit = /obj/item/circuitboard/machine/organic_waste_processor
@@ -151,6 +151,7 @@
 
 /obj/machinery/nutrient_paste/processor/examine(mob/user)
 	. = ..()
+	. += span_notice("Из кухонных отходов подойдут лузга семечек, деревянные палочки от мороженого и картонные упаковки от еды. Из ботаники можно принести семена, черенки, бамбук и хлопковое волокно. Машина также принимает шерсть, шкуры, кости, сухожилия и отдельные органические органы.")
 	. += span_notice("Загружено предметов: [length(queued_scraps)]. Нажмите пустой рукой для запуска. Приложите открытую ёмкость, чтобы слить ядовитый концентрат. Alt + ЛКМ выгружает сырьё.")
 
 /obj/machinery/nutrient_paste/processor/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
@@ -179,11 +180,14 @@
 	if(!length(queued_scraps))
 		balloon_alert(user, "загрузите сырьё")
 		return TRUE
-	if(reservoir_capacity - reagents.total_volume < 2)
-		balloon_alert(user, "слейте концентрат")
-		return TRUE
-	if(start_cycle(user))
-		balloon_alert(user, "переработка началась")
+	var/free_volume = reservoir_capacity - reagents.total_volume
+	for(var/obj/item/scrap as anything in queued_scraps)
+		var/volume_per_unit = scrap_yield(scrap)
+		if(volume_per_unit && volume_per_unit <= free_volume)
+			if(start_cycle(user))
+				balloon_alert(user, "переработка началась")
+			return TRUE
+	balloon_alert(user, reagents.total_volume ? "слейте концентрат" : "сырьё не подходит")
 	return TRUE
 
 /obj/machinery/nutrient_paste/processor/click_alt(mob/user)
@@ -201,9 +205,27 @@
 
 /// Returns raw concentrate output per input unit, or zero for unsupported items.
 /obj/machinery/nutrient_paste/processor/proc/scrap_yield(obj/item/scrap)
+	var/static/list/yield_by_type = zebra_typecacheof(list(
+		/obj/item/food = 6,
+		/obj/item/food/nutrient_paste = 0,
+		/obj/item/grown = 6,
+		/obj/item/grown/log/steel = 0,
+		/obj/item/seeds = 1,
+		/obj/item/graft = 2,
+		/obj/item/paper = 2,
+		/obj/item/popsicle_stick = 1,
+		/obj/item/trash/semki/healthy = 1,
+		/obj/item/stack/sheet/cardboard = 2,
+		/obj/item/stack/sheet/mineral/wood = 4,
+		/obj/item/stack/sheet/mineral/bamboo = 4,
+		/obj/item/stack/sheet/cotton = 2,
+		/obj/item/stack/sheet/bone = 2,
+		/obj/item/stack/sheet/sinew = 4,
+		/obj/item/stack/sheet/animalhide = 4,
+		/obj/item/stack/sheet/animalhide/goliath_hide = 0,
+		/obj/item/stack/sheet/animalhide/goliath_hide/polar_bear_hide = 4,
+	))
 	if(QDELETED(scrap) || (scrap.item_flags & (ABSTRACT | DROPDEL)) || (scrap.flags_1 & HOLOGRAM_1) || length(scrap.contents))
-		return 0
-	if(istype(scrap, /obj/item/food/nutrient_paste))
 		return 0
 	if(istype(scrap, /obj/item/organ))
 		var/obj/item/organ/organ = scrap
@@ -214,17 +236,13 @@
 		var/obj/item/stack/stack = scrap
 		if(stack.is_cyborg)
 			return 0
-		if(istype(stack, /obj/item/stack/sheet/mineral/wood))
-			return 4
-		if(istype(stack, /obj/item/stack/sheet/cardboard))
-			return 2
-	if(istype(scrap, /obj/item/paper))
-		return 2
-	if(istype(scrap, /obj/item/grown/log/steel))
-		return 0
-	if(istype(scrap, /obj/item/food) || istype(scrap, /obj/item/grown))
-		return 6
-	return 0
+	if(istype(scrap, /obj/item/seeds/replicapod))
+		var/obj/item/seeds/replicapod/pod = scrap
+		if(pod.contains_sample)
+			return 0
+	if(istype(scrap, /obj/item/trash) && length(scrap.custom_materials) == 1 && istype(scrap.get_master_material(), /datum/material/cardboard))
+		return 1
+	return yield_by_type[scrap.type] || 0
 
 /obj/machinery/nutrient_paste/processor/finish_cycle()
 	if(!..())
@@ -309,7 +327,7 @@
 		return
 	reagents.remove_reagent(/datum/reagent/toxin/biomass_concentrate, PASTE_PORTION_COST)
 	new /obj/item/food/nutrient_paste(drop_location())
-	playsound(src, 'sound/machines/click.ogg', 35, TRUE)
+	playsound(src, 'modular_bandastation/nutrient_paste/sound/dispense.ogg', 35, FALSE)
 	update_appearance(UPDATE_ICON_STATE)
 
 /// Circuit board for building or servicing the organic waste processor.

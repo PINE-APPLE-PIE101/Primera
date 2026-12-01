@@ -366,6 +366,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	var/tree_key = "character[slot]"
 	var/list/save_data = savefile.get_entry(tree_key)
 	if(isnull(save_data)) // This is the case where we have a new character slot being switched to
+		alt_job_titles = list()
 		for (var/datum/preference/preference as anything in get_preferences_in_priority_order()) // clear the cache in this case
 			if (preference.savefile_identifier != PREFERENCE_CHARACTER)
 				continue
@@ -374,6 +375,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	var/data_validity_integer = check_savedata_version(save_data)
 	if(IS_DATA_OBSOLETE(data_validity_integer)) //fatal, can't load any data
+		alt_job_titles = list()
 		default_slot = original_default_slot
 		savefile.set_entry("default_slot", original_default_slot)
 		return FALSE
@@ -397,6 +399,15 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	//Load prefs
 	job_preferences = save_data?["job_preferences"]
+	alt_job_titles = list()
+	var/list/saved_alt_titles = save_data?["alt_job_titles"]
+	if(islist(saved_alt_titles))
+		for(var/job_title in saved_alt_titles)
+			if(!istext(job_title))
+				continue
+			var/chosen_title = saved_alt_titles[job_title]
+			if(istext(chosen_title) && (chosen_title in SSjob.get_job_alt_titles(job_title)))
+				alt_job_titles[job_title] = chosen_title
 	if(isnull(job_preferences))
 		job_preferences = savefile.get_entry("job_preferences")
 
@@ -464,6 +475,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	//Write prefs
 	save_data["job_preferences"] = job_preferences
+	save_data["alt_job_titles"] = alt_job_titles.Copy()
 
 	// BANDASTATION ADD - Emote Panel
 	save_data["custom_emote_panel"] = custom_emote_panel // BANDASTATION ADD - Emote Panel
@@ -511,6 +523,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		return
 
 	savefile.remove_entry("character[default_slot]")
+	LAZYREMOVE(tattoo_slot_owners, "[default_slot]")
 	for(var/job_title in job_assigned_profiles?.Copy())
 		if(job_assigned_profiles[job_title] == default_slot)
 			job_assigned_profiles -= job_title

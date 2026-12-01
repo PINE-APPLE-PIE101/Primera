@@ -879,6 +879,18 @@
 /obj/item/card/id/proc/get_trim_assignment()
 	return job_variant_title || trim?.assignment || assignment
 
+/// Resolves an ID's cosmetic title through its own job trim while honoring custom assignments.
+/obj/item/card/id/proc/get_role_assignment()
+	if(!assignment)
+		return assignment
+	var/datum/id_trim/role_trim = trim
+	if(ispath(role_trim))
+		role_trim = SSid_access.trim_singletons_by_path[role_trim]
+	var/datum/job/trim_job = role_trim?.find_job()
+	if(trim_job && (assignment == role_trim.assignment || trim_job.get_alt_title(assignment)))
+		return trim_job.title
+	return assignment
+
 /obj/item/card/id/proc/clear_job_variant_title()
 	if(!job_variant_title)
 		return

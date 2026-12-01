@@ -1,8 +1,7 @@
 // The fork's role defines are loaded after the base unit-test includes.
 #define LEGENDARY_TEST_OFFICER_ROLE "centcom_role_officer"
-#define MALICE_TEST_TIME_TO_25_PERCENT (22.5 SECONDS)
-#define MALICE_TEST_TIME_TO_50_PERCENT (67.5 SECONDS)
-#define MALICE_TEST_TIME_TO_FULL_BOND (157.5 SECONDS)
+#define MALICE_TEST_TIME_TO_50_PERCENT (22.5 SECONDS)
+#define MALICE_TEST_TIME_TO_FULL_BOND (45 SECONDS)
 
 /datum/unit_test/legendary_sword_malice_registry/Run()
 	var/list/bond_by_icon = list(
@@ -23,7 +22,10 @@
 	TEST_ASSERT_EQUAL(length(bond_by_icon), 0, "Malice did not grant all five abilities.")
 
 	for(var/sword_type in subtypesof(/obj/item/dualsaber/legendary_saber))
+		if(ispath(sword_type, /obj/item/dualsaber/legendary_saber/sister) || ispath(sword_type, /obj/item/dualsaber/legendary_saber/dark_star) || ispath(sword_type, /obj/item/dualsaber/legendary_saber/liar))
+			continue // These swords have their own ability registry tests.
 		var/obj/item/dualsaber/legendary_saber/other = allocate(sword_type)
+		TEST_ASSERT_EQUAL(other.attack_spin_chance, 50, "[sword_type] lost its usual melee spin chance.")
 		TEST_ASSERT(istype(other.enchant, /datum/enchantment/dash), "[sword_type] lost its original dash.")
 		TEST_ASSERT_EQUAL(other.reach, 5, "[sword_type] lost its original dash reach.")
 		TEST_ASSERT_EQUAL(length(other.actions), 1, "[sword_type] inherited Malice's actions.")
@@ -39,22 +41,19 @@
 	other_officer.mind.centcom_role = LEGENDARY_TEST_OFFICER_ROLE
 	TEST_ASSERT(sword.can_use_legendary_ability(wielder, require_wielded = FALSE), "Officer could not start an unbound sword.")
 	TEST_ASSERT(!sword.can_use_legendary_ability(wielder), "Grounded sword could use abilities.")
-	TEST_ASSERT_EQUAL(sword.get_legendary_bond(MALICE_TEST_TIME_TO_25_PERCENT), 25, "First stage has the wrong progress.")
 	TEST_ASSERT_EQUAL(sword.get_legendary_bond(MALICE_TEST_TIME_TO_50_PERCENT - 1), 49, "Second tier unlocked early.")
 	TEST_ASSERT_EQUAL(sword.get_legendary_bond(MALICE_TEST_TIME_TO_50_PERCENT), 50, "Second tier was not unlocked.")
 	TEST_ASSERT_EQUAL(sword.get_legendary_bond(MALICE_TEST_TIME_TO_FULL_BOND), 100, "Final tier was not unlocked.")
 
-	sword.bond_meditation_time = MALICE_TEST_TIME_TO_25_PERCENT - world.tick_lag
 	sword.meditate(wielder)
-	TEST_ASSERT_EQUAL(sword.get_legendary_bond(), 25, "Meditating next to the inactive sword did not complete the stage.")
-	TEST_ASSERT_EQUAL(COOLDOWN_TIMELEFT(sword, bond_rest), 30 SECONDS, "Completing a stage should start a thirty-second rest.")
+	TEST_ASSERT_EQUAL(sword.get_legendary_bond(), 100, "One meditation with an unbound sword did not grant full bond.")
 	TEST_ASSERT_EQUAL(sword.bonded_mind.resolve(), wielder.mind, "Meditation did not bind the sword to the owner.")
 	TEST_ASSERT(!sword.has_legendary_bond_access(other_officer), "A second officer inherited someone else's bond.")
 
 	TEST_ASSERT(wielder.put_in_active_hand(sword), "Valid owner could not draw the sword.")
 	sword.attack_self(wielder)
 	TEST_ASSERT(sword.can_use_legendary_ability(wielder), "Wielded sword could not use its starting ability.")
-	TEST_ASSERT(!sword.can_use_legendary_ability(wielder, 50), "Second ability unlocked at 25%.")
+	TEST_ASSERT(sword.can_use_legendary_ability(wielder, 100), "Completing meditation did not unlock the final tier.")
 	other_officer.forceMove(get_ranged_target_turf(run_loc_floor_bottom_left, EAST, 3))
 	wielder.set_combat_mode(TRUE)
 	TEST_ASSERT(!other_officer.IsReachableBy(wielder), "Dash target started within ordinary melee reach.")
@@ -63,7 +62,7 @@
 	TEST_ASSERT(other_officer.get_brute_loss() > 0, "The dash did not hit after reaching its target.")
 	wielder.dropItemToGround(sword)
 	TEST_ASSERT(!sword.can_use_legendary_ability(wielder), "Dropped sword remained usable.")
-	TEST_ASSERT_EQUAL(sword.get_legendary_bond(), 25, "Dropping the sword lost bond progress.")
+	TEST_ASSERT_EQUAL(sword.get_legendary_bond(), 100, "Dropping the sword lost bond progress.")
 
 
 /datum/unit_test/legendary_sword_malice_recall
@@ -110,7 +109,7 @@
 	holder.mind_initialize()
 	holder.mind.centcom_role = LEGENDARY_TEST_OFFICER_ROLE
 	TEST_ASSERT(!(locate(/datum/action/cooldown/malice_recall) in wielder.actions), "An unbound officer already had Malice's recall.")
-	sword.bond_meditation_time = MALICE_TEST_TIME_TO_25_PERCENT - world.tick_lag
+	sword.bond_meditation_time = MALICE_TEST_TIME_TO_FULL_BOND - world.tick_lag
 	sword.meditate(wielder)
 	var/datum/action/cooldown/malice_recall/recall = locate() in wielder.actions
 	TEST_ASSERT_NOTNULL(recall, "The first completed meditation did not grant the recall action.")
@@ -220,6 +219,7 @@
 	wielder.add_filter("unrelated_meditation_test", 1, outline_filter(size = 1, color = COLOR_WHITE))
 	var/previous_filters = json_encode(wielder.filter_data)
 	var/previous_filter_count = length(wielder.filters)
+	var/meditation_filter = "legendary_meditation_[REF(sword)]"
 	var/list/previous_transform = matrix(wielder.transform).tolist()
 	RegisterSignal(wielder, COMSIG_MOB_SAY, PROC_REF(record_whisper))
 
@@ -229,10 +229,13 @@
 	TEST_ASSERT(LAZYACCESS(wielder.do_afters, sword), "Alt-clicking the adjacent grounded blade did not start a timed meditation.")
 	TEST_ASSERT_EQUAL(wielder.dir, EAST, "The wielder did not turn toward the grounded sword.")
 	TEST_ASSERT_EQUAL(wielder.body_position, STANDING_UP, "The standing wielder changed posture while praying.")
-	TEST_ASSERT_EQUAL(length(wielder.filters), previous_filter_count, "Meditation changed the wielder's active filters.")
-	TEST_ASSERT_EQUAL(json_encode(wielder.filter_data), previous_filters, "Meditation changed the order or parameters of an existing filter.")
+	TEST_ASSERT_EQUAL(length(wielder.filters), previous_filter_count + 1, "Meditation did not add exactly one filter.")
+	TEST_ASSERT_NOTNULL(wielder.get_filter(meditation_filter), "Meditation did not outline the wielder.")
+	var/list/outline = wielder.get_filter_data(meditation_filter)
+	TEST_ASSERT_EQUAL(outline["color"], sword.light_color, "The meditation aura did not use Malice's color.")
 	TEST_ASSERT(compare_list(matrix(wielder.transform).tolist(), previous_transform), "Meditation altered the standing character's transform.")
-	TEST_ASSERT_EQUAL(length(whispered_lines), 1, "Starting the first stage should produce one actual whisper.")
+	UNTIL(length(whispered_lines) >= 1 || world.time >= deadline)
+	TEST_ASSERT_EQUAL(length(whispered_lines), 1, "Starting meditation should produce one actual whisper.")
 	var/datum/progressbar/bar = locate() in wielder.progressbars[sword]
 	TEST_ASSERT_NOTNULL(bar, "An Alt-click meditation has no progress bar.")
 	UNTIL(bar.last_progress > 0 || world.time >= deadline)
@@ -247,36 +250,29 @@
 	TEST_ASSERT_EQUAL(json_encode(wielder.filter_data), previous_filters, "Ending meditation changed the order or parameters of an existing filter.")
 	TEST_ASSERT(compare_list(matrix(wielder.transform).tolist(), previous_transform), "Ending meditation changed the standing character's transform.")
 
-	// Skip only the waiting time; the click, stage transition and cooldown all run normally.
+	// Resume just before halfway so the remaining verses can be heard without waiting for the full session.
 	wielder.forceMove(start)
-	sword.bond_meditation_time = MALICE_TEST_TIME_TO_25_PERCENT - world.tick_lag
-	wielder.ClickOn(sword, "left=1;alt=1")
-	deadline = world.time + 5 SECONDS
-	UNTIL(sword.get_legendary_bond() == 25 || world.time >= deadline)
-	TEST_ASSERT_EQUAL(sword.get_legendary_bond(), 25, "Resuming the interrupted stage did not complete it.")
-	TEST_ASSERT_EQUAL(length(whispered_lines), 1, "Resuming the same stage repeated its whisper.")
-	TEST_ASSERT(!COOLDOWN_FINISHED(sword, bond_rest), "Completing the stage skipped the rest.")
-
-	COOLDOWN_RESET(sword, bond_rest)
+	sword.bond_meditation_time = MALICE_TEST_TIME_TO_50_PERCENT - world.tick_lag
 	UNTIL(world.time > wielder.next_click)
 	wielder.ClickOn(sword, "left=1;alt=1")
 	deadline = world.time + 5 SECONDS
-	UNTIL(LAZYACCESS(wielder.do_afters, sword) || world.time >= deadline)
-	TEST_ASSERT(LAZYACCESS(wielder.do_afters, sword), "The second meditation did not start.")
-	TEST_ASSERT_EQUAL(length(whispered_lines), 2, "The next stage did not produce its own whisper.")
-	TEST_ASSERT_NOTEQUAL(whispered_lines[1], whispered_lines[2], "The first two stages used the same whisper.")
+	UNTIL(length(whispered_lines) >= 3 || world.time >= deadline)
+	TEST_ASSERT_EQUAL(length(whispered_lines), 3, "The continued meditation did not deliver the remaining verses.")
+	TEST_ASSERT_EQUAL(length(unique_list(whispered_lines)), 3, "Meditation did not use three distinct whispers.")
 	wielder.apply_damage(1, BRUTE, BODY_ZONE_CHEST, wound_bonus = CANT_WOUND)
+	deadline = world.time + 5 SECONDS
 	UNTIL(!sword.meditating || world.time >= deadline)
-	TEST_ASSERT(!sword.meditating, "Taking damage did not interrupt the second stage.")
+	TEST_ASSERT(!sword.meditating, "Taking damage did not interrupt meditation.")
+	TEST_ASSERT_EQUAL(json_encode(wielder.filter_data), previous_filters, "Damage left the aura or changed an existing filter.")
 
-	sword.bond_meditation_time = MALICE_TEST_TIME_TO_50_PERCENT
+	sword.bond_meditation_time = MALICE_TEST_TIME_TO_FULL_BOND - world.tick_lag
 	UNTIL(world.time > wielder.next_click)
 	wielder.ClickOn(sword, "left=1;alt=1")
 	deadline = world.time + 5 SECONDS
-	UNTIL(LAZYACCESS(wielder.do_afters, sword) || world.time >= deadline)
-	TEST_ASSERT(LAZYACCESS(wielder.do_afters, sword), "The final meditation did not start.")
-	TEST_ASSERT_EQUAL(length(whispered_lines), 3, "The final stage did not produce one whisper.")
-	TEST_ASSERT_EQUAL(length(unique_list(whispered_lines)), 3, "The three stages should have distinct whispers.")
+	UNTIL(sword.get_legendary_bond() == 100 || world.time >= deadline)
+	TEST_ASSERT_EQUAL(sword.get_legendary_bond(), 100, "The resumed meditation did not grant full bond.")
+	TEST_ASSERT_EQUAL(length(whispered_lines), 3, "Resuming repeated an earlier verse.")
+	TEST_ASSERT_EQUAL(json_encode(wielder.filter_data), previous_filters, "Completion left the aura or changed an existing filter.")
 	qdel(sword)
 
 	// A resting mob may be unable to Alt-click. Exercise posture and speech inside the session itself.
@@ -290,6 +286,9 @@
 	TEST_ASSERT_EQUAL(wielder.body_position, LYING_DOWN, "Meditation stood a resting person up.")
 	TEST_ASSERT_EQUAL(length(whispered_lines), 3, "A mute owner sent an audible prayer.")
 	qdel(second_sword)
+	deadline = world.time + 5 SECONDS
+	UNTIL(length(wielder.filters) == previous_filter_count || world.time >= deadline)
+	TEST_ASSERT_EQUAL(json_encode(wielder.filter_data), previous_filters, "Deleting the sword left the aura or changed an existing filter.")
 
 	wielder.set_resting(FALSE, instant = TRUE)
 	var/obj/structure/chair/chair = allocate(/obj/structure/chair, start)
@@ -343,7 +342,7 @@
 	var/ordinary_hit_sound
 	var/ordinary_impacts = 0
 
-/mob/living/carbon/human/consistent/malice_audio_listener/playsound_local(turf/turf_source, soundin, vol as num, vary, frequency, falloff_exponent = SOUND_FALLOFF_EXPONENT, channel = 0, pressure_affected = TRUE, sound/sound_to_use, max_distance, falloff_distance = SOUND_DEFAULT_FALLOFF_DISTANCE, distance_multiplier = 1, use_reverb = TRUE, wait = FALSE, datum/preference/numeric/volume/volume_preference = null, min_volume = 5)
+/mob/living/carbon/human/consistent/malice_audio_listener/playsound_local(turf/turf_source, soundin, vol as num, vary, frequency, falloff_exponent = SOUND_FALLOFF_EXPONENT, channel = 0, pressure_affected = TRUE, sound/sound_to_use, max_distance, falloff_distance = SOUND_DEFAULT_FALLOFF_DISTANCE, distance_multiplier = 1, use_reverb = TRUE, wait = FALSE, datum/preference/numeric/volume/volume_preference = null, min_volume = 5, audible_description)
 	if(soundin == impact_sound)
 		impact_origins += turf_source
 		impact_times += world.time
@@ -941,6 +940,5 @@
 	TEST_ASSERT(wielder.check_reflect(BODY_ZONE_CHEST), "The saber lost its ordinary reflection after the guard ended.")
 
 #undef LEGENDARY_TEST_OFFICER_ROLE
-#undef MALICE_TEST_TIME_TO_25_PERCENT
 #undef MALICE_TEST_TIME_TO_50_PERCENT
 #undef MALICE_TEST_TIME_TO_FULL_BOND

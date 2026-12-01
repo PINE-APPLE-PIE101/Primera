@@ -41,7 +41,7 @@ export async function rerunFlakyTests({ github, context }) {
 
   console.log(`Rerunning job: ${filteredFailingJobs[0].name}`);
 
-  github.rest.actions.reRunWorkflowFailedJobs({
+  await github.rest.actions.reRunWorkflowFailedJobs({
     owner: context.repo.owner,
     repo: context.repo.repo,
     run_id: context.payload.workflow_run.id,

@@ -8325,6 +8325,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/aft)
 "cax" = (
+/obj/machinery/chem_heater/withbuffer,
 /obj/machinery/airalarm/directional/north,
 /turf/open/floor/engine,
 /area/station/science/lower)
@@ -10806,6 +10807,7 @@
 /turf/open/floor/iron/white,
 /area/station/maintenance/department/medical/ghetto/central)
 "cEJ" = (
+/obj/machinery/chem_master,
 /obj/item/radio/intercom/directional/north,
 /turf/open/floor/engine,
 /area/station/science/lower)
@@ -12950,7 +12952,9 @@
 /turf/open/floor/iron,
 /area/station/maintenance/ghetto/central)
 "dcS" = (
-/obj/machinery/power/turbine/core_rotor,
+/obj/machinery/power/turbine/core_rotor{
+	mapping_id = "main_turbine"
+	},
 /obj/structure/cable,
 /turf/open/floor/engine,
 /area/station/maintenance/disposal/incinerator)
@@ -18038,19 +18042,13 @@
 /area/station/science/xenobiology)
 "eri" = (
 /obj/effect/turf_decal/tile/dark_blue/anticorner,
-/obj/structure/table,
-/obj/item/storage/box/disks{
-	pixel_x = -8;
-	pixel_y = 2
+/obj/structure/rack,
+/obj/item/storage/box/monkeycubes/worme{
+	pixel_x = -8
 	},
-/obj/item/storage/box/beakers{
-	pixel_x = 8;
-	pixel_y = 2
+/obj/item/storage/box/monkeycubes/sparra{
+	pixel_x = 8
 	},
-/obj/item/storage/box/syringes{
-	pixel_y = 8
-	},
-/obj/item/toy/figure/geneticist,
 /turf/open/floor/iron,
 /area/station/science/genetics)
 "erk" = (
@@ -21182,6 +21180,10 @@
 	dir = 8
 	},
 /area/station/service/chapel)
+"fgH" = (
+/obj/machinery/chem_dispenser,
+/turf/open/floor/engine,
+/area/station/science/lower)
 "fgR" = (
 /obj/effect/turf_decal/trimline/tram/line,
 /obj/structure/cable,
@@ -38149,6 +38151,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/upper)
 "jgF" = (
+/obj/machinery/chem_mass_spec,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
@@ -49563,6 +49566,43 @@
 /obj/effect/spawner/random/trash/soap,
 /turf/open/floor/iron,
 /area/station/maintenance/ghetto/fore/starboard)
+"lSu" = (
+/obj/structure/closet/secure_closet{
+	name = "research chemical closet";
+	icon_state = "science";
+	base_icon_state = "science";
+	req_access = list("research")
+	},
+/obj/item/storage/box/beakers,
+/obj/item/reagent_containers/cup/beaker/large,
+/obj/item/reagent_containers/cup/beaker/large,
+/obj/item/storage/box/syringes,
+/obj/item/storage/box/pillbottles,
+/obj/item/reagent_containers/dropper,
+/obj/item/reagent_containers/dropper,
+/obj/item/ph_booklet,
+/obj/item/clothing/glasses/science,
+/obj/item/reagent_containers/cup/bottle,
+/obj/item/reagent_containers/cup/bottle,
+/obj/item/reagent_containers/cup/bottle{
+	desc = "A small bottle of phenol.";
+	list_reagents = list(/datum/reagent/phenol = 30)
+	},
+/obj/item/reagent_containers/cup/bottle/ammonia,
+/obj/item/reagent_containers/cup/bottle{
+	desc = "A small bottle of oil.";
+	list_reagents = list(/datum/reagent/fuel/oil = 30)
+	},
+/obj/item/reagent_containers/cup/bottle{
+	desc = "A small bottle of acetone.";
+	list_reagents = list(/datum/reagent/acetone = 30)
+	},
+/obj/item/reagent_containers/cup/bottle/sacid,
+/obj/item/reagent_containers/cup/bottle/diethylamine,
+/obj/item/reagent_containers/cup/bottle/acidic_buffer,
+/obj/item/reagent_containers/cup/bottle/basic_buffer,
+/turf/open/floor/engine,
+/area/station/science/lower)
 "lSv" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/cable,
@@ -51973,6 +52013,13 @@
 	},
 /turf/open/floor/mineral/plastitanium/pod,
 /area/station/engineering/spacepods/hangar)
+"myk" = (
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/directional/west{
+	areastring = "/area/station/science/ordnance/burnchamber"
+	},
+/turf/open/floor/iron,
+/area/station/science/ordnance)
 "mym" = (
 /obj/structure/rack,
 /obj/machinery/light/directional/west,
@@ -53826,7 +53873,9 @@
 /turf/open/floor/iron,
 /area/station/maintenance/port/aft)
 "mTJ" = (
-/obj/machinery/rnd/production/circuit_imprinter/department/science,
+/obj/machinery/rnd/production/circuit_imprinter{
+	payment_department = "SCI"
+	},
 /obj/machinery/button/door/directional/north{
 	id = "rnd";
 	name = "Shutters Control Button";
@@ -56508,6 +56557,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/ghetto/port/aft)
 "nCb" = (
+/obj/machinery/chem_dispenser,
 /obj/structure/extinguisher_cabinet/directional/south,
 /turf/open/floor/engine,
 /area/station/science/lower)
@@ -64175,6 +64225,7 @@
 /turf/open/floor/iron,
 /area/station/command/teleporter)
 "puC" = (
+/obj/structure/cable,
 /obj/machinery/firealarm/directional/west,
 /turf/open/floor/iron,
 /area/station/science/ordnance)
@@ -65684,8 +65735,17 @@
 /turf/open/floor/iron,
 /area/station/security/prison/ghetto)
 "pMr" = (
-/obj/machinery/computer/dna_console{
-	dir = 8
+/obj/structure/rack,
+/obj/item/storage/box/monkeycubes{
+	pixel_x = -8;
+	pixel_y = -4
+	},
+/obj/item/storage/box/monkeycubes{
+	pixel_x = 8;
+	pixel_y = -4
+	},
+/obj/item/storage/box/monkeycubes/wolpin{
+	pixel_y = 7
 	},
 /obj/item/radio/intercom/directional/east,
 /obj/effect/turf_decal/tile/dark_blue/anticorner{
@@ -69692,7 +69752,9 @@
 /turf/open/floor/wood,
 /area/station/command/meeting_room)
 "qPc" = (
-/obj/machinery/rnd/production/protolathe/department/science,
+/obj/machinery/rnd/production/protolathe{
+	payment_department = "SCI"
+	},
 /obj/effect/turf_decal/tile/purple/anticorner{
 	dir = 8
 	},
@@ -76303,6 +76365,13 @@
 /obj/item/kirbyplants/random/dead,
 /turf/open/floor/plating,
 /area/station/maintenance/ghetto/starboard)
+"sse" = (
+/obj/structure/chair/office{
+	dir = 1
+	},
+/obj/effect/landmark/start/scientist,
+/turf/open/floor/engine,
+/area/station/science/lower)
 "ssh" = (
 /obj/effect/turf_decal/tile/red/half{
 	dir = 1
@@ -77028,12 +77097,20 @@
 /area/station/maintenance/ghetto/aft)
 "sCR" = (
 /obj/structure/table,
-/obj/item/storage/box/monkeycubes{
-	pixel_x = 6;
-	pixel_y = 4
+/obj/item/storage/box/disks{
+	pixel_x = -8;
+	pixel_y = -9
 	},
-/obj/item/storage/box/monkeycubes{
-	pixel_x = 6
+/obj/item/storage/box/beakers{
+	pixel_x = 8;
+	pixel_y = -9
+	},
+/obj/item/storage/box/syringes{
+	pixel_x = 8;
+	pixel_y = 8
+	},
+/obj/item/toy/figure/geneticist{
+	pixel_y = 8
 	},
 /obj/item/storage/pill_bottle/mutadone{
 	pixel_x = -9;
@@ -77095,7 +77172,18 @@
 /turf/open/floor/plating,
 /area/station/medical/medbay)
 "sDf" = (
-/obj/machinery/dna_scannernew,
+/obj/structure/rack,
+/obj/item/storage/box/monkeycubes/stok{
+	pixel_x = -8;
+	pixel_y = -4
+	},
+/obj/item/storage/box/monkeycubes/neara{
+	pixel_x = 8;
+	pixel_y = -4
+	},
+/obj/item/storage/box/monkeycubes/farwa{
+	pixel_y = 7
+	},
 /obj/effect/turf_decal/tile/dark_blue/half{
 	dir = 4
 	},
@@ -77108,6 +77196,7 @@
 /turf/open/floor/iron,
 /area/station/cargo/storage/ghetto/depot)
 "sDi" = (
+/obj/machinery/chem_heater/withbuffer,
 /obj/machinery/newscaster/directional/south,
 /turf/open/floor/engine,
 /area/station/science/lower)
@@ -80689,6 +80778,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/department/security/ghetto/aft)
 "twP" = (
+/obj/structure/chair/office,
 /obj/effect/landmark/start/scientist,
 /turf/open/floor/engine,
 /area/station/science/lower)
@@ -92530,6 +92620,10 @@
 "wwy" = (
 /turf/closed/wall/r_wall,
 /area/station/engineering/storage/tech)
+"wwC" = (
+/obj/machinery/chem_master,
+/turf/open/floor/engine,
+/area/station/science/lower)
 "wwK" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 1;
@@ -94672,9 +94766,6 @@
 /turf/open/floor/wood/large,
 /area/station/service/bar)
 "wWV" = (
-/obj/structure/chair/office{
-	dir = 4
-	},
 /obj/effect/landmark/start/geneticist,
 /obj/effect/turf_decal/tile/dark_blue/half{
 	dir = 1
@@ -150605,7 +150696,7 @@ nFU
 qiQ
 tsN
 pqo
-iUJ
+myk
 puC
 jEb
 hvQ
@@ -215382,8 +215473,8 @@ fki
 fki
 fki
 jqC
-qed
-twP
+fgH
+sse
 jNa
 twP
 nCb
@@ -215643,7 +215734,7 @@ cEJ
 qed
 ufy
 qed
-qed
+wwC
 qhM
 kJd
 cXu
@@ -215897,9 +215988,9 @@ rMZ
 fki
 jqC
 jqC
-qed
+lSu
 bOi
-qed
+lSu
 jqC
 jqC
 bTH

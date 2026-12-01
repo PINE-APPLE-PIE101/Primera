@@ -24,6 +24,8 @@
 	var/obj/machinery/central_telephone_exchange/exchange
 	/// Call state, one of PHONE_*.
 	var/status = PHONE_IDLE
+	/// Identifies the connection when audio processing outlives its caller.
+	var/call_sequence = 0
 	/// Whether incoming calls should be rejected, except calls from Central Command.
 	var/do_not_disturb = FALSE
 	/// Network visible to callers; null hides incoming calls to payphones.
@@ -230,6 +232,7 @@
 /// Switches from signalling to conversation after both endpoints are validated.
 /obj/structure/transmitter/proc/connect_call()
 	status = PHONE_CONNECTED
+	call_sequence++
 	set_call_sound(null)
 
 /// Clears this end before visiting the peer, so teardown cannot recurse or affect a later call.

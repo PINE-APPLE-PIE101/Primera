@@ -78,6 +78,8 @@
 	var/datum/mod_link/mod_link
 	/// The starting MODlink frequency, overridden on subtypes that want it to be something.
 	var/starting_frequency = null
+	/// Whether receiving this MOD as part of an outfit deploys and seals it immediately.
+	var/activate_on_outfit_equip = TRUE
 	/// Delay between moves as AI.
 	var/static/movedelay = 0
 	/// Cooldown for AI moves.
@@ -391,7 +393,8 @@
 
 /obj/item/mod/control/on_outfit_equip(mob/living/carbon/human/outfit_wearer, visuals_only, item_slot)
 	. = ..()
-	quick_activation()
+	if(activate_on_outfit_equip)
+		quick_activation()
 
 /obj/item/mod/control/doStrip(mob/stripper, mob/owner)
 	if(active && !toggle_activate(stripper, force_deactivate = TRUE))

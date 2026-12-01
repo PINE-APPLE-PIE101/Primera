@@ -3,5 +3,6 @@
 #include "code/exchange.dm"
 #include "code/telephone.dm"
 #include "code/handset.dm"
+#include "code/handset_audio.dm"
 #include "code/presets.dm"
 #include "code/mobile.dm"

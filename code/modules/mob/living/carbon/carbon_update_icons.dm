@@ -402,6 +402,9 @@
 
 	. = limb_count_update
 	if(!.)
+		if(update_limb_data)
+			update_eyes()
+			update_hair()
 		return
 
 	remove_overlay(BODYPARTS_LAYER)
@@ -479,6 +482,8 @@
 	. += limb_id
 	. += husk_type
 	. += is_husked == HUSKED_ZOMBIE ? "zombie_husk" : "burn_husk"
+	if(cremation_stage >= CREMATION_CHARRED)
+		. += "cremation[cremation_stage]"
 	. += body_zone
 	if(is_invisible)
 		. += "invisible"

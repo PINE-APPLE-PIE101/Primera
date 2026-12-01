@@ -13,6 +13,8 @@
 	w_class = WEIGHT_CLASS_SMALL
 	var/friendlyName
 	var/savedName
+	var/saved_icon_state
+	var/saved_light_key
 	var/active = FALSE
 	var/disguise = "engineer"
 	var/mob/listeningTo
@@ -87,8 +89,13 @@
 	START_PROCESSING(SSobj, src)
 	src.user = user
 	savedName = user.name
+	saved_icon_state = user.model.cyborg_base_icon
+	saved_light_key = user.model.special_light_key
 	user.name = friendlyName
+	user.icon = /mob/living/silicon/robot::icon
+	user.hat_offset = /obj/item/robot_model/engineering::hat_offset
 	user.model.cyborg_base_icon = disguise
+	user.model.special_light_key = null
 	user.model.name = capitalize(disguise)
 	user.bubble_icon = "robot"
 	active = TRUE
@@ -108,7 +115,10 @@
 		listeningTo = null
 	do_sparks(5, FALSE, user)
 	user.name = savedName
-	user.model.cyborg_base_icon = initial(user.model.cyborg_base_icon)
+	user.icon = user.model.cyborg_icon || initial(user.icon)
+	user.hat_offset = user.model.hat_offset
+	user.model.cyborg_base_icon = saved_icon_state
+	user.model.special_light_key = saved_light_key
 	user.model.name = initial(user.model.name)
 	user.bubble_icon = "syndibot"
 	active = FALSE

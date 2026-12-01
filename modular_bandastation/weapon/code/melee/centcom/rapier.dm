@@ -13,6 +13,25 @@
 	lefthand_file = 'modular_bandastation/weapon/icons/melee/inhands/lefthand.dmi'
 	righthand_file = 'modular_bandastation/weapon/icons/melee/inhands/righthand.dmi'
 
+/// Captain's sabre presented to Anatoly Komarik in Nanotrasen colours.
+/obj/item/melee/sabre/centcom_junior_officer
+	name = "captain's presentation rapier"
+	desc = "На эфесе выгравированы слова «в подарок Анатолию Комарику от  Полковника Специальных Операций Нанотрейзен Вёрса Нормандии»."
+	icon = 'modular_bandastation/weapon/icons/melee/sword.dmi'
+	icon_state = "junior_officer_rapier"
+	inhand_icon_state = "junior_officer_rapier"
+	lefthand_file = 'modular_bandastation/weapon/icons/melee/inhands/lefthand.dmi'
+	righthand_file = 'modular_bandastation/weapon/icons/melee/inhands/righthand.dmi'
+
+/obj/item/melee/sabre/centcom_junior_officer/setup_reskins()
+	// The captain's sheath must preserve the presentation finish.
+	return
+
+/// Wrapped rapier issued with the junior officer's equipment.
+/obj/item/gift/centcom_junior_officer
+	desc = "Свёрток в подарочной бумаге с биркой «Анатолию Комарику»."
+	contains_type = /obj/item/melee/sabre/centcom_junior_officer
+
 /obj/item/melee/sabre/centcom/katana
 	name = "fleet officer's katana"
 	desc = "Элегантное оружие более цивилизованной эпохи. Выполнено в азиатском стиле с данью Земным культурам прошлого."
