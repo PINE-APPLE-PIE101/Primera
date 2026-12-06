@@ -7,6 +7,20 @@
 	/// Minimum subscription tier for the currently equipped chassis appearance.
 	var/selected_skin_donator_level = BASIC_DONATOR_LEVEL
 
+/obj/item/robot_model/spider_clan
+	borg_skins = list(
+		"Ниндзя" = list(SKIN_ICON_STATE = "ninja", SKIN_ICON = 'icons/obj/antags/ninja/borg.dmi'),
+		"Паук" = list(SKIN_ICON_STATE = "ninjaspider", SKIN_ICON = 'icons/obj/antags/ninja/borg.dmi', SKIN_DONATOR_LEVEL = DONATOR_TIER_1),
+		"Тяжёлый" = list(SKIN_ICON_STATE = "ninjaheavy", SKIN_ICON = 'icons/obj/antags/ninja/borg.dmi', SKIN_DONATOR_LEVEL = DONATOR_TIER_1),
+		"Охранный" = list(SKIN_ICON_STATE = "ninja_sec", SKIN_ICON = 'icons/obj/antags/ninja/borg.dmi', SKIN_DONATOR_LEVEL = DONATOR_TIER_1),
+		"Инженерный" = list(SKIN_ICON_STATE = "ninja_engi", SKIN_ICON = 'icons/obj/antags/ninja/borg.dmi', SKIN_DONATOR_LEVEL = DONATOR_TIER_1),
+		"Медицинский" = list(SKIN_ICON_STATE = "ninja_medical", SKIN_ICON = 'icons/obj/antags/ninja/borg.dmi', SKIN_DONATOR_LEVEL = DONATOR_TIER_1),
+		"Ниндзя (мейл)" = HUMANOID_BORG_SKIN("ninja_m"),
+		"Meka" = list(SKIN_ICON_STATE = "mekaninja", SKIN_ICON = 'icons/obj/antags/ninja/borg_tall.dmi', SKIN_DONATOR_LEVEL = DONATOR_TIER_4),
+		"Meka F" = list(SKIN_ICON_STATE = "fmekaninja", SKIN_ICON = 'icons/obj/antags/ninja/borg_tall.dmi', SKIN_DONATOR_LEVEL = DONATOR_TIER_4),
+		"Meka M" = list(SKIN_ICON_STATE = "mmekaninja", SKIN_ICON = 'icons/obj/antags/ninja/borg_tall.dmi', SKIN_DONATOR_LEVEL = DONATOR_TIER_4),
+	)
+
 ///ENGINEERING
 /obj/item/robot_model/engineering
 	borg_skins = list(
@@ -153,8 +167,7 @@
 	if(projector?.active)
 		projector.saved_icon_state = cyborg_base_icon
 		projector.saved_light_key = special_light_key
-		cyborg_base_icon = projector.disguise
-		special_light_key = null
+		projector.apply_disguise_model(robot)
 	else
 		robot.icon = cyborg_icon || initial(robot.icon)
 		robot.hat_offset = hat_offset

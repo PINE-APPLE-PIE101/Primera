@@ -1,0 +1,5 @@
+#include "_interaction_panel.dm"
+
+#include "code/interaction_catalog.dm"
+#include "code/interaction_menu.dm"
+#include "code/interaction_human.dm"

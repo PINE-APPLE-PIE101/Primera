@@ -171,7 +171,7 @@ GLOBAL_LIST_EMPTY(order_console_products)
 
 			var/obj/item/card/id/used_id_card = living_user.get_idcard(TRUE)
 			if(!used_id_card || !used_id_card.registered_account)
-				say("No bank account detected!")
+				say("Банковский счёт не обнаружен!")
 				return
 			if(!purchase_items(used_id_card))
 				return
@@ -185,7 +185,7 @@ GLOBAL_LIST_EMPTY(order_console_products)
 				return
 			var/obj/item/card/id/used_id_card = living_user.get_idcard(TRUE)
 			if(!used_id_card || !used_id_card.registered_account)
-				say("No bank account detected!")
+				say("Банковский счёт не обнаружен!")
 				return
 			if(!purchase_items(used_id_card, express = TRUE))
 				return
@@ -224,7 +224,7 @@ GLOBAL_LIST_EMPTY(order_console_products)
 /obj/machinery/computer/order_console/proc/purchase_items(obj/item/card/id/card, express = FALSE)
 	var/final_cost = round(get_total_cost() * (express ? express_cost_multiplier : cargo_cost_multiplier))
 	if(final_cost > 0 && !subtract_points(final_cost, card))
-		say("Sorry, but you do not have enough [credit_type].")
+		say("Извините, но у вас недостаточно [credit_type].")
 		return FALSE
 	if(isnum(free_uses)) // Factored in cost already
 		free_uses = max(0, free_uses - values_sum(grocery_list))

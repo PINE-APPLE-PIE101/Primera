@@ -62,7 +62,7 @@
 /obj/item/machine_remote/ui_interact(mob/user, datum/tgui/ui)
 	if(!COOLDOWN_FINISHED(src, timeout_time))
 		playsound(src, 'sound/machines/synth/synth_no.ogg', 30 , TRUE)
-		say("Remote control disabled temporarily. Please try again soon.")
+		say("Дистанционное управление временно отключено. Пожалуйста, повторите попытку позже.")
 		return FALSE
 	if(!controlling_machine_or_bot)
 		return
@@ -81,7 +81,7 @@
 		return CLICK_ACTION_BLOCKING
 	if(!controlling_machine_or_bot)
 		return CLICK_ACTION_BLOCKING
-	say("Remote control over [controlling_machine_or_bot] stopped.")
+	say("Дистанционное управление [controlling_machine_or_bot] остановлено.")
 	remove_old_machine()
 	return CLICK_ACTION_SUCCESS
 
@@ -93,7 +93,7 @@
 /obj/item/machine_remote/ranged_interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
 	if(!COOLDOWN_FINISHED(src, timeout_time))
 		playsound(src, 'sound/machines/synth/synth_no.ogg', 30 , TRUE)
-		say("Remote control disabled temporarily. Please try again soon.")
+		say("Дистанционное управление временно отключено. Пожалуйста, повторите попытку позже.")
 		return ITEM_INTERACT_BLOCKING
 	if(!ismachinery(interacting_with) && !isbot(interacting_with))
 		return NONE
@@ -112,12 +112,12 @@
 	if(istype(new_machine, /obj/machinery/power/apc))
 		var/obj/machinery/power/apc/new_apc = new_machine
 		if(new_apc.aidisabled)
-			say("AI wire cut, machine uncontrollable.")
+			say("Провод ИИ перерезан, управление машиной невозможно.")
 			return
 	else if(istype(new_machine, /obj/machinery/door/airlock))
 		var/obj/machinery/door/airlock/new_airlock = new_machine
 		if(!new_airlock.canAIControl())
-			say("AI wire cut, machine uncontrollable.")
+			say("Провод ИИ перерезан, управление машиной невозможно.")
 			return
 	controlling_machine_or_bot = new_machine
 	controlling_machine_or_bot.add_overlay(bug_appearance)

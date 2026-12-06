@@ -8,6 +8,7 @@
 		"blood_worm" = /datum/dynamic_ruleset/roundstart/blood_worm,
 		"heretic" = /datum/dynamic_ruleset/roundstart/heretic,
 		"vampire" = /datum/dynamic_ruleset/roundstart/vampire,
+		"space_ninja" = /datum/dynamic_ruleset/roundstart/space_ninja,
 	)
 	/// Ckey -> selected role ID. This is never saved to player preferences.
 	var/list/antag_token_requests = list()

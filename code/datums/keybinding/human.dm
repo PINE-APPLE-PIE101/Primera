@@ -5,6 +5,13 @@
 /datum/keybinding/human/can_use(client/user)
 	return ishuman(user.mob)
 
+/datum/keybinding/human/katana_parry
+	hotkey_keys = list("ShiftG")
+	name = "katana_parry"
+	full_name = "Парирование катаной"
+	description = "Удерживайте, чтобы парировать удары и снаряды энергетической катаной клана Паука."
+	keybind_signal = COMSIG_KB_HUMAN_KATANA_PARRY
+
 /datum/keybinding/human/quick_equip
 	hotkey_keys = list("E")
 	name = "quick_equip"

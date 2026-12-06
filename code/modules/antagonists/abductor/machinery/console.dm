@@ -230,7 +230,7 @@
 
 /obj/machinery/abductor/console/proc/AddSnapshot(mob/living/carbon/human/target)
 	if(target.can_block_magic(MAGIC_RESISTANCE_MIND, charge_cost = 0))
-		say("Unable to get a proper scan of subject! Something is shielding [target]'s mind!")
+		say("Не удаётся провести полноценное сканирование субъекта! Что-то экранирует разум [target]!")
 		return
 	var/datum/icon_snapshot/entry = new
 	entry.name = target.name
@@ -280,7 +280,7 @@
 /obj/machinery/abductor/console/proc/Dispense(items_list, cost=1)
 	if(experiment && experiment.credits >= cost)
 		experiment.credits -=cost
-		say("Incoming supply!")
+		say("Входящее снабжение!")
 		var/drop_location = loc
 		if(pad)
 			flick("alien-pad", pad)
@@ -289,4 +289,4 @@
 			for(var/i in 1 to items_list[each_item])
 				new each_item(drop_location)
 	else
-		say("Insufficent data!")
+		say("Недостаточно данных!")

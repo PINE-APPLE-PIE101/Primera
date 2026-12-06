@@ -134,17 +134,17 @@
 	if(occupant in history)
 		return "Specimen already in database."
 	if(occupant.stat == DEAD)
-		say("Specimen deceased - please provide fresh sample.")
+		say("Образец мёртв — пожалуйста, предоставьте свежий образец.")
 		return "Specimen deceased."
 	var/obj/item/organ/heart/gland/GlandTest = locate() in occupant.organs
 	if(!GlandTest)
-		say("Experimental dissection not detected!")
+		say("Экспериментальное вскрытие не обнаружено!")
 		return "No glands detected!"
 	if(occupant.mind != null && occupant.ckey != null)
 		LAZYINITLIST(abductee_minds)
 		LAZYADD(history, occupant)
 		LAZYADD(abductee_minds, occupant.mind)
-		say("Processing specimen...")
+		say("Обработка образца...")
 		sleep(0.5 SECONDS)
 		switch(text2num(type))
 			if(1)
@@ -171,7 +171,7 @@
 			playsound(src.loc, 'sound/machines/buzz/buzz-sigh.ogg', 50, TRUE)
 			return "Experiment failed! No replacement organ detected."
 	else
-		say("Brain activity nonexistent - disposing sample...")
+		say("Мозговая активность отсутствует — утилизация образца...")
 		open_machine()
 		send_back(occupant)
 		return "Specimen braindead - disposed."

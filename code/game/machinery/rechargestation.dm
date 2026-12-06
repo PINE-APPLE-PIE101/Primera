@@ -124,20 +124,20 @@
 /obj/machinery/recharge_station/proc/toggle_restock(mob/user)
 	if(sendmats)
 		sendmats = FALSE
-		say("Restocking from ore silo: disabled.")
+		say("Пополнение из рудного силоса: отключено.")
 		return
 	if(state_open || !occupant)
 		return
 	if(!iscyborg(occupant))
 		return
 	if(!materials.silo)
-		say("Error: ore silo connection offline.")
+		say("Ошибка: соединение с рудным силосом отсутствует.")
 		return
 	if(materials.on_hold())
-		say("Error: ore silo access denied.")
+		say("Ошибка: доступ к рудному силосу запрещён.")
 		return FALSE
 	sendmats = TRUE
-	say("Restocking from ore silo: enabled.")
+	say("Пополнение из рудного силоса: включено.")
 
 /obj/machinery/recharge_station/interact(mob/user)
 	toggle_open()

@@ -257,6 +257,12 @@ SUBSYSTEM_DEF(sounds)
 	sound_lengths[file_path] = as_num
 	return as_num
 
+/// Removes a cached sound duration entry when an ephemeral file is deleted from disk.
+/datum/controller/subsystem/sounds/proc/clear_sound_length(file_path)
+	if(!istext(file_path) || !length(sound_lengths))
+		return
+	sound_lengths -= file_path
+
 /datum/controller/subsystem/sounds/proc/init_sound_keys()
 	for(var/datum/sound_effect/sfx as anything in subtypesof(/datum/sound_effect))
 		// this is for the assoc subtype

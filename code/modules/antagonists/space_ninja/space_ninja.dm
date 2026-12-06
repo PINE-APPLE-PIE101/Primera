@@ -15,6 +15,8 @@
 	desensitized_modifier = DESENSITIZED_THRESHOLD
 	///Whether or not this ninja will obtain objectives
 	var/give_objectives = TRUE
+	/// Название контракта, выданного кланом.
+	var/mission_name
 
 /**
  * Proc that equips the space ninja outfit on a given individual.  By default this is the owner of the antagonist datum.
@@ -55,62 +57,43 @@
 /datum/objective/research_secrets
 	explanation_text = "Используйте свои перчатки на сервере РНД, чтобы саботировать исследовательские проекты. Помните, что ИИ будет предупрежден, как только вы начнете!"
 
-/**
- * Proc that adds all the ninja's objectives to the antag datum.
- *
- * Proc that adds all the ninja's objectives to the antag datum.  Called when the datum is gained.
- */
-/datum/antagonist/ninja/proc/addObjectives()
-	//Cyborg Hijack: Flag set to complete in the DrainAct in ninjaDrainAct.dm
-	var/datum/objective/hijack = new /datum/objective/cyborg_hijack()
-	objectives += hijack
-
-	// Break into science and mess up their research. Only add this objective if the similar steal objective is possible.
-	var/datum/objective/research_secrets/sabotage_research = new /datum/objective/research_secrets()
-	objectives += sabotage_research
-
-	//Door jacks, flag will be set to complete on when the last door is hijacked
-	var/datum/objective/door_jack/doorobjective = new /datum/objective/door_jack()
-	doorobjective.doors_required = rand(15,40)
-	doorobjective.explanation_text = "Используйте свои перчатки, чтобы взломать [doorobjective.doors_required] шлюзов на станции."
-	objectives += doorobjective
-
-	//Explosive plant, the bomb will register its completion on priming
-	var/datum/objective/plant_explosive/bombobjective = new /datum/objective/plant_explosive()
-	for(var/sanity in 1 to 100) // 100 checks at most.
-		var/area/selected_area = pick(GLOB.areas)
-		if(!is_station_level(selected_area.z) || !(selected_area.area_flags & VALID_TERRITORY))
-			continue
-		bombobjective.detonation_location = selected_area
-		break
-	if(bombobjective.detonation_location)
-		bombobjective.explanation_text = "Взорвите выданную вам бомбу в [bombobjective.detonation_location].  Учтите, что бомба не будет работать в любом другом месте!"
-		objectives += bombobjective
-
-	//Security Scramble, set to complete upon using your gloves on a security console
-	var/datum/objective/securityobjective = new /datum/objective/security_scramble()
-	objectives += securityobjective
-
-	//Message of Terror, set to complete upon using your gloves a communication console
-	var/datum/objective/communicationobjective = new /datum/objective/terror_message()
-	objectives += communicationobjective
-
-	//Survival until end
-	var/datum/objective/survival = new /datum/objective/survive()
-	survival.owner = owner
-	objectives += survival
-
 /datum/antagonist/ninja/greet()
 	. = ..()
 	SEND_SOUND(owner.current, sound('sound/music/antag/ninja_greeting.ogg'))
 	to_chat(owner.current, span_danger("Я элитный наёмник из могущественного клана Паука!"))
 	to_chat(owner.current, span_warning("Неожиданность - мое оружие. Тень - моя броня. Без них, Я - ничто."))
-	to_chat(owner.current, span_notice("Станция находится в [dir2text(get_dir(owner.current, locate(world.maxx/2, world.maxy/2, owner.current.z)))]. Брошенный сюрикен станет отличным способом попасть туда."))
+	if(mission_name)
+		to_chat(owner.current, span_notice("Контракт клана — [mission_name]."))
+	to_chat(owner.current, span_notice("Выберите программы костюма в SpiderOS. На юге от додзё стоит шаттл «Омбра». Его навигационный компьютер позволяет выбрать место посадки."))
 	owner.announce_objectives()
 
+/datum/antagonist/ninja/can_be_owned(datum/mind/new_owner)
+	var/datum/mind/candidate = new_owner || owner
+	return ishuman(candidate?.current) && ..()
+
+/// The randomly assigned callsign remains valid if the player cancels or changes bodies.
+/datum/antagonist/ninja/proc/choose_callsign(mob/living/carbon/human/operative)
+	if(!operative.client)
+		return
+	var/callsign = sanitize_name(reject_bad_text(tgui_input_text(operative, "Каким именем клан будет называть вас?", "Позывной", operative.real_name, MAX_NAME_LEN)))
+	if(callsign && !QDELETED(src) && !QDELETED(operative) && owner?.current == operative && IS_SPACE_NINJA(operative) == src)
+		operative.fully_replace_character_name(operative.real_name, callsign)
+
+/datum/antagonist/ninja/ui_static_data(mob/user)
+	. = ..()
+	.["mission_name"] = mission_name
+
 /datum/antagonist/ninja/on_gain()
+	SSmapping.lazy_load_template(LAZY_TEMPLATE_KEY_NINJA_DOJO)
+	if(QDELETED(src) || !ishuman(owner?.current))
+		return
+	var/mob/living/carbon/human/operative = owner.current
+	operative.unequip_everything()
+	operative.fully_replace_character_name(operative.real_name, "[pick(GLOB.ninja_titles)] [pick(GLOB.ninja_names)]")
+	operative.dna.update_dna_identity()
+	INVOKE_ASYNC(src, PROC_REF(choose_callsign), operative)
 	if(give_objectives)
-		addObjectives()
+		assign_clan_mission()
 	addMemories()
 	equip_space_ninja(owner.current)
 	owner.current.add_quirk(/datum/quirk/freerunning, announce = FALSE)
@@ -119,6 +102,8 @@
 	return ..()
 
 /datum/antagonist/ninja/admin_add(datum/mind/new_owner,mob/admin)
+	if(!choose_admin_contract(admin) || QDELETED(new_owner) || !ishuman(new_owner.current))
+		return
 	new_owner.set_assigned_role(SSjob.get_job_type(/datum/job/space_ninja))
 	new_owner.add_antag_datum(src)
 	message_admins("[key_name_admin(admin)] has ninja'ed [key_name_admin(new_owner)].")
@@ -126,7 +111,7 @@
 
 /datum/antagonist/ninja/on_respawn(mob/new_character)
 	equip_space_ninja()
-	var/turf/spawnpoint = find_space_spawn()
+	var/turf/spawnpoint = get_ninja_spawn()
 	if(spawnpoint)
 		new_character.forceMove(spawnpoint)
 	return TRUE

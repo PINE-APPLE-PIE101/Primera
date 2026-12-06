@@ -40,6 +40,11 @@
 		return
 	if(QDELETED(user) || QDELETED(target) || !can_enthrall(user, target))
 		return
+	var/obj/item/mod/control/pre_equipped/ninja/suit = target.back
+	if(istype(suit) && suit.vampire_countermeasures && suit.active && suit.operator(target))
+		target.adjust_organ_loss(ORGAN_SLOT_BRAIN, 20)
+		target.visible_message(span_warning("[target] сопротивляется подчинению!"), span_userdanger("Укол в шею прерывает чужое влияние. Голова раскалывается от боли."))
+		return
 	SEND_SIGNAL(src, COMSIG_VAMPIRE_ABILITY_DEDUCT_BLOOD)
 	if(!(SEND_SIGNAL(owner, COMSIG_VAMPIRE_ABILITY_ENTHRALL, target) & COMPONENT_VAMPIRE_ABILITY_ENTHRALLED))
 		to_chat(user, span_warning("Разум [target.declent_ru(ACCUSATIVE)] ускользает из вашей хватки."))

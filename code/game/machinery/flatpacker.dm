@@ -335,14 +335,14 @@
 			if(QDELETED(inserted_board))
 				return
 			if(print_tier > max_part_tier)
-				say("Design too complex.")
+				say("Чертёж слишком сложный.")
 				return
 			for(var/obj/item/component as anything in inserted_board.flatpack_components)
 				if(inserted_board.req_components[component] != get_flatpack_component_count(component))
-					say("Not enough [get_flatpack_component_name(component)].")
+					say("Недостаточно [get_flatpack_component_name(component)].")
 					return
 			if(!materials.has_materials(needed_mats, creation_efficiency))
-				say("Not enough materials to begin production.")
+				say("Недостаточно материалов для начала производства.")
 				return
 			playsound(src, 'sound/items/tools/rped.ogg', 50, TRUE)
 
@@ -370,7 +370,7 @@
 
 			//we use initial(active_power_usage) because higher tier parts will have higher active usage but we have no benefit from it
 			if(!directly_use_energy(ROUND_UP((amount / MAX_STACK_SIZE) * 0.4 * initial(active_power_usage))))
-				say("No power to dispense sheets")
+				say("Нет питания для выдачи листов.")
 				return
 
 			materials.retrieve_stack(amount, material)

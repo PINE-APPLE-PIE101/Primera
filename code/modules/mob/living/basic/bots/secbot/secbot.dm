@@ -218,18 +218,18 @@
 		return FALSE
 	var/obj/item/card/id/target_id = human_target.get_idcard()
 	if(!target_id)
-		say("Unable to pay fine: No ID card found.")
+		say("Невозможно оплатить штраф: ID-карта не найдена.")
 		return TRUE
 	var/datum/bank_account/insurance = target_id.registered_account
 	if(!insurance)
-		say("Unable to pay fine: No bank account found.")
+		say("Невозможно оплатить штраф: банковский счёт не найден.")
 		return TRUE
 	if(!insurance.adjust_money(-fair_market_price, "Securitron fine"))
-		say("Unable to pay fine: Not enough funds in account.")
+		say("Невозможно оплатить штраф: недостаточно средств на счёте.")
 		return TRUE
 
 	SSeconomy.get_dep_account(payment_department)?.adjust_money(fair_market_price)
-	say("Fine paid: Thank you for your compliance. Your account been charged [fair_market_price] [MONEY_NAME].")
+	say("Штраф оплачен: благодарим за сотрудничество. С вашего счёта списано [fair_market_price] [MONEY_NAME].")
 	return FALSE
 
 /mob/living/basic/bot/secbot/generate_speak_list()

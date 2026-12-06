@@ -61,7 +61,7 @@
 		computer.balloon_alert(user, "try again in [time_left]!")
 		return FALSE
 	if(!computer.stored_id.trim)
-		computer.say("Requesting ID card has no job assignment registered!")
+		computer.say("У запрашивающей ID-карты не зарегистрирована должность!")
 		return FALSE
 
 	var/list/datum/bounty/crumbs = computer.stored_id.trim.generate_bounty_list()

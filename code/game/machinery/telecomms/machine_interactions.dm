@@ -7,6 +7,7 @@
 	var/tempfreq = FREQ_COMMON
 	/// Illegal frequencies that can't be listened to by telecommunication servers.
 	var/list/banned_frequencies = list(
+		FREQ_SPIDER_CLAN,
 		FREQ_SYNDICATE,
 		FREQ_CENTCOM,
 		FREQ_CTF_RED,

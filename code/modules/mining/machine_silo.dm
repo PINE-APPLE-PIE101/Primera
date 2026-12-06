@@ -226,15 +226,15 @@
 	if(user_data[SILICON_OVERRIDE] || user_data[CHAMELEON_OVERRIDE] || astype(user_data["accesses"], /list)?.Find(ACCESS_QM))
 		return COMPONENT_ORE_SILO_ALLOW
 	if(user_data[ID_READ_FAILURE])
-		physical_receptacle.say("SILO ERR: ID interface failure. Please contact the Head of Personnel.")
+		physical_receptacle.say("ОШИБКА СИЛОСА: сбой интерфейса ID-карты. Пожалуйста, свяжитесь с главой персонала.")
 		return COMPONENT_ORE_SILO_DENY
 	if(!user_data["account_id"] || !isnum(user_data["account_id"]))
 		if(prob(5))
-			physical_receptacle.say("SILO ERR: Bank account ID not found. Initiating anti-communist silo-access policy.")
-		physical_receptacle.say("SILO ERR: No account ID found. Please contact Head of Personnel.")
+			physical_receptacle.say("ОШИБКА СИЛОСА: банковский счёт ID не найден. Запуск антикоммунистической политики доступа к силосу.")
+		physical_receptacle.say("ОШИБКА СИЛОСА: номер счёта не найден. Пожалуйста, свяжитесь с главой персонала.")
 		return COMPONENT_ORE_SILO_DENY
 	if(banned_users.Find(user_data["account_id"]))
-		physical_receptacle.say("SILO ERR: You are banned from using this ore silo.")
+		physical_receptacle.say("ОШИБКА СИЛОСА: вам запрещено пользоваться этим рудным силосом.")
 		return COMPONENT_ORE_SILO_DENY
 	return COMPONENT_ORE_SILO_ALLOW
 

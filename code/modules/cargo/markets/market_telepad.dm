@@ -175,7 +175,7 @@
 
 	if(state_open)
 		if(locate(/mob/living) in tool.get_all_contents())
-			say("Living being detected, cannot sell!")
+			say("Обнаружено живое существо, продажа невозможна!")
 			playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 40, FALSE)
 			return ITEM_INTERACT_BLOCKING
 		if(!user.transferItemToLoc(tool, src))
@@ -192,7 +192,7 @@
 		return
 
 	if(creds_value < restock_cost)
-		say("Insufficient credits!")
+		say("Недостаточно кредитов!")
 		playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 40, FALSE)
 		return ITEM_INTERACT_BLOCKING
 
@@ -272,7 +272,7 @@
 	if(QDELETED(occupant))
 		return
 	if(locate(/mob/living) in occupant.get_all_contents())
-		say("Living being detected, cannot sell!")
+		say("Обнаружено живое существо, продажа невозможна!")
 		playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 40, FALSE)
 		return
 	var/datum/bank_account/account
@@ -281,17 +281,17 @@
 		if(!isliving(user))
 			return
 		if(length(our_market.available_items[/datum/market_item/local_good::category]) >= LTSRBT_MAX_MARKET_ITEMS)
-			say("Local market saturated, buy some goods first!")
+			say("Местный рынок перенасыщен, сначала купите что-нибудь!")
 			playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 40, FALSE)
 			return
 		var/mob/living/living_user = user
 		var/obj/item/card/id/card = living_user.get_idcard(TRUE)
 		if(!(card?.registered_account))
-			say("No bank account to charge market fees detected!")
+			say("Не обнаружен банковский счёт для списания рыночной комиссии!")
 			playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 40, FALSE)
 			return
 		if(!card.registered_account.adjust_money(-PLACE_ON_MARKET_COST, "Market: Placement Fee"))
-			say("Insufficient credits!")
+			say("Недостаточно кредитов!")
 			playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 40, FALSE)
 			return
 		account = card.registered_account
@@ -305,7 +305,7 @@
 	item.moveToNullspace()
 	//Something happened and the item was deleted or relocated as soon as it was moved to nullspace.
 	if(QDELETED(item) || item.loc != null)
-		say("Runtime at market_placement.dm, line 153: item gone!") //metajoke
+		say("Ратайм в market_placement.dm, строка 153: предмет исчез!") //metajoke
 		return
 	var/datum/market_item/local_good/new_item = new(item, account)
 	new_item.name = name_to_use
@@ -314,7 +314,7 @@
 
 	our_market.add_item(new_item)
 
-	say("Item placed on the market!")
+	say("Предмет выставлен на рынок!")
 	playsound(src, 'sound/effects/cashregister.ogg', 40, FALSE)
 	COOLDOWN_START(src, recharge_cooldown, recharge_time * 3)
 

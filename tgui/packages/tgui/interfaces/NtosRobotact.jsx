@@ -38,6 +38,7 @@ export const NtosRobotactContent = (props) => {
     integrity,
     lampIntensity,
     lampConsumption,
+    eyeLights,
     cover,
     locomotion,
     wireModule,
@@ -201,6 +202,14 @@ export const NtosRobotactContent = (props) => {
                         content={sensors}
                         onClick={() => act('toggleSensors')}
                       />
+                    </LabeledList.Item>
+                    <LabeledList.Item label="Подсветка глаз">
+                      <Button.Checkbox
+                        checked={!!eyeLights}
+                        onClick={() => act('toggleEyeLights')}
+                      >
+                        {eyeLights ? 'Включена' : 'Выключена'}
+                      </Button.Checkbox>
                     </LabeledList.Item>
                     <LabeledList.Item
                       label={`Stored Photos (${printerPictures})`}

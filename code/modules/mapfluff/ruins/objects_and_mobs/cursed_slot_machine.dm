@@ -66,7 +66,7 @@
 		return FALSE
 
 	if(signal_value & SLOT_MACHINE_USE_CANCEL) // failsafe in case we don't want to let the machine be used for some reason (like if we're maxed out on curses but not getting gibbed)
-		say("We're sorry, but we can no longer serve you at this establishment.")
+		say("Извините, но мы больше не можем обслуживать вас в этом заведении.")
 		return FALSE
 
 	in_use = TRUE

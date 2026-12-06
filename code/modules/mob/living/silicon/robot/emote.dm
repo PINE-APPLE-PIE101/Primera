@@ -7,6 +7,7 @@
 	key = "boop"
 	key_third_person = "boops"
 	message = "boops."
+	message_param = "boops at %t."
 
 /datum/emote/silicon/beep
 	key = "beep"

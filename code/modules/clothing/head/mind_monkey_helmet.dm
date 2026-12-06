@@ -45,7 +45,7 @@
 		playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 30, TRUE)
 		return
 	if(!(GLOB.ghost_role_flags & GHOSTROLE_STATION_SENTIENCE))
-		say("ERROR: Central Command has temporarily outlawed monkey sentience helmets in this sector. NEAREST LAWFUL SECTOR: 2.537 million light years away.")
+		say("ОШИБКА: Центральное Командование временно запретило шлемы разума для обезьян в этом секторе. БЛИЖАЙШИЙ РАЗРЕШЁННЫЙ СЕКТОР: в 2,537 миллионах световых лет отсюда.")
 		return
 	magnification = user //this polls ghosts
 	visible_message(span_warning("[src] powers up!"))

@@ -972,7 +972,7 @@
 	inhand_icon_state = "ninja_sheath"
 	worn_icon_state = "ninja_sheath"
 	storage_type = /datum/storage/ninja_sheath
-	stored_blade = /obj/item/energy_katana
+	stored_blade = /obj/item/energy_katana/spider_clan
 
 /obj/item/storage/belt/sheath/hanzo_katana
 	name = "hanzo katana sheath"

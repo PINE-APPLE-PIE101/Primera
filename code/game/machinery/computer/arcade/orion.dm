@@ -107,7 +107,7 @@
 		return // enough harassing them
 
 	if(gamers[gamer] == ORION_GAMER_PAMPHLET)
-		say("WARNING: Continued antisocial behavior detected: Dispensing self-help literature.")
+		say("ВНИМАНИЕ: Обнаружено продолжительное антисоциальное поведение: выдача литературы по самопомощи.")
 		new /obj/item/paper/pamphlet/violent_video_games(drop_location())
 		gamers[gamer]--
 		return
@@ -418,7 +418,7 @@
 		killed_crew += 1 //if there was no suspected lings, this is just plain murder
 	playsound(loc,'sound/items/weapons/gun/pistol/shot.ogg', 100, TRUE)
 	if(!settlers.len || !alive)
-		say("The last crewmember [sheriff], shot themselves, GAME OVER!")
+		say("Последний член экипажа [sheriff] застрелился, ИГРА ОКОНЧЕНА!")
 		if(obj_flags & EMAGGED)
 			gamer.investigate_log("has been killed by an emagged Orion Trail game.", INVESTIGATE_DEATHS)
 			gamer.death()
@@ -428,7 +428,7 @@
 			report_player(gamer)
 	else if(obj_flags & EMAGGED)
 		if(findtext(gamer.name, sheriff))
-			say("The crew of the ship chose to kill [gamer]!")
+			say("Экипаж корабля решил убить [gamer]!")
 			gamer.investigate_log("has been killed by an emagged Orion Trail game.", INVESTIGATE_DEATHS)
 			gamer.death()
 
@@ -464,7 +464,7 @@
 /obj/machinery/computer/arcade/orion_trail/proc/win(mob/living/user)
 	user.won_game()
 	gameStatus = ORION_STATUS_START
-	say("Congratulations, you made it to Orion!")
+	say("Поздравляем, вы добрались до Ориона!")
 	if(obj_flags & EMAGGED)
 		new /obj/item/orion_ship(loc)
 		message_admins("[ADMIN_LOOKUPFLW(user)] made it to Orion on an emagged machine and got an explosive toy ship.")
@@ -525,13 +525,13 @@
 	var/time_for_next_level
 	switch(dialogue_level)
 		if(0)
-			say("This is ship ID #[rand(1,1000)] to Orion Port Authority. We're coming in for landing, over.")
+			say("Это борт #[rand(1,1000)], вызываю диспетчерскую порта Орион. Заходим на посадку, приём.")
 			time_for_next_level = 2 SECONDS
 		if(1)
-			say("Uh, Port? Having some issues with our reactor, could you check it out? Over.")
+			say("Эм, порт? У нас тут проблемы с реактором, не могли бы вы проверить? Приём.")
 			time_for_next_level = 3 SECONDS
 		if(2)
-			say("Oh, God! Code Eight! CODE EIGHT! IT'S GONNA BL-")
+			say("О боже! Код восемь! КОД ВОСЕМЬ! ОН СЕЙЧАС РВАН-")
 			playsound(loc, 'sound/machines/buzz/buzz-sigh.ogg', 25, TRUE)
 			time_for_next_level = 0.36 SECONDS
 		if(3 to INFINITY)

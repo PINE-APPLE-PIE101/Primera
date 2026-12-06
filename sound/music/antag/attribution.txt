@@ -1,5 +1,6 @@
 sound/instrumental/antag/abductee.ogg is from "Warp SFX" https://freesound.org/people/Breviceps/sounds/453391 (CC0)
 sound/instrumental/antag/brainwash.ogg is made by FeiH from https://github.com/OracleStation/OracleStation/pull/1122/commits/b28fbbad715b96db029a8e8df38b1357a58daec1
+ninja_greeting.ogg is the Spider Clan greeting from the SS220 Paradise contributors, distributed under CC BY-SA 3.0. Source: https://github.com/ss220-space/Paradise/blob/44ebf8cafcfff554bac92b601b9fa126b1aef72a/sound/ambience/antag/ninja_greeting.ogg
 sound/instrumental/antag/hypnosis.ogg is from "Flashback.wav" https://freesound.org/people/Sclolex/sounds/342103 (CC0)
 
 {

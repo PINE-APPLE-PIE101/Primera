@@ -37,12 +37,12 @@ runs:
       shell: bash
       run: |
         sudo dpkg --add-architecture i386
-        # Install restored packages directly so a cache hit does not depend on the mirror.
-        if ! sudo apt-get install -y --no-install-recommends \
+        # A cache from another runner image can require removing MySQL. Let APT resolve that case online.
+        if ! sudo apt-get install -y --no-install-recommends --no-remove \
           -o Dir::Etc::sourcelist= -o Dir::Etc::sourceparts= "$HOME"/apt-cache/*.deb; then
           sudo apt-get update -qq
           sudo cp ~/apt-cache/*.deb /var/cache/apt/archives/
-          sudo apt-get install -y --no-install-recommends libcurl4t64:i386
+          sudo apt-get install -y --no-install-recommends --no-remove libcurl4t64:i386
         fi
 
     - name: Find fastest APT mirror
@@ -59,7 +59,7 @@ runs:
         sudo dpkg --add-architecture i386
         sudo apt-get update -qq
         sudo rm -f /var/cache/apt/archives/*.deb
-        sudo apt-get install -y -o Keep-Downloaded-Packages=true --no-install-recommends libcurl4t64:i386
+        sudo apt-get install -y -o Keep-Downloaded-Packages=true --no-install-recommends --no-remove libcurl4t64:i386
         mkdir -p ~/apt-cache
         cp /var/cache/apt/archives/*.deb ~/apt-cache/
 

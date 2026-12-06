@@ -13,6 +13,8 @@
 	if(low_power_mode)
 		if(cell?.charge)
 			low_power_mode = FALSE
+			update_icons()
+			niko_standby_action?.build_all_button_icons(UPDATE_BUTTON_STATUS)
 	else if(!IS_UNCONSCIOUS_OR_CRIT(src))
 		use_energy(seconds_per_tick)
 
@@ -26,6 +28,7 @@
 		drop_all_held_items()
 		low_power_mode = TRUE
 		toggle_headlamp(TRUE)
+		niko_standby_action?.build_all_button_icons(UPDATE_BUTTON_STATUS)
 	diag_hud_set_borgcell()
 
 /mob/living/silicon/robot/proc/handle_robot_hud_updates()

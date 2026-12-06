@@ -278,11 +278,11 @@
 		return
 
 	if(processing)
-		say("Already working!")
+		say("Уже работает!")
 		return
 
 	if(!(locate(/obj/item/food) in contents))
-		say("No food items found!")
+		say("Пищевые продукты не найдены!")
 		return
 
 	begin_processing()
@@ -376,7 +376,7 @@
 			return FALSE
 
 		if(beaker.reagents.maximum_volume - beaker.reagents.total_volume < amount)
-			say("Warning: Attached container does not have enough free capacity!")
+			say("Внимание: в подключённой ёмкости недостаточно свободного места!")
 			return FALSE
 
 		if(!use_biomass(design.materials, amount))

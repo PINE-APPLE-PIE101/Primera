@@ -135,9 +135,9 @@
 		return
 	var/atom/movable/found_loot = find_random_loot()
 	if(!found_loot)
-		say("No valuables located. Try again later.")
+		say("Ценностей не обнаружено. Повторите попытку позже.")
 	else
-		say("Located: [found_loot.name] at [get_area_name(found_loot)]")
+		say("Обнаружено: [found_loot.name] в [get_area_name(found_loot)]")
 
 	COOLDOWN_START(src, locate_cooldown, 10 SECONDS)
 

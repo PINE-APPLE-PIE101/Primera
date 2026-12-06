@@ -327,37 +327,10 @@
 						null, span_hear("Вы слышите шорох одежды."), DEFAULT_MESSAGE_RANGE, list(helper, src))
 		to_chat(helper, span_notice("Вы трясете [declent_ru(ACCUSATIVE)], пытаясь [ru_p_them()] поднять!"))
 		to_chat(src, span_notice("[capitalize(helper.declent_ru(NOMINATIVE))] трясет вас, чтобы вас поднять!"))
-	else if(check_zone(helper.zone_selected) == BODY_ZONE_HEAD && get_bodypart(BODY_ZONE_HEAD)) //Headpats!
-		helper.visible_message(span_notice("[capitalize(helper.declent_ru(NOMINATIVE))] гладит [declent_ru(ACCUSATIVE)] по голове, чтобы поднять [ru_p_them()] настроение!"), \
-					null, span_hear("Вы слышите тихое поглаживание."), DEFAULT_MESSAGE_RANGE, list(helper, src))
-		to_chat(helper, span_notice("Вы гладите [declent_ru(ACCUSATIVE)] по голове, чтобы поднять [ru_p_them()] настроение!"))
-		to_chat(src, span_notice("[capitalize(helper.declent_ru(NOMINATIVE))] гладит вас по голове, чтобы поднять ваше настроение!"))
-
-		share_blood_on_touch(helper, ITEM_SLOT_HEAD|ITEM_SLOT_MASK)
-		if(HAS_TRAIT(src, TRAIT_BADTOUCH))
-			to_chat(helper, span_warning("[capitalize(declent_ru(NOMINATIVE))] выглядит заметно расстроенно, когда вы гладите [ru_p_them()] по голове."))
-
-	else if ((helper.zone_selected == BODY_ZONE_PRECISE_GROIN) && !isnull(src.get_organ_by_type(/obj/item/organ/tail)))
-		helper.visible_message(span_notice("[capitalize(helper.declent_ru(NOMINATIVE))] дергает за хвост [declent_ru(GENITIVE)]!"), \
-					null, span_hear("Вы слышите тихое поглаживание."), DEFAULT_MESSAGE_RANGE, list(helper, src))
-		to_chat(helper, span_notice("Вы дергаете за хвост [declent_ru(GENITIVE)]!"))
-		to_chat(src, span_notice("[capitalize(helper.declent_ru(NOMINATIVE))] дергает вас за хвост!"))
-		if(HAS_TRAIT(src, TRAIT_BADTOUCH)) //How dare they!
-			to_chat(helper, span_warning("[capitalize(declent_ru(NOMINATIVE))] издает ворчащий звук, когда вы дергаете за [ru_p_them()] хвост!"))
-		else
-			add_mood_event("tailpulled", /datum/mood_event/tailpulled)
-
-	else if ((helper.zone_selected == BODY_ZONE_PRECISE_GROIN) && (istype(get_item_by_slot(ITEM_SLOT_HEAD), /obj/item/clothing/head/costume/kitty) || istype(get_item_by_slot(ITEM_SLOT_HEAD), /obj/item/clothing/head/collectable/kitty)))
-		var/obj/item/clothing/head/faketail = get_item_by_slot(ITEM_SLOT_HEAD) // Should probably be COMSIG_CARBON_PRE_MISC_HELP
-		helper.visible_message(span_danger("[capitalize(helper.declent_ru(NOMINATIVE))] дергает за хвост [declent_ru(GENITIVE)]... и хвост отрывается!"), \
-					null, span_hear("Вы слышите звук разрыва."), DEFAULT_MESSAGE_RANGE, list(helper, src))
-		to_chat(helper, span_danger("Вы дергаете за хвост [declent_ru(GENITIVE)]... и хвост отрывается!"))
-		to_chat(src, span_userdanger("[capitalize(helper.declent_ru(NOMINATIVE))] дергает вас за хвост... и хвост отрывается!"))
-		playsound(loc, 'sound/effects/cloth_rip.ogg', 75, TRUE)
-		dropItemToGround(faketail)
-		helper.put_in_hands(faketail)
-		helper.add_mood_event("rippedtail", /datum/mood_event/rippedtail)
-
+	else if(check_zone(helper.zone_selected) == BODY_ZONE_HEAD && get_bodypart(BODY_ZONE_HEAD))
+		do_headpat(helper)
+	else if((helper.zone_selected == BODY_ZONE_PRECISE_GROIN) && has_pullable_tail())
+		do_tail_pull(helper)
 	else
 		if (helper.grab_state >= GRAB_AGGRESSIVE)
 			helper.visible_message(span_notice("[capitalize(helper.declent_ru(NOMINATIVE))] заключает [declent_ru(ACCUSATIVE)] в крепких медвежьих объятиях!"), \
@@ -423,6 +396,53 @@
 	// Shake animation
 	if (incapacitated)
 		shake_up_animation()
+
+/// Performs a headpat on src from helper; returns TRUE if src has a head bodypart.
+/mob/living/carbon/proc/do_headpat(mob/living/carbon/helper)
+	if(!get_bodypart(BODY_ZONE_HEAD))
+		return FALSE
+	helper.visible_message(span_notice("[capitalize(helper.declent_ru(NOMINATIVE))] гладит [declent_ru(ACCUSATIVE)] по голове, чтобы поднять [ru_p_them()] настроение!"), \
+		null, span_hear("Вы слышите тихое поглаживание."), DEFAULT_MESSAGE_RANGE, list(helper, src))
+	to_chat(helper, span_notice("Вы гладите [declent_ru(ACCUSATIVE)] по голове, чтобы поднять [ru_p_them()] настроение!"))
+	to_chat(src, span_notice("[capitalize(helper.declent_ru(NOMINATIVE))] гладит вас по голове, чтобы поднять ваше настроение!"))
+
+	share_blood_on_touch(helper, ITEM_SLOT_HEAD|ITEM_SLOT_MASK)
+	if(HAS_TRAIT(src, TRAIT_BADTOUCH))
+		to_chat(helper, span_warning("[capitalize(declent_ru(NOMINATIVE))] выглядит заметно расстроенно, когда вы гладите [ru_p_them()] по голове."))
+	return TRUE
+
+/// Returns TRUE if src currently has a pullable tail organ or kitty tail hat.
+/mob/living/carbon/proc/has_pullable_tail()
+	if(!isnull(get_organ_by_type(/obj/item/organ/tail)))
+		return TRUE
+	var/obj/item/head_item = get_item_by_slot(ITEM_SLOT_HEAD)
+	return istype(head_item, /obj/item/clothing/head/costume/kitty) || istype(head_item, /obj/item/clothing/head/collectable/kitty)
+
+/// Performs a tail pull on src from helper; returns TRUE if a real or kitty tail was pulled.
+/mob/living/carbon/proc/do_tail_pull(mob/living/carbon/helper)
+	if(!isnull(get_organ_by_type(/obj/item/organ/tail)))
+		helper.visible_message(span_notice("[capitalize(helper.declent_ru(NOMINATIVE))] дергает за хвост [declent_ru(GENITIVE)]!"), \
+			null, span_hear("Вы слышите тихое поглаживание."), DEFAULT_MESSAGE_RANGE, list(helper, src))
+		to_chat(helper, span_notice("Вы дергаете за хвост [declent_ru(GENITIVE)]!"))
+		to_chat(src, span_notice("[capitalize(helper.declent_ru(NOMINATIVE))] дергает вас за хвост!"))
+		if(HAS_TRAIT(src, TRAIT_BADTOUCH))
+			to_chat(helper, span_warning("[capitalize(declent_ru(NOMINATIVE))] издает ворчащий звук, когда вы дергаете за [ru_p_them()] хвост!"))
+		else
+			add_mood_event("tailpulled", /datum/mood_event/tailpulled)
+		return TRUE
+
+	var/obj/item/clothing/head/faketail = get_item_by_slot(ITEM_SLOT_HEAD)
+	if(istype(faketail, /obj/item/clothing/head/costume/kitty) || istype(faketail, /obj/item/clothing/head/collectable/kitty))
+		helper.visible_message(span_danger("[capitalize(helper.declent_ru(NOMINATIVE))] дергает за хвост [declent_ru(GENITIVE)]... и хвост отрывается!"), \
+			null, span_hear("Вы слышите звук разрыва."), DEFAULT_MESSAGE_RANGE, list(helper, src))
+		to_chat(helper, span_danger("Вы дергаете за хвост [declent_ru(GENITIVE)]... и хвост отрывается!"))
+		to_chat(src, span_userdanger("[capitalize(helper.declent_ru(NOMINATIVE))] дергает вас за хвост... и хвост отрывается!"))
+		playsound(loc, 'sound/effects/cloth_rip.ogg', 75, TRUE)
+		dropItemToGround(faketail)
+		helper.put_in_hands(faketail)
+		helper.add_mood_event("rippedtail", /datum/mood_event/rippedtail)
+		return TRUE
+	return FALSE
 
 /mob/proc/shake_up_animation()
 		var/direction = prob(50) ? -1 : 1

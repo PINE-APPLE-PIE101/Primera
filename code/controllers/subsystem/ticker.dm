@@ -232,6 +232,7 @@ SUBSYSTEM_DEF(ticker)
 		if(!can_continue)
 			log_game("Game failed pre_setup")
 			to_chat(world, "<B>Error setting up game.</B> Reverting to pre-game lobby.")
+			SSdynamic.cancel_antag_token_rulesets()
 			SSjob.reset_occupations()
 			return FALSE
 	else
@@ -290,11 +291,14 @@ SUBSYSTEM_DEF(ticker)
 	set waitfor = FALSE
 
 	// Spawn traitors and stuff
-	SSdynamic.execute_antag_token_rulesets()
+	var/datum/dynamic_ruleset/roundstart/space_ninja/token_ninja = SSdynamic.execute_antag_token_rulesets()
 	for(var/datum/dynamic_ruleset/roundstart/ruleset in SSdynamic.queued_rulesets)
 		ruleset.execute()
 		SSdynamic.unqueue_ruleset(ruleset)
 		SSdynamic.executed_rulesets += ruleset
+	if(token_ninja)
+		SSdynamic.execute_antag_token_ruleset(token_ninja)
+	SScentral.antag_token_requests.Cut()
 	// BANDASTATION EDIT: consider shared operations once, after all roundstart assignments.
 	SEND_SIGNAL(src, COMSIG_TICKER_ROUNDSTART_ROLES_ASSIGNED, GLOB.antagonists.Copy())
 	// Queue roundstart intercept report

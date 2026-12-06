@@ -556,9 +556,9 @@ GLOBAL_LIST_EMPTY_TYPED(integrated_circuits, /obj/item/integrated_circuit)
 					return TRUE
 				if(!marker.marked_atom)
 					port.set_input(null)
-					marker.say("Cleared port ('[port.name]')'s value.")
+					marker.say("Значение порта («[port.name]») очищено.")
 					return TRUE
-				marker.say("Updated port ('[port.name]')'s value to the marked entity.")
+				marker.say("Значение порта («[port.name]») обновлено на отмеченную сущность.")
 				port.set_input(marker.marked_atom)
 				return TRUE
 

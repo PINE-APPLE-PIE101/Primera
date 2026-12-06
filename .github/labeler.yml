@@ -36,35 +36,6 @@
   - changed-files:
       - any-glob-to-any-file: ["tools/UpdatePaths/Scripts/**"]
 
-":feelsgood: Частичная модульность":
-  - all:
-      - changed-files:
-          - any-glob-to-any-file:
-              [
-                "code/**",
-                "icons/**",
-                "sounds/**",
-                "_maps/map_files/**",
-                "tgui/**",
-              ]
-          - any-glob-to-any-file: [modular_bandastation/**]
-      - base-branch: "master"
-      - head-branch: "^(?!merge[-_]upstream$).*"
-
-":finnadie: НЕ МОДУЛЬНО":
-  - all:
-      - changed-files:
-          - any-glob-to-any-file:
-              ["code/**", "icons/**", "sounds/**", "_maps/map_files/**"]
-          - all-globs-to-all-files: "!modular_bandastation/**"
-      - base-branch: "master"
-      - head-branch: "^(?!merge[-_]upstream$).*"
-
-":pray: Слияние с восходящим потоком":
-  - all:
-      - base-branch: "master"
-      - head-branch: "merge[-_]upstream"
-
 ":pencil: Перевод":
   - head-branch: ["^translate", "translate", "^translation", "translation"]
 

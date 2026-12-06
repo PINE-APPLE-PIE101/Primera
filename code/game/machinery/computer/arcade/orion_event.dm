@@ -158,18 +158,18 @@
 
 /datum/orion_event/hull_part/emag_effect(obj/machinery/computer/arcade/orion_trail/game, mob/living/gamer)
 	if(prob(10+gamer_skill))
-		game.say("Something slams into the floor around [game] - luckily, it didn't get through!")
+		game.say("Что-то врезается в пол вокруг [game] — к счастью, не пробило!")
 		playsound(game, 'sound/effects/bang.ogg', 50, TRUE)
 		return
 	playsound(game, 'sound/effects/bang.ogg', 100, TRUE)
 	for(var/turf/open/floor/smashed in orange(1, game))
 		smashed.ScrapeAway()
-	game.say("Something slams into the floor around [game], exposing it to space!")
+	game.say("Что-то врезается в пол вокруг [game], открывая его в космос!")
 	if(game.hull)
 		addtimer(CALLBACK(src, PROC_REF(fix_floor), game), 1 SECONDS)
 
 /datum/orion_event/hull_part/proc/fix_floor(obj/machinery/computer/arcade/orion_trail/game)
-	game.say("A new floor suddenly appears around [game]. What the hell?")
+	game.say("Вокруг [game] внезапно появляется новый пол. Что за чёрт?")
 	playsound(game, 'sound/items/weapons/genhit.ogg', 100, TRUE)
 	for(var/turf/open/space/fixed in orange(1, game))
 		fixed.place_on_top(/turf/open/floor/plating)
@@ -319,7 +319,7 @@
 		to_chat(gamer, span_userdanger("A violent gale blows past you, and you barely manage to stay standing!"))
 		return
 	gamer.Paralyze(60)
-	game.say("A sudden gust of powerful wind slams [gamer] into the floor!")
+	game.say("Внезапный порыв мощного ветра швыряет [gamer] на пол!")
 	gamer.take_bodypart_damage(25)
 	playsound(game, 'sound/items/weapons/genhit.ogg', 100, TRUE)
 
@@ -435,7 +435,7 @@
 /datum/orion_event/black_hole_death/emag_effect(obj/machinery/computer/arcade/orion_trail/game, mob/living/gamer)
 	if(game.obj_flags & EMAGGED)
 		playsound(game.loc, 'sound/effects/supermatter.ogg', 100, TRUE)
-		game.say("A miniature black hole suddenly appears in front of [game], devouring [gamer] alive!")
+		game.say("Миниатюрная чёрная дыра внезапно появляется перед [game], заживо поглощая [gamer]!")
 		gamer.Stun(200, ignore_canstun = TRUE) //you can't run :^)
 		var/black_hole = new /obj/singularity/orion(gamer.loc)
 		addtimer(CALLBACK(game, TYPE_PROC_REF(/atom/movable, say), "[black_hole] winks out, just as suddenly as it appeared."), 5 SECONDS)
@@ -522,7 +522,7 @@
 				return ..()
 			text = "You failed to raid the spaceport! You lost [fuel*-1] Fuel and [food*-1] Food, AND [lost_crew] in your scramble to escape! ([fuel]fuel, [food] food, -Crew)"
 			if(game.obj_flags & EMAGGED)
-				game.say("WEEWOO! WEEWOO! Spaceport security en route!")
+				game.say("ВИУ-ВИУ! Охрана космопорта уже в пути!")
 				playsound(game, 'sound/items/weeoo1.ogg', 100, FALSE)
 				for(var/i in 1 to 3)
 					var/mob/living/basic/trooper/syndicate/ranged/smg/orion/spaceport_security = new(get_turf(game))

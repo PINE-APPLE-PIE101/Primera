@@ -359,17 +359,17 @@
 	switch(action)
 		if("activate")
 			if(QDELETED(beaker1))
-				say("Missing input beaker!")
+				say("Отсутствует входная мензурка!")
 				return
 			if(QDELETED(beaker2))
-				say("Missing output beaker!")
+				say("Отсутствует выходная мензурка!")
 				return
 
 			//adjust timer for purification
 			progress_time = 0
 			estimate_time()
 			if(delay_time <= 0)
-				say("No work to be done!")
+				say("Нет работы для выполнения!")
 				return
 
 			//start the purification process

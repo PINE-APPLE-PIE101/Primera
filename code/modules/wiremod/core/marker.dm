@@ -24,7 +24,7 @@
 	if(!marked_atom)
 		return
 
-	say("Cleared marked targets.")
+	say("Отмеченные цели очищены.")
 	clear_marked_atom()
 	return TRUE
 
@@ -41,7 +41,7 @@
 	mark_target(target)
 
 /obj/item/multitool/circuit/proc/mark_target(atom/target)
-	say("Marked [target].")
+	say("Отмечено: [target].")
 	marked_atom = target
 	RegisterSignal(marked_atom, COMSIG_QDELETING, PROC_REF(cleanup_marked_atom))
 	update_icon()

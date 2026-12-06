@@ -83,14 +83,14 @@
 
 // BANDASTATION ADDITION START - Shared panel eligibility and event-driven refresh.
 /// Resolve aliases and select the first emote variant the current mob can perform.
-/proc/get_available_emote(mob/user, emote_key, status_check = FALSE)
+/proc/get_available_emote(mob/user, emote_key, status_check = FALSE, intentional = TRUE)
 	if(QDELETED(user) || !istext(emote_key))
 		return
 	for(var/datum/emote/emote in GLOB.emote_list[emote_key])
 		// Some specialized checks assume their allowed mob type before calling parent.
 		if(!is_type_in_typecache(user, emote.mob_type_allowed_typecache) || is_type_in_typecache(user, emote.mob_type_blacklist_typecache))
 			continue
-		if(emote.can_run_emote(user, status_check = status_check, intentional = TRUE))
+		if(emote.can_run_emote(user, status_check = status_check, intentional = intentional))
 			return emote
 
 /// Refresh only this client's sidebar and already-open full emote panel.

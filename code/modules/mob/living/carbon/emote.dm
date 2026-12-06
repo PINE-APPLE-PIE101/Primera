@@ -219,11 +219,13 @@
 	key = "wink"
 	key_third_person = "winks"
 	message = "winks."
+	message_param = "winks at %t."
 
 /datum/emote/living/carbon/hiss
 	key = "hiss"
 	key_third_person = "hisses"
 	message = "hisses!"
+	message_param = "hisses at %t!"
 	emote_type = EMOTE_AUDIBLE | EMOTE_VISIBLE
 	vary = TRUE
 	sounds_by_mobtype = list(

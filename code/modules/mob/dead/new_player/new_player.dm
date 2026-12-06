@@ -205,7 +205,7 @@
 	return null
 
 /mob/dead/new_player/proc/check_latejoin_request(client/requester, datum/mind/request_mind, editing_slot)
-	if(!is_latejoin_request_current(requester, request_mind, editing_slot) || spawning || new_character || !is_unassigned_job(request_mind.assigned_role))
+	if(!is_latejoin_request_current(requester, request_mind, editing_slot) || spawning || new_character || ready == PLAYER_READY_FOR_ANTAG_TOKEN || !is_unassigned_job(request_mind.assigned_role))
 		return FALSE
 	var/message = get_latejoin_block_message()
 	if(!message)
@@ -365,8 +365,9 @@
  *
  * * destination - where to spawn the character
  * * forced_slot - if provided, will load whatever character is in that slot instead of their active slot
+ * * validate_spawn - optional final check on the new body before committing the mind and played slot
  */
-/mob/dead/new_player/proc/create_character(atom/destination, forced_slot)
+/mob/dead/new_player/proc/create_character(atom/destination, forced_slot, datum/callback/validate_spawn)
 	var/client/requester = client
 	var/datum/preferences/preferences = requester?.prefs
 	var/datum/mind/request_mind = mind
@@ -395,15 +396,17 @@
 	request_mind.active = FALSE //we wish to transfer the key manually
 	var/mob/living/spawning_mob = job.get_spawn_mob(requester, destination)
 	var/reuses_body = spawning_mob == destination
-	if(QDELETED(src))
-		if(!reuses_body && !QDELETED(spawning_mob) && !spawning_mob.client)
-			qdel(spawning_mob)
-		return
 	var/invalid_body = QDELETED(spawning_mob)
 	if(!QDELETED(spawning_mob) && ishuman(spawning_mob))
 		var/mob/living/carbon/human/body = spawning_mob
 		invalid_body = (isnum(job.required_character_age) && body.age < job.required_character_age) || !job.is_character_species_allowed(body.dna?.species?.type)
 
+	if(!invalid_body && validate_spawn && !QDELETED(src))
+		invalid_body = !validate_spawn.Invoke(spawning_mob)
+	if(QDELETED(src))
+		if(!reuses_body && !QDELETED(spawning_mob) && !spawning_mob.client)
+			qdel(spawning_mob)
+		return
 	// AI initialization can already hand the client to the body.
 	var/client/player_client = src.client || spawning_mob?.client
 	if(invalid_body || player_client != requester || (!isAI(spawning_mob) && (mind != request_mind || preferences.default_slot != spawned_slot || (request_mind.late_joiner && get_latejoin_block_message()))))
@@ -463,6 +466,8 @@
 /mob/dead/new_player/proc/check_job_preferences(warn = TRUE)
 	if(!client)
 		return FALSE //Not sure how this would get run without the mob having a client, but let's just be safe.
+	if(SEND_SIGNAL(SSjob, COMSIG_BYPASS_JOB_PREFERENCES, src) & BYPASS_JOB_PREFERENCES)
+		return TRUE
 	if(client.prefs.read_preference(/datum/preference/choiced/jobless_role) != RETURNTOLOBBY)
 		return TRUE
 	// If they have antags enabled, they're potentially doing this on purpose instead of by accident. Notify admins if so.

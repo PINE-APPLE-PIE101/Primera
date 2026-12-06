@@ -111,6 +111,12 @@
 // BANDASTATION ADDITION - Lighting regression tests in the sorted include block
 // BEGIN_INCLUDE
 #include "../../../modular_bandastation/augmentation_preferences/code/tests/robotic_eyes_tests.dm"
+#include "../../../modular_bandastation/cyberpsychosis/tests/cyberpsychosis.dm"
+#include "../../../modular_bandastation/cyberpsychosis/tests/existing_effects.dm"
+#include "../../../modular_bandastation/cyberpsychosis/tests/health_scan.dm"
+#include "../../../modular_bandastation/cyberpsychosis/tests/implant.dm"
+#include "../../../modular_bandastation/cyberpsychosis/tests/outcomes.dm"
+#include "../../../modular_bandastation/cyberpsychosis/tests/ssd.dm"
 #include "../../../modular_bandastation/species/code/tests/ipc_appearance_tests.dm"
 #include "../../../modular_bandastation/species/code/tests/ipc_cleaning_tests.dm"
 #include "../../../modular_bandastation/species/code/tests/ipc_culinary_drink_tests.dm"
@@ -161,6 +167,7 @@
 #include "blindness.dm"
 #include "blood_volume_procs.dm"
 #include "bloody_footprints.dm"
+#include "borg_optics.dm"
 #include "borg_tools.dm"
 #include "bot_access.dm"
 #include "boulder_processing.dm"
@@ -314,6 +321,10 @@
 #include "mutant_hands_consistency.dm"
 #include "mutant_organs.dm"
 #include "neurine_trauma_cleanup.dm"
+#include "ninja_combat.dm"
+#include "ninja_mission.dm"
+#include "ninja_spider_os.dm"
+#include "ninja_suit_modules.dm"
 #include "novaflower_burn.dm"
 #include "nuke_cinematic.dm"
 #include "nutrient_paste.dm"
@@ -439,6 +450,7 @@
 #include "../../../modular_bandastation/shadow_demon/code/shadow_demon_tests.dm"
 #include "../../../modular_bandastation/shadow_demon/code/shadow_demon_dynamic_regression_tests.dm"
 #include "../../../modular_bandastation/shadow_demon/code/shadow_demon_light_regression_tests.dm"
+#include "../../../modular_bandastation/interaction_panel/code/interaction_panel_tests.dm"
 #ifdef REFERENCE_TRACKING_DEBUG //Don't try and parse this file if ref tracking isn't turned on. IE: don't parse ref tracking please mr linter
 #include "find_reference_sanity.dm"
 #endif

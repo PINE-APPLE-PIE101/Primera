@@ -347,7 +347,7 @@
 				available_power -= power_to_give
 				if(charging_cell.charge == charging_cell.maxcharge)
 					playsound(src, 'sound/machines/ping.ogg', 30, TRUE)
-					say("[charging] has finished recharging!")
+					say("[charging] завершил зарядку!")
 				else
 					using_power = TRUE
 		update_appearance()

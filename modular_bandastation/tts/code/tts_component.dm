@@ -161,7 +161,8 @@
 	var/list/input_listeners = islist(listener) ? listener : list(listener)
 	var/tts_listeners = list()
 	for(var/mob/current_listener as anything in input_listeners)
-		var/datum/preferences/prefs = current_listener?.client?.prefs
+		var/client/listener_client = current_listener ? GET_CLIENT(current_listener) : null
+		var/datum/preferences/prefs = listener_client?.prefs
 		if(prefs?.read_preference(/datum/preference/choiced/sound_tts) != TTS_SOUND_ENABLED || prefs?.read_preference(volume_preference) == 0)
 			continue
 		if(check_deafness && HAS_TRAIT(current_listener, TRAIT_DEAF))

@@ -196,6 +196,11 @@
 		current_button.add_overlay(image(icon = 'icons/hud/radial.dmi', icon_state = "module_active", layer = FLOAT_LAYER-0.1))
 	if(!COOLDOWN_FINISHED(module, cooldown_timer))
 		current_button.add_overlay(image(icon = 'icons/hud/radial.dmi', icon_state = "module_cooldown"))
+	var/obj/item/mod/control/pre_equipped/ninja/clan_suit = mod
+	if(istype(clan_suit))
+		background_icon = 'icons/mob/actions/actions_ninja.dmi'
+		background_icon_state = "background_[clan_suit.clan_color][COOLDOWN_FINISHED(module, cooldown_timer) && (module.active || module.module_type == MODULE_USABLE) ? "_active" : ""]"
+		apply_button_background(current_button)
 	return ..()
 
 /datum/action/item_action/mod/pinnable/module/proc/module_interacted_with(datum/source)

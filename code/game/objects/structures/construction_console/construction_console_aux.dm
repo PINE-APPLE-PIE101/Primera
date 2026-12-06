@@ -28,6 +28,6 @@
 			aux_controller = potential_aux_console
 			break
 	if(!aux_controller)
-		say("ERROR: Unable to locate auxiliary base controller!")
+		say("ОШИБКА: не удаётся обнаружить контроллер вспомогательной базы!")
 		return null
 	return aux_controller

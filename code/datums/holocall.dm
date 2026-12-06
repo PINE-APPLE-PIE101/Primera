@@ -49,16 +49,16 @@
 			dialed_holopads += connected_holopad
 			if(head_call)
 				if(connected_holopad.secure)
-					calling_pad.say("Auto-connection refused, falling back to call mode.")
-					connected_holopad.say("Incoming call.")
+					calling_pad.say("Автоматическое подключение отклонено, переход в режим вызова.")
+					connected_holopad.say("Входящий вызов.")
 				else
-					connected_holopad.say("Incoming connection.")
+					connected_holopad.say("Входящее подключение.")
 			else
-				connected_holopad.say("Incoming call.")
+				connected_holopad.say("Входящий вызов.")
 			connected_holopad.set_holocall(src)
 
 	if(!dialed_holopads.len)
-		calling_pad.say("Connection failure.")
+		calling_pad.say("Ошибка подключения.")
 		qdel(src)
 		return
 
@@ -102,9 +102,9 @@
 	testing("Holocall disconnect")
 	if(H == connected_holopad)
 		var/area/A = get_area(connected_holopad)
-		calling_holopad.say("[A] holopad disconnected.")
+		calling_holopad.say("Голопад в [A] отключился.")
 	else if(H == calling_holopad && connected_holopad)
-		connected_holopad.say("[user] disconnected.")
+		connected_holopad.say("[user] отключился.")
 
 	ConnectionFailure(H, TRUE)
 
@@ -113,7 +113,7 @@
 	testing("Holocall connection failure: graceful [graceful]")
 	if(disconnected_holopad == connected_holopad || disconnected_holopad == calling_holopad)
 		if(!graceful && disconnected_holopad != calling_holopad)
-			calling_holopad.say("Connection failure.")
+			calling_holopad.say("Ошибка подключения.")
 		qdel(src)
 		return
 
@@ -122,7 +122,7 @@
 	dialed_holopads -= disconnected_holopad
 	if(!dialed_holopads.len)
 		if(graceful)
-			calling_holopad.say("Call rejected.")
+			calling_holopad.say("Вызов отклонён.")
 		testing("No recipients, terminating")
 		qdel(src)
 
@@ -162,7 +162,7 @@
 	hangup = new(eye, src)
 	hangup.Grant(user)
 	playsound(answering_holopad, 'sound/machines/ping.ogg', 100)
-	answering_holopad.say("Connection established.")
+	answering_holopad.say("Соединение установлено.")
 
 //Checks the validity of a holocall and qdels itself if it's not. Returns TRUE if valid, FALSE otherwise
 /datum/holocall/proc/Check()
@@ -179,7 +179,7 @@
 		if(!connected_holopad)
 			. = world.time < (call_start_time + HOLOPAD_MAX_DIAL_TIME)
 			if(!.)
-				calling_holopad.say("No answer received.")
+				calling_holopad.say("Ответ не получен.")
 
 	if(!.)
 		testing("Holocall Check fail")

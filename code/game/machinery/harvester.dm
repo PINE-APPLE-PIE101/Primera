@@ -78,15 +78,15 @@
 	if(!allow_clothing)
 		for(var/obj/item/abiotic_item as anything in carbon_occupant.get_all_gear())
 			if(!(HAS_TRAIT(abiotic_item, TRAIT_NODROP)))
-				say("Subject may not have abiotic items on.")
+				say("На субъекте не должно быть абиотических предметов.")
 				playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 30, TRUE)
 				return
 	if(!(carbon_occupant.mob_biotypes & MOB_ORGANIC))
-		say("Subject is not organic.")
+		say("Субъект не является органическим.")
 		playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 30, TRUE)
 		return
 	if(!allow_living && !IS_DEAD_OR_FAKING(carbon_occupant))
-		say("Subject is still alive.")
+		say("Субъект всё ещё жив.")
 		playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 30, TRUE)
 		return
 	return TRUE
@@ -108,7 +108,7 @@
 	warming_up = TRUE
 	harvesting = TRUE
 	visible_message(span_notice("\The [src] begins warming up!"))
-	say("Initializing harvest protocol.")
+	say("Инициализация протокола сбора.")
 	update_appearance()
 	addtimer(CALLBACK(src, PROC_REF(harvest)), interval)
 
@@ -143,10 +143,10 @@
 	harvesting = FALSE
 	open_machine()
 	if (!success)
-		say("Protocol interrupted. Aborting harvest.")
+		say("Протокол прерван. Отмена сбора.")
 		playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 30, TRUE)
 	else
-		say("Subject has been successfully harvested.")
+		say("Субъект успешно собран.")
 		playsound(src, 'sound/machines/microwave/microwave-end.ogg', 100, FALSE)
 
 /obj/machinery/harvester/screwdriver_act(mob/living/user, obj/item/tool)

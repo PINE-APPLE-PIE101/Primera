@@ -13,9 +13,9 @@
 	lefthand_file = 'modular_bandastation/weapon/icons/melee/inhands/lefthand.dmi'
 	righthand_file = 'modular_bandastation/weapon/icons/melee/inhands/righthand.dmi'
 
-/// Captain's sabre presented to Anatoly Komarik in Nanotrasen colours.
+/// Officer's rapier presented to Anatoly Komarik in Nanotrasen colours.
 /obj/item/melee/sabre/centcom_junior_officer
-	name = "captain's presentation rapier"
+	name = "officer's rapier"
 	desc = "На эфесе выгравированы слова «в подарок Анатолию Комарику от  Полковника Специальных Операций Нанотрейзен Вёрса Нормандии»."
 	icon = 'modular_bandastation/weapon/icons/melee/sword.dmi'
 	icon_state = "junior_officer_rapier"
@@ -30,7 +30,7 @@
 /// Wrapped rapier issued with the junior officer's equipment.
 /obj/item/gift/centcom_junior_officer
 	desc = "Свёрток в подарочной бумаге с биркой «Анатолию Комарику»."
-	contains_type = /obj/item/melee/sabre/centcom_junior_officer
+	contains_type = /obj/item/storage/belt/sheath/centcom_rapier/junior_officer
 
 /obj/item/melee/sabre/centcom/katana
 	name = "fleet officer's katana"
@@ -68,9 +68,9 @@
 	max_specific_storage = WEIGHT_CLASS_BULKY
 	click_alt_open = FALSE
 
-/datum/storage/centcom_sabre_belt/New(atom/parent, max_slots, max_specific_storage, max_total_storage)
+/datum/storage/centcom_sabre_belt/New(obj/item/storage/belt/sheath/parent, max_slots, max_specific_storage, max_total_storage)
 	. = ..()
-	set_holdable(/obj/item/melee/sabre/centcom/rapier)
+	set_holdable(parent.stored_blade)
 
 /obj/item/storage/belt/sheath/centcom_rapier
 	name = "fleet officer's rapier sheath"
@@ -83,9 +83,15 @@
 	worn_icon_state = "centcom_sheath"
 	inhand_icon_state = "centcom_sheath"
 	storage_type = /datum/storage/centcom_sabre_belt
+	stored_blade = /obj/item/melee/sabre/centcom/rapier
 
-/obj/item/storage/belt/sheath/centcom_rapier/PopulateContents()
-	new /obj/item/melee/sabre/centcom/rapier(src)
+/// Belt sheath packed with the junior officer's engraved rapier.
+/obj/item/storage/belt/sheath/centcom_rapier/junior_officer
+	name = "officer's rapier sheath"
+	icon_state = "junior_officer_sheath"
+	worn_icon_state = "junior_officer_sheath"
+	inhand_icon_state = "junior_officer_sheath"
+	stored_blade = /obj/item/melee/sabre/centcom_junior_officer
 
 /datum/storage/centcom_katana_belt
 	max_slots = 1

@@ -136,7 +136,7 @@
 					if(!target_site)
 						return TRUE
 					if(!controlled_drone.check_blacklist())
-						say("Error - An unauthorized object was found inside the cargo!")
+						say("Ошибка — внутри груза обнаружен несанкционированный объект!")
 						return TRUE
 				controlled_drone.launch_for(target_site)
 			return TRUE

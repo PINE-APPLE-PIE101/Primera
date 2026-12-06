@@ -15,6 +15,7 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 	var/original_baseturfs = islist(spawn_at.baseturfs) ? spawn_at.baseturfs.Copy() : spawn_at.baseturfs
 	var/original_baseturf_count = length(original_baseturfs)
 
+	var/emergency_calls_before = SSshuttle.emergencyCallAmount
 	GLOB.running_create_and_destroy = TRUE
 	var/list/type_paths_to_check = (valid_typesof(/atom/movable) + valid_typesof(/turf)) - uncreatables // No areas please
 
@@ -79,6 +80,8 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 			to_del.Cut() // BANDASTATION EDIT: Release the last iteration ref before waiting for GC
 
 	GLOB.running_create_and_destroy = FALSE
+	if(SSshuttle.emergencyCallAmount != emergency_calls_before)
+		TEST_FAIL("Creating and destroying test atoms caused an emergency shuttle call.")
 
 	// Drastically lower the amount of time it takes to GC, since we don't have clients that can hold it up.
 	SSgarbage.collection_timeout[GC_QUEUE_CHECK] = 10 SECONDS

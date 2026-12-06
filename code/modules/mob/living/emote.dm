@@ -9,6 +9,7 @@
 	key = "taunt"
 	key_third_person = "taunts"
 	message = "taunts!"
+	message_param = "taunts %t!"
 	cooldown = 1.6 SECONDS //note when changing this- this is used by the matrix taunt to block projectiles.
 
 /datum/emote/living/taunt/run_emote(mob/living/user, params, type_override, intentional)
@@ -196,6 +197,7 @@
 	key = "frown"
 	key_third_person = "frowns"
 	message = "frowns."
+	message_param = "frowns at %t."
 
 /datum/emote/living/gag
 	key = "gag"
@@ -547,6 +549,7 @@ BANDASTATION REMOVAL - END */
 	key = "smile"
 	key_third_person = "smiles"
 	message = "smiles."
+	message_param = "smiles at %t."
 
 /datum/emote/living/smug
 	key = "smug"
@@ -674,6 +677,7 @@ BANDASTATION REMOVAL - END */
 	key = "wave"
 	key_third_person = "waves"
 	message = "waves."
+	message_param = "waves at %t."
 
 /datum/emote/living/whimper
 	key = "whimper"
@@ -687,6 +691,7 @@ BANDASTATION REMOVAL - END */
 	key_third_person = "wsmiles"
 	name = "smile (Weak)"
 	message = "smiles weakly."
+	message_param = "smiles weakly at %t."
 
 /// The base chance for your yawn to propagate to someone else if they're on the same tile as you
 #define YAWN_PROPAGATE_CHANCE_BASE 12 // BANDASTATION EDIT: base value=20, less yawn's

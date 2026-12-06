@@ -15,4 +15,6 @@ description: Work on BandaStation DM, tgui, maps and ports with task state and t
 
 Сборка идёт через `tools/build/build.bat`. Для переводов редактируй TOML fragments, не generated `ru_names.toml`. Различай compile, targeted tests, DM runtime и веб-кадр. Весь diff к базе проверяй по контракту задачи.
 
+Для TGUI-интерфейсов соблюдай единый чеклист: `tgui-core` компоненты + `em`/`rem` и CSS-токены темы вместо `px` и raw-цветов; `ui_interact` + защита `UI_CLOSE` + `ui_static_data`/`useMemo`; визуальная проверка в `tgui-preview`; затем `tgui tgui-lint tgui-test`, `dreamchecker`, правила `tools/ci/check_grep.sh` и `dm-test` (удаляя временный `TEST_FOCUS` до коммита).
+
 Общие инструкции и утилиты версионируются; task state и машинный MCP config локальны. Установка и реальные MCP-проверки — [TOOLS](../../TOOLS.md). Перед коммитом: `tools/agents/repo/local-only.ps1 -Action check`, выбранные пути и `git diff --check`.

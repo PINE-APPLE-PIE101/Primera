@@ -265,6 +265,14 @@
 	TEST_ASSERT(LANGUAGE_SPECIES in holder.understood_languages[/datum/language/qurvolious], "Switching slots removed the native species source.")
 	TEST_ASSERT(!(LANGUAGE_BACKGROUND in holder.understood_languages[/datum/language/qurvolious]), "Switching slots retained the second slot's cultural Qurvolious source.")
 
+	// Roundstart and latejoin apply the selected slot before moving the lobby mind into the body.
+	var/mob/dead/new_player/lobby = allocate(/mob/dead/new_player)
+	lobby.mind = allocate(/datum/mind)
+	lobby.mind.set_current(lobby)
+	lobby.mind.transfer_to(character)
+	TEST_ASSERT(character.has_language(/datum/language/spinwarder, UNDERSTOOD_LANGUAGE), "Entering from the lobby lost the selected slot's Neorussian understanding.")
+	TEST_ASSERT(character.can_speak_language(/datum/language/spinwarder), "Entering from the lobby lost the selected slot's Neorussian speech.")
+
 /// Common Second Language retains its configured partial understanding across upbringing and body changes.
 /datum/unit_test/sierra_background_language_csl
 	parent_type = /datum/unit_test/sierra_background_fixture

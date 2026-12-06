@@ -271,6 +271,9 @@ SUBSYSTEM_DEF(job)
 		job_debug("AR: Failed, player has no mind or job is null. Player: [player], Rank: [isnull(job) ? "null" : job.type]")
 		return FALSE
 
+	if(!latejoin && !debug_spawn && (SEND_SIGNAL(src, COMSIG_CHECK_JOB_ASSIGNMENT, player, job) & BLOCK_JOB_ASSIGNMENT))
+		return FALSE
+
 	var/client/player_client = GET_CLIENT(player)
 	var/datum/mind/player_mind = player.mind
 	if(do_eligibility_checks && (check_job_eligibility(player, job, "AR", add_job_to_log = TRUE, latejoin = latejoin) != JOB_AVAILABLE))
@@ -485,6 +488,12 @@ SUBSYSTEM_DEF(job)
 	shuffle_inplace(unassigned)
 
 	handle_feedback_gathering()
+
+	// Run assignment callbacks outside signal handlers because they may sleep.
+	var/list/roundstart_roster_callbacks = list()
+	SEND_SIGNAL(src, COMSIG_COLLECT_ROUNDSTART_ASSIGNMENT_CALLBACKS, roundstart_roster_callbacks)
+	for(var/datum/callback/assignment_callback as anything in roundstart_roster_callbacks)
+		assignment_callback.Invoke()
 
 	// Assign any priority positions before all other standard job selections.
 	job_debug("DO: Assigning priority positions")

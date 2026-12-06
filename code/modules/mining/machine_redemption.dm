@@ -320,7 +320,7 @@
 				var/mob/living/user = usr
 				user_id_card = user.get_idcard(TRUE)
 			if(isnull(user_id_card))
-				say("No ID card found.")
+				say("ID-карта не найдена.")
 				return FALSE
 
 			//we have points

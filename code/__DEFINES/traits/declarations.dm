@@ -444,8 +444,6 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 /// Lets us scan reagents
 #define TRAIT_REAGENT_SCANNER "reagent_scanner"
-/// The local player is driving a remote chassis, so SSD must not put the source body to sleep.
-#define TRAIT_IPC_REMOTE_PILOT_BODY "ipc_remote_pilot_body"
 /// Lets us scan machine parts and tech unlocks
 #define TRAIT_RESEARCH_SCANNER "research_scanner"
 /// Can weave webs into cloth
@@ -1802,5 +1800,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 /// Mobs with this trait will appear as human to medical scanners even if they are not human
 #define TRAIT_HUMAN_DISGUISE "human_disguise"
+
+/// A temporary control handoff must not mark or forcibly put the body to sleep as SSD.
+#define TRAIT_SSD_SUPPRESSED "ssd_suppressed"
 
 // END TRAIT DEFINES

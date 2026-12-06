@@ -117,12 +117,12 @@
 		return ..()
 	if(discount_pct_off == COUPON_OMEN)
 		to_chat(user, span_warning("\The [attacked_obj] validates the coupon as authentic, but refuses to accept it..."))
-		attacked_obj.say("Coupon fulfillment already in progress...")
+		attacked_obj.say("Активация купона уже выполняется...")
 		return
 
 	inserted_console = attacked_obj
 	LAZYADD(inserted_console.loaded_coupons, src)
-	inserted_console.say("Coupon for [initial(discounted_pack.name)] applied!")
+	inserted_console.say("Купон для [initial(discounted_pack.name)] применён!")
 	forceMove(inserted_console)
 
 /obj/item/coupon/Destroy()

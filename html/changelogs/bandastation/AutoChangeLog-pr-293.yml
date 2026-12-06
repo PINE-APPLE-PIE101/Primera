@@ -1,0 +1,4 @@
+author: "mo0niverse"
+delete-after: True
+changes:
+  - code_imp: "Исправлена установка зависимостей BYOND в CI, из-за которой на части тестовых машин удалялся MySQL."

@@ -145,7 +145,7 @@
 
 		if("add")//Generate Supply Order first
 			if(TIMER_COOLDOWN_RUNNING(src, COOLDOWN_EXPRESSPOD_CONSOLE))
-				say("Railgun recalibrating. Stand by.")
+				say("Перекалибровка рельсотрона. Ожидайте.")
 				return
 			var/id = params["id"]
 			id = text2path(id) || id
@@ -156,7 +156,7 @@
 
 			if((pack.order_flags & ORDER_GOODY) && !self_paid && !(obj_flags & EMAGGED))
 				playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 50, FALSE)
-				say("ERROR: Small crates may only be purchased by private accounts.")
+				say("ОШИБКА: Малые ящики могут быть приобретены только с личных счетов.")
 				return
 
 			var/name = "*None Provided*"

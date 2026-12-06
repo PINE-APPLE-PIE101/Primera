@@ -63,6 +63,8 @@
 
 	// Overlay for borg eye lights
 	var/mutable_appearance/eye_lights
+	/// Whether the pilot has enabled the eye lights in RoboTact.
+	var/eye_lights_enabled = TRUE
 	///Holds a reference to the timer taking care of blinking lights on dead cyborgs
 	var/eye_flash_timer = null
 	// Overlay for borg hat

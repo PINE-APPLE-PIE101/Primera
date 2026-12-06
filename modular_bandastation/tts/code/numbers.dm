@@ -1,3 +1,6 @@
+#define TTS_NUMBER_CACHE_MAX_LEN 18
+#define TTS_NUMBER_CACHE_GEN_LIMIT 2048
+
 /proc/num_in_words(n)
 	return get_num_in_words(n)
 
@@ -9,13 +12,27 @@
 	if(!num)
 		num = new /datum/number
 
-	if(num.cache["[n]"])
-		return num.cache["[n]"]
+	var/key = "[n]"
+	var/can_cache = length_char(key) <= TTS_NUMBER_CACHE_MAX_LEN
+	if(can_cache)
+		var/cached = num.cache[key]
+		if(!cached && num.cold_cache[key])
+			cached = num.cold_cache[key]
+			if(length(num.cache) >= TTS_NUMBER_CACHE_GEN_LIMIT)
+				num.cold_cache = num.cache
+				num.cache = list()
+			num.cache[key] = cached
+		if(cached)
+			return cached
 
 	var/result = decimal ? num.decimal2words(n) : num.int2words(n)
 
 	result = " [result] "
-	num.cache["[n]"] = result
+	if(can_cache)
+		if(length(num.cache) >= TTS_NUMBER_CACHE_GEN_LIMIT)
+			num.cold_cache = num.cache
+			num.cache = list()
+		num.cache[key] = result
 	return result
 
 /datum/number
@@ -72,7 +89,8 @@
 
 	var/static/minus = "минус"
 
-	var/static/cache = list()
+	var/static/list/cache = list()
+	var/static/list/cold_cache = list()
 
 /datum/number/proc/thousand(rest, sex)
 //	"""Converts numbers from 19 to 999"""
@@ -119,12 +137,14 @@
 	if(num == 0)
 		return trim(jointext(list(units[1], _orders[1][1][3]), " "))
 
-	var/negative = FALSE
-	if(num < 0)
-		negative = TRUE
+	var/negative = copytext_char(textnum, 1, 2) == "-"
+	if(negative)
 		textnum = copytext_char(textnum, 2, 0)
 
 	var/ord = 1
+	var/max_digits = length(_orders) * 3
+	if(length_char(textnum) > max_digits)
+		return negative ? "[minus] [textnum]" : textnum
 	var/list/name = list()
 
 	while(textnum)
@@ -159,3 +179,6 @@
 
 	var/result = trim("[int2words(integral, decimal_int_units)] [int2words(exp, exp_units)]")
 	return result
+
+#undef TTS_NUMBER_CACHE_MAX_LEN
+#undef TTS_NUMBER_CACHE_GEN_LIMIT

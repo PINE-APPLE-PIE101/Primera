@@ -182,7 +182,7 @@ GLOBAL_LIST_INIT(typecache_holodeck_linked_floorcheck_ok, typecacheof(list(/turf
 				emergency_shutdown()
 			nerf(obj_flags & EMAGGED,FALSE)
 			obj_flags ^= EMAGGED
-			say("Safeties reset. Restarting...")
+			say("Протоколы безопасности сброшены. Перезапуск...")
 			usr.log_message("disabled Holodeck safeties.", LOG_GAME)
 
 ///this is what makes the holodeck not spawn anything on broken tiles (space and non engine plating / non holofloors)
@@ -202,7 +202,7 @@ GLOBAL_LIST_INIT(typecache_holodeck_linked_floorcheck_ok, typecacheof(list(/turf
 		force = TRUE
 
 	if (!force && (!COOLDOWN_FINISHED(src, holodeck_cooldown) || spawning_simulation))
-		say("ERROR. Recalibrating projection apparatus.")
+		say("ОШИБКА. Перекалибровка проекционной аппаратуры.")
 		return
 
 	if(spawning_simulation)
@@ -234,7 +234,7 @@ GLOBAL_LIST_INIT(typecache_holodeck_linked_floorcheck_ok, typecacheof(list(/turf
 	spawned = template.created_atoms //populate the spawned list with the atoms belonging to the holodeck
 
 	if(istype(template, /datum/map_template/holodeck/thunderdome1218) && !SSshuttle.shuttle_purchase_requirements_met[SHUTTLE_UNLOCK_MEDISIM])
-		say("Special note from \"1218 AD\" developer: I see you too are interested in the REAL dark ages of humanity! I've made this program also unlock some interesting shuttle designs on any communication console around. Have fun!")
+		say("Особое примечание от разработчика «1218 AD»: вижу, вы тоже интересуетесь НАСТОЯЩИМИ тёмными веками человечества! Я сделал так, чтобы эта программа также открывала несколько интересных чертежей шаттлов на любой консоли связи поблизости. Веселитесь!")
 		SSshuttle.shuttle_purchase_requirements_met[SHUTTLE_UNLOCK_MEDISIM] = TRUE
 
 	nerf(!(obj_flags & EMAGGED))
@@ -450,7 +450,7 @@ GLOBAL_LIST_INIT(typecache_holodeck_linked_floorcheck_ok, typecacheof(list(/turf
 		user.log_message("emagged the Holodeck Control Console.", LOG_GAME)
 		message_admins("[ADMIN_LOOKUPFLW(user)] emagged the Holodeck Control Console.")
 
-	say("Warning. Automatic shutoff and derezzing protocols have been corrupted. Please call Nanotrasen maintenance and do not use the simulator.")
+	say("Внимание. Протоколы автоматического отключения и дематериализации повреждены. Пожалуйста, вызовите техподдержку НаноТрейзен и не используйте симулятор.")
 	nerf(!(obj_flags & EMAGGED),FALSE)
 	return TRUE
 

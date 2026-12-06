@@ -8,8 +8,8 @@
 
 /// Runs FFmpeg with the trusted command arguments prepared for a TTS processing request.
 /proc/apply_sound_effects(filter_arguments, filename_input, filename_output)
-	var/taskset = CONFIG_GET(string/ffmpeg_cpuaffinity) ? "taskset -ac [CONFIG_GET(string/ffmpeg_cpuaffinity)]" : ""
-	var/command = {"[taskset] ffmpeg -y -hide_banner -loglevel error -i [filename_input] [filter_arguments] [filename_output]"}
+	var/taskset = CONFIG_GET(string/ffmpeg_cpuaffinity) ? "taskset -ac [CONFIG_GET(string/ffmpeg_cpuaffinity)] " : ""
+	var/command = {"[taskset]ffmpeg -y -hide_banner -loglevel error -i "[filename_input]" [filter_arguments] -threads 1 -ac 1 -q:a 2 "[filename_output]""}
 	var/list/output = world.shelleo(command)
 
 	var/errorlevel = output[SHELLEO_ERRORLEVEL]

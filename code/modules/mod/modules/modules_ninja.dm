@@ -60,11 +60,7 @@
 //Advanced Cloaking - Doesn't turf off on bump, less power drain, more stealthy.
 /obj/item/mod/module/stealth/ninja
 	name = "\improper MOD advanced cloaking module"
-	desc = "The latest in stealth technology, this module is a definite upgrade over previous versions. \
-		The field has been tuned to be even more responsive and fast-acting, with enough stability to \
-		continue operation of the field even if the user bumps into others. \
-		The power draw has been reduced drastically, making this perfect for activities like \
-		standing near sentry turrets for extended periods of time."
+	desc = "Делает носителя почти невидимым. Простое столкновение не снимает маскировку, но атака или попадание снаряда нарушат поле."
 	icon_state = "cloak_ninja"
 	bumpoff = FALSE
 	stealth_alpha = 20
@@ -93,13 +89,20 @@
 	complexity = 0
 	overlay_state_inactive = null
 	required_slots = list(ITEM_SLOT_HEAD|ITEM_SLOT_EYES|ITEM_SLOT_MASK)
+	/// Eye protection provided by the helmet screen while the suit is sealed.
+	var/screen_protection = FLASH_PROTECTION_WELDER_HYPER_SENSITIVE
+
+/obj/item/mod/module/welding/camera_vision/spider_clan
+	name = "Модуль подавления слежения"
+	desc = "Срывает слежение станционных камер. Защита от вспышек переключается на отдельном визоре клана."
+	screen_protection = FLASH_PROTECTION_NONE
 
 /obj/item/mod/module/welding/camera_vision/on_part_activation()
 	RegisterSignal(mod.wearer, COMSIG_LIVING_CAN_TRACK, PROC_REF(can_track))
 	var/obj/item/clothing/head_cover = mod.get_part_from_slot(ITEM_SLOT_HEAD) || mod.get_part_from_slot(ITEM_SLOT_MASK) || mod.get_part_from_slot(ITEM_SLOT_EYES)
 	if(istype(head_cover))
 		//this is a screen that displays an image, so flash sensitives can use this to protect against flashes.
-		head_cover.flash_protect = FLASH_PROTECTION_WELDER_HYPER_SENSITIVE
+		head_cover.flash_protect = screen_protection
 
 
 /obj/item/mod/module/welding/camera_vision/on_part_deactivation(deleting = FALSE)
@@ -176,11 +179,8 @@
 
 ///Hacker - This module hooks onto your right-clicks with empty hands and causes ninja actions.
 /obj/item/mod/module/hacker
-	name = "\improper MOD hacker module"
-	desc = "Built for one purpose, electronic warfare, this module is built into the hands. \
-		Using near-field communication alongside precise electro-stimulation of the wires in machines, \
-		this decker's dream is normally used to pass through doors like a phantom. \
-		It's also capable of non-precise electro-stimulation of an assassin-saboteur's opponents on disarming attacks."
+	name = "Взломщик клана Паука"
+	desc = "При запечатанных перчатках нажмите ПКМ пустой рукой на соседнюю цель. Перчатки забирают энергию из батарей и машин, обходят электронику и оглушают противников. ЛКМ сохраняет обычное взаимодействие."
 	icon_state = "hacker"
 	removable = FALSE
 	incompatible_modules = list(/obj/item/mod/module/hacker)
@@ -207,7 +207,7 @@
 /obj/item/mod/module/hacker/proc/hack(mob/living/carbon/human/source, atom/target, proximity, modifiers)
 	SIGNAL_HANDLER
 
-	if(!LAZYACCESS(modifiers, RIGHT_CLICK) || !proximity)
+	if(!LAZYACCESS(modifiers, RIGHT_CLICK) || !proximity || isturf(target) || target == source)
 		return NONE
 	target.add_fingerprint(mod.wearer)
 	return target.ninjadrain_act(mod.wearer, src)
@@ -342,50 +342,58 @@
 		update_appearance()
 	hacking_module.charge_message(src, drain_total)
 
-//RD SERVER, Ninja objective will download the RnD files and destroy source code hard drive.
-/obj/machinery/rnd/server/master/ninjadrain_act(mob/living/carbon/human/ninja, obj/item/mod/module/hacker/hacking_module)
-	if(!ninja || !hacking_module)
-		return NONE
-	// If the traitor theft objective is still present, this will destroy it...
-	if(!source_code_hdd)
-		return ..()
-	to_chat(ninja, span_notice("Hacking \the [src]..."))
-	AI_notify_hack()
-	to_chat(ninja, span_notice("Encrypted source code detected. Overloading storage device..."))
-	INVOKE_ASYNC(src, PROC_REF(ninjadrain_charge), ninja, hacking_module)
-	return COMPONENT_CANCEL_ATTACK_CHAIN
-
-/obj/machinery/rnd/server/master/ninjadrain_charge(mob/living/carbon/human/ninja, obj/item/mod/module/hacker/hacking_module)
-	if(!do_after(ninja, 30 SECONDS, target = src, cog_icon = null))
-		return
-	overload_source_code_hdd()
-	to_chat(ninja, span_notice("Sabotage complete. Storage device overloaded."))
-	var/datum/antagonist/ninja/ninja_antag = ninja.mind.has_antag_datum(/datum/antagonist/ninja)
-	if(!ninja_antag)
-		return
-	var/datum/objective/research_secrets/objective = locate() in ninja_antag.objectives
-	if(objective)
-		objective.completed = TRUE
-
+/// The clan virus requires a research contract and a working station server.
 /obj/machinery/rnd/server/ninjadrain_act(mob/living/carbon/human/ninja, obj/item/mod/module/hacker/hacking_module)
-	if(!ninja || !hacking_module)
+	var/datum/antagonist/ninja/operative = IS_SPACE_NINJA(ninja)
+	var/datum/objective/research_secrets/contract = locate() in operative?.objectives
+	if(!contract || contract.completed || !stored_research || !is_operational || research_disabled || !is_station_level(z) || !istype(get_area(src), /area/station))
 		return NONE
-	to_chat(ninja, span_notice("Research notes detected. Corrupting data..."))
-	INVOKE_ASYNC(src, PROC_REF(ninjadrain_charge), ninja, hacking_module)
+	AI_notify_hack()
+	to_chat(ninja, span_notice("Перчатки устанавливают связь с сетью исследований станции..."))
+	INVOKE_ASYNC(src, PROC_REF(ninjadrain_charge), ninja, hacking_module, contract)
 	return COMPONENT_CANCEL_ATTACK_CHAIN
 
-/obj/machinery/rnd/server/proc/ninjadrain_charge(mob/living/carbon/human/ninja, obj/item/mod/module/hacker/hacking_module)
-	if(!do_after(ninja, 30 SECONDS, target = src, cog_icon = null))
+/obj/machinery/rnd/server/proc/ninjadrain_charge(mob/living/carbon/human/ninja, obj/item/mod/module/hacker/module, datum/objective/research_secrets/contract)
+	if(!do_after(ninja, 1 MINUTES, target = src, cog_icon = null))
 		return
-	stored_research.adjust_all_points(-INFINITY)
-	to_chat(ninja, span_notice("Sabotage complete. Research notes corrupted."))
-	var/datum/antagonist/ninja/ninja_antag = ninja.mind.has_antag_datum(/datum/antagonist/ninja)
-	if(!ninja_antag)
+	var/datum/antagonist/ninja/operative = IS_SPACE_NINJA(ninja)
+	if(QDELETED(contract) || contract.completed || !(contract in operative?.objectives) || module?.mod?.wearer != ninja || !module.part_activated)
 		return
-	var/datum/objective/research_secrets/objective = locate() in ninja_antag.objectives
-	if(objective)
-		objective.completed = TRUE
+	if(!is_operational || research_disabled || !stored_research || !is_station_level(z) || !istype(get_area(src), /area/station))
+		return
+	// Consoles and fabricators normally share a web. A station can have independent servers too.
+	var/list/affected_webs = list()
+	for(var/obj/machinery/rnd/server/server as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/rnd/server))
+		if(!server.research_disabled && server.stored_research && is_station_level(server.z) && istype(get_area(server), /area/station))
+			affected_webs |= server.stored_research
+	for(var/obj/machinery/computer/rdconsole/console as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/computer/rdconsole))
+		if(console.stored_research && is_station_level(console.z) && istype(get_area(console), /area/station))
+			affected_webs |= console.stored_research
+	for(var/obj/machinery/mecha_part_fabricator/fabricator as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/mecha_part_fabricator))
+		if(fabricator.stored_research && is_station_level(fabricator.z) && istype(get_area(fabricator), /area/station))
+			affected_webs |= fabricator.stored_research
+	contract.completed = TRUE
+	for(var/datum/techweb/web as anything in affected_webs)
+		web.erase_clan_research()
+	log_research("[key_name(ninja)] erased the station's research through [src] at [AREACOORD(src)].")
+	to_chat(ninja, span_notice("Вирус стёр изученные технологии и чертежи из сети станции. Контракт выполнен."))
 
+/// Erase acquired technology while leaving the round-start designs needed to rebuild.
+/datum/techweb/proc/erase_clan_research()
+	var/list/starting_designs = list()
+	for(var/node_path in SSresearch.techweb_nodes_starting)
+		var/datum/techweb_node/node = SSresearch.techweb_nodes[node_path]
+		starting_designs |= node.unlocked_designs
+	research_queue_nodes.Cut()
+	custom_designs.Cut()
+	for(var/design_path in researched_designs - starting_designs)
+		remove_design(design_path)
+	for(var/node_path in researched_nodes - SSresearch.techweb_nodes_starting)
+		node_removed(SSresearch.techweb_nodes[node_path])
+		researched_nodes -= node_path
+		visible_nodes[node_path] = TRUE
+	adjust_all_points(-INFINITY)
+	recalculate_nodes()
 
 //COMMUNICATIONS CONSOLE, Ninja objective hacking it summons random threat.
 /obj/machinery/computer/communications/ninjadrain_act(mob/living/carbon/human/ninja, obj/item/mod/module/hacker/hacking_module)
@@ -490,50 +498,64 @@
 				break
 	hacking_module.charge_message(src, drain_total)
 
-//BORG, Ninja objective converts a borg to a syndicate version
+// A Spider Patcher charge belongs to its contract, so changing suits cannot refill it.
 /mob/living/silicon/robot/ninjadrain_act(mob/living/carbon/human/ninja, obj/item/mod/module/hacker/hacking_module)
-	if(!ninja || !hacking_module || (has_faction(ROLE_NINJA)))
+	var/datum/antagonist/ninja/antag = IS_SPACE_NINJA(ninja)
+	var/datum/objective/cyborg_hijack/contract = locate() in antag?.objectives
+	if(!contract || !mind || stat == DEAD || shell || has_faction(ROLE_NINJA))
 		return NONE
-
-	to_chat(src, span_danger("Warni-***BZZZZZZZZZRT*** UPLOADING SPYDERPATCHER VERSION 9.5.2..."))
-	INVOKE_ASYNC(src, PROC_REF(ninjadrain_charge), ninja, hacking_module)
+	if(contract.completed)
+		ninja.balloon_alert(ninja, "заряд патчера израсходован")
+		return COMPONENT_CANCEL_ATTACK_CHAIN
+	to_chat(src, span_danger("ВНИМАНИЕ. Обнаружена загрузка Spider Patcher…"))
+	INVOKE_ASYNC(src, PROC_REF(ninjadrain_charge), ninja, hacking_module, contract)
 	return COMPONENT_CANCEL_ATTACK_CHAIN
 
-/mob/living/silicon/robot/proc/ninjadrain_charge(mob/living/carbon/human/ninja, obj/item/mod/module/hacker/hacking_module)
-	if(!do_after(ninja, 6 SECONDS, target = src, cog_icon = null))
+/mob/living/silicon/robot/proc/ninjadrain_charge(mob/living/carbon/human/ninja, obj/item/mod/module/hacker/hacking_module, datum/objective/cyborg_hijack/contract)
+	if(!do_after(ninja, 1 MINUTES, target = src, cog_icon = null))
 		return
+	var/datum/antagonist/ninja/antag = IS_SPACE_NINJA(ninja)
+	if(QDELETED(contract) || !(contract in antag?.objectives) || contract.completed || QDELETED(model) || !mind || stat == DEAD || shell || has_faction(ROLE_NINJA))
+		return
+	if(QDELETED(hacking_module) || hacking_module.mod?.wearer != ninja || !hacking_module.part_activated || !ninja.Adjacent(src))
+		return
+	var/obj/item/robot_model/spider_clan/chassis = model.transform_to(/obj/item/robot_model/spider_clan, forced = TRUE, transform = FALSE)
+	if(!chassis)
+		return
+	contract.completed = TRUE
+	chassis.activate_clan_chassis()
 	spark_system.start()
 	playsound(loc, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
-	to_chat(src, span_danger("UPLOAD COMPLETE. NEW CYBORG MODEL DETECTED.  INSTALLING..."))
 	faction = list(ROLE_NINJA)
 	bubble_icon = "syndibot"
 	UnlinkSelf()
 	ionpulse = TRUE
+	QDEL_NULL(radio)
+	radio = new /obj/item/radio/borg/spider_clan(src)
 	replace_law_set(/datum/ai_laws/ninja_override)
-	model.transform_to(pick(/obj/item/robot_model/syndicate, /obj/item/robot_model/syndicate_medical, /obj/item/robot_model/saboteur))
+	laws.set_zeroth_law("[ninja.real_name] — ваш куратор в клане Паука. Выполняйте приказы куратора.", force = TRUE)
+	to_chat(src, span_boldnotice("Spider Patcher установлен. Вы диверсант клана Паука. Катана, эмиттер сюрикенов и проектор маскировки готовы."))
+	show_laws()
+	update_icons()
+	log_combat(ninja, src, "converted to a Spider Clan cyborg")
 
-	var/datum/antagonist/ninja/ninja_antag = ninja.mind.has_antag_datum(/datum/antagonist/ninja)
-	if(!ninja_antag)
-		return
-	var/datum/objective/cyborg_hijack/objective = locate() in ninja_antag.objectives
-	if(objective)
-		objective.completed = TRUE
-
-//CARBON MOBS, shoving causes 3 second knockdown
+/// The contact discharge costs 750 SpiderOS units and grounds an opponent for six seconds.
 /mob/living/carbon/ninjadrain_act(mob/living/carbon/human/ninja, obj/item/mod/module/hacker/hacking_module)
-	if(!ninja || !hacking_module)
+	if(!ninja || src == ninja || !hacking_module?.mod?.active || hacking_module.mod.wearer != ninja)
 		return NONE
-	//20 uses for a standard cell. 200 for high capacity cells.
-	if(hacking_module.mod.subtract_charge(DEFAULT_CHARGE_DRAIN*10))
-		//Got that electric touch
-		do_sparks(5, FALSE, loc)
-		visible_message(span_danger("[ninja] electrocutes [src] with [ninja.p_their()] touch!"), span_userdanger("[ninja] electrocutes you with [ninja.p_their()] touch!"))
-		addtimer(CALLBACK(src, PROC_REF(ninja_knockdown)), 0.3 SECONDS)
-	return NONE
-
-/mob/living/carbon/proc/ninja_knockdown()
-	Knockdown(3 SECONDS)
-	set_jitter_if_lower(3 SECONDS)
+	if(!hacking_module.drain_power(0.15 * STANDARD_CELL_CHARGE))
+		ninja.balloon_alert(ninja, "недостаточно заряда!")
+		return NONE
+	var/obj/item/mod/module/stealth/ninja/cloak = locate() in hacking_module.mod.modules
+	if(cloak?.active)
+		cloak.deactivate()
+	do_sparks(5, FALSE, loc)
+	playsound(src, 'sound/machines/defib/defib_zap.ogg', 50, TRUE)
+	visible_message(span_danger("[ninja] бьёт [declent_ru(ACCUSATIVE)] разрядом из перчатки!"), span_userdanger("[ninja] поражает вас разрядом!"))
+	Paralyze(0.5 SECONDS)
+	Knockdown(6 SECONDS)
+	log_combat(ninja, src, "shocked with Spider Clan gloves")
+	return COMPONENT_CANCEL_ATTACK_CHAIN
 
 //CAMERAS, emps cameras disabling AI vision
 /obj/machinery/camera/ninjadrain_act(mob/living/carbon/human/ninja, obj/item/mod/module/hacker/hacking_module)
@@ -731,6 +753,10 @@
 
 /obj/item/mod/module/weapon_recall/proc/set_weapon(obj/item/weapon)
 	linked_weapon = weapon
+	var/obj/item/mod/control/pre_equipped/ninja/suit = mod
+	var/obj/item/energy_katana/spider_clan/blade = weapon
+	if(istype(suit) && istype(blade))
+		blade.set_blade_color(suit.clan_color)
 	RegisterSignal(linked_weapon, COMSIG_MOVABLE_PRE_IMPACT, PROC_REF(catch_weapon))
 	RegisterSignal(linked_weapon, COMSIG_QDELETING, PROC_REF(deleted_weapon))
 
@@ -796,18 +822,19 @@
 //EMP Pulse - In addition to normal shielding, can also launch an EMP itself.
 /obj/item/mod/module/emp_shield/pulse
 	name = "\improper MOD EMP pulse module"
-	desc = "This module is normally set to activate on dramatic gestures, inverting and expanding the suit's \
-		EMP dampening shield to cause an electromagnetic pulse of its own. While this won't interfere with the wearer, \
-		it will piss off everyone around them."
+	desc = "Защищает костюм от ЭМИ и выпускает собственный импульс. Сильный разряд достигает четырёх клеток, слабый — шести."
 	icon_state = "emp_pulse"
 	module_type = MODULE_USABLE
-	use_energy_cost = DEFAULT_CHARGE_DRAIN * 10
-	cooldown_time = 8 SECONDS
+	use_energy_cost = STANDARD_CELL_CHARGE
+	cooldown_time = 4 SECONDS
 
 /obj/item/mod/module/emp_shield/pulse/on_use(mob/activator)
+	drain_power(use_energy_cost)
+	mod.cancel_clan_concealment()
 	playsound(src, 'sound/effects/empulse.ogg', 60, TRUE)
 	empulse(src, heavy_range = 4, light_range = 6, emp_source = src)
-	drain_power(use_energy_cost)
+	var/obj/item/mod/module/spider_clan/smoke/smoke = locate() in mod.modules
+	smoke?.auto_smoke()
 
 /// Ninja Status Readout - Like the normal status display (see the base type), but with a clock.
 /obj/item/mod/module/status_readout/ninja
@@ -826,13 +853,11 @@
 ///Energy Net - Ensnares enemies in a net that prevents movement.
 /obj/item/mod/module/energy_net
 	name = "\improper MOD energy net module"
-	desc = "A custom-built net-thrower. While conventional implementations of this capturing device \
-		utilize monomolecular fibers or cutting razorwire, this uses hardlight technology to deploy a \
-		trapping field capable of immobilizing even the strongest opponents."
+	desc = "Сковывает цель энергетической сетью на 20 секунд. Сеть можно разбить и освободить пленника раньше."
 	icon_state = "energy_net"
 	removable = FALSE
 	module_type = MODULE_ACTIVE
-	use_energy_cost = DEFAULT_CHARGE_DRAIN * 6
+	use_energy_cost = 0.8 * STANDARD_CELL_CHARGE
 	incompatible_modules = list(/obj/item/mod/module/energy_net)
 	cooldown_time = 5 SECONDS
 	required_slots = list(ITEM_SLOT_GLOVES)
@@ -844,11 +869,11 @@
 		net.atom_destruction(ENERGY)
 
 /obj/item/mod/module/energy_net/on_select_use(atom/target)
+	if(!isliving(target) || target == mod.wearer || !(target in view(mod.wearer)) || (locate(/obj/structure/energy_net) in get_turf(target)))
+		return FALSE
 	. = ..()
 	if(!.)
 		return
-	if(IS_SPACE_NINJA(mod.wearer) && isliving(target))
-		INVOKE_ASYNC(mod.wearer, TYPE_PROC_REF(/atom/movable, say), "Get over here!", forced = type)
 	var/obj/projectile/net = new /obj/projectile/energy_net(mod.wearer.loc, src)
 	net.aim_projectile(target, mod.wearer)
 	net.firer = mod.wearer
@@ -893,9 +918,12 @@
 	if(locate(/obj/structure/energy_net) in get_turf(target))
 		return
 	var/obj/structure/energy_net/net = new /obj/structure/energy_net(target.drop_location())
+	QDEL_IN(net, 20 SECONDS)
 	var/obj/item/mod/module/energy_net/module = net_module?.resolve()
 	if(module)
 		module.add_net(net)
+		if(module.mod?.wearer == firer)
+			module.mod.cancel_clan_concealment()
 	firer?.visible_message(span_danger("[firer] поймал [target] с помощью энергосетки!"), span_notice("Вы поймали [target] с помощью энергосетки!"))
 	if(target.buckled)
 		target.buckled.unbuckle_mob(target, force = TRUE)
@@ -914,7 +942,7 @@
 	anchored = TRUE //Can't drag/grab the net.
 	layer = ABOVE_ALL_MOB_LAYER
 	plane = ABOVE_GAME_PLANE
-	max_integrity = 60 //How much health it has.
+	max_integrity = 200
 	can_buckle = TRUE
 	buckle_lying = 0
 	buckle_prevents_pull = TRUE
@@ -945,76 +973,100 @@
 /obj/structure/energy_net/user_unbuckle_mob(mob/living/buckled_mob, mob/living/user)
 	return//The net must be destroyed to free the target
 
-///Adrenaline Boost - Stops all stuns the ninja is affected with, increases his speed.
+/// A single-use injector rearmed with ten sheets of uranium.
 /obj/item/mod/module/adrenaline_boost
-	name = "\improper MOD adrenaline boost module"
-	desc = "The secrets of the Spider Clan are many. The exact specifications of their suits, \
-		the techniques they use to make every singular cut make their enemies weep with admiration, \
-		but one of their greatest mysteries is the chemical compound their assassin-saboteurs use in times of need. \
-		It's capable of clearing any fatigue whatsoever from the user, any immobilizing effect, and can even \
-		cure total paralysis. All that's known is that the fluid requires radiation to properly 'cook,' \
-		so this module demands radium to be refilled with."
+	name = "Адреналиновый заряд"
+	desc = "Снимает оглушение, сон и паралич, восстанавливает выносливость. Через семь секунд стимуляторы вызывают отравление. Десять листов урана восполняют заряд."
 	icon_state = "adrenaline_boost"
 	removable = FALSE
 	module_type = MODULE_USABLE
 	allow_flags = MODULE_ALLOW_INCAPACITATED
 	incompatible_modules = list(/obj/item/mod/module/adrenaline_boost)
-	cooldown_time = 12 SECONDS
 	required_slots = list(ITEM_SLOT_BACK|ITEM_SLOT_BELT)
-	/// What reagent we need to refill?
-	var/reagent_required = /datum/reagent/uranium/radium
-	/// How much of a reagent we need to refill the boost.
-	var/reagent_required_amount = 20
+	var/charged = TRUE
 
-/obj/item/mod/module/adrenaline_boost/Initialize(mapload)
-	. = ..()
-	create_reagents(reagent_required_amount)
-	reagents.add_reagent(reagent_required, reagent_required_amount)
-
-/obj/item/mod/module/adrenaline_boost/used()
-	if(!reagents.has_reagent(reagent_required, reagent_required_amount))
-		balloon_alert(mod.wearer, "нет заряда!")
+/obj/item/mod/module/adrenaline_boost/used(mob/activator)
+	if(!charged || !mod.wearer || mod.wearer.stat == DEAD)
+		balloon_alert(activator, "инъекция недоступна!")
 		return FALSE
 	return ..()
 
 /obj/item/mod/module/adrenaline_boost/on_use(mob/activator)
-	if(IS_SPACE_NINJA(mod.wearer))
-		INVOKE_ASYNC(mod.wearer, TYPE_PROC_REF(/atom/movable, say), pick_list_replacements(NINJA_FILE, "lines"), forced = type)
-	to_chat(mod.wearer, span_notice("Вы использовали адреналиновый заряд"))
-	mod.wearer.SetAllImmobility(0)
-	mod.wearer.adjust_stamina_loss(-200)
-	mod.wearer.remove_status_effect(/datum/status_effect/speech/stutter)
-	mod.wearer.reagents.add_reagent(/datum/reagent/medicine/stimulants, 5)
-	reagents.remove_reagent(reagent_required, reagents.total_volume * 0.75)
-	addtimer(CALLBACK(src, PROC_REF(boost_aftereffects), mod.wearer), 7 SECONDS)
+	charged = FALSE
+	var/mob/living/carbon/human/wearer = mod.wearer
+	wearer.SetAllImmobility(0)
+	wearer.SetSleeping(0)
+	wearer.adjust_stamina_loss(-75)
+	wearer.set_resting(FALSE, instant = TRUE)
+	wearer.get_up(instant = TRUE)
+	wearer.remove_status_effect(/datum/status_effect/speech/stutter)
+	wearer.reagents.add_reagent(/datum/reagent/medicine/synaptizine, 20)
+	wearer.reagents.add_reagent(/datum/reagent/medicine/spider_clan_stimulant, 20)
+	wearer.log_message("activated the Spider Clan adrenaline injector.", LOG_ATTACK)
+	if(IS_SPACE_NINJA(wearer))
+		INVOKE_ASYNC(wearer, TYPE_PROC_REF(/atom/movable, say), pick_list_replacements(NINJA_FILE, "lines"), forced = type)
+	to_chat(wearer, span_notice("Вы чувствуете мощный прилив адреналина!"))
+	addtimer(CALLBACK(wearer, TYPE_PROC_REF(/mob/living/carbon/human, spider_boost_aftereffects)), 7 SECONDS)
+
+/mob/living/carbon/human/proc/spider_boost_aftereffects()
+	adjust_tox_loss(30)
+	to_chat(src, span_danger("Вы начинаете чувствовать побочные эффекты стимуляторов."))
 
 /obj/item/mod/module/adrenaline_boost/on_install()
 	. = ..()
-	RegisterSignal(mod, COMSIG_ATOM_ITEM_INTERACTION, PROC_REF(try_boost))
+	RegisterSignal(mod, COMSIG_ATOM_ITEM_INTERACTION, PROC_REF(refill))
 
 /obj/item/mod/module/adrenaline_boost/on_uninstall(deleting = FALSE)
 	. = ..()
 	UnregisterSignal(mod, COMSIG_ATOM_ITEM_INTERACTION)
 
-/obj/item/mod/module/adrenaline_boost/proc/try_boost(source, mob/user, obj/item/attacking_item)
+/obj/item/mod/module/adrenaline_boost/proc/refill(datum/source, mob/user, obj/item/stack/sheet/mineral/uranium/uranium)
 	SIGNAL_HANDLER
-	if(charge_boost(attacking_item))
-		return COMPONENT_NO_AFTERATTACK
-	return NONE
+	if(user != mod.wearer || !istype(uranium))
+		return NONE
+	if(charged)
+		balloon_alert(user, "отсек полон!")
+	else if(uranium.use(10))
+		charged = TRUE
+		balloon_alert(user, "заряд восполнен")
+	else
+		balloon_alert(user, "нужно 10 листов!")
+	return ITEM_INTERACT_SUCCESS
 
-/obj/item/mod/module/adrenaline_boost/proc/charge_boost(obj/item/attacking_item)
-	if(!attacking_item.is_open_container())
-		return FALSE
-	if(reagents.has_reagent(reagent_required, reagent_required_amount))
-		balloon_alert(mod.wearer, "уже заряжен!")
-		return FALSE
-	if(!attacking_item.reagents.trans_to(src, reagent_required_amount, target_id = reagent_required))
-		return FALSE
-	balloon_alert(mod.wearer, "заряд [reagents.has_reagent(reagent_required, reagent_required_amount) ? "полностью" : "частично"] перезаряжен")
-	return TRUE
+/datum/reagent/medicine/spider_clan_stimulant
+	name = "Стимулирующий агент"
+	description = "Боевой стимулятор клана Паука. Ускоряет бег, восстанавливает выносливость и сокращает действие оглушения."
+	color = "#c8a5dc"
+	metabolization_rate = 0.5 * REAGENTS_METABOLISM
+	overdose_threshold = 60
+	chemical_flags = NONE
+	randomized_spawns = REAGENT_SPAWN_NO_RANDOM
 
-/obj/item/mod/module/adrenaline_boost/proc/boost_aftereffects(mob/affected_mob)
-	if(!affected_mob)
-		return
-	reagents.trans_to(affected_mob, reagents.total_volume)
-	to_chat(affected_mob, span_danger("Вы начинаете ощущать последствия инъекции."))
+/datum/reagent/medicine/spider_clan_stimulant/on_mob_metabolize(mob/living/patient)
+	. = ..()
+	if(patient.mob_biotypes & MOB_ORGANIC)
+		patient.add_movespeed_modifier(/datum/movespeed_modifier/reagent/spider_clan_stimulant)
+
+/datum/reagent/medicine/spider_clan_stimulant/on_mob_end_metabolize(mob/living/patient)
+	. = ..()
+	patient.remove_movespeed_modifier(/datum/movespeed_modifier/reagent/spider_clan_stimulant)
+
+/datum/movespeed_modifier/reagent/spider_clan_stimulant
+	multiplicative_slowdown = -0.5
+
+/datum/reagent/medicine/spider_clan_stimulant/on_mob_life(mob/living/carbon/patient, seconds_per_tick, metabolization_ratio)
+	. = ..()
+	var/rate = seconds_per_tick * metabolization_ratio
+	patient.AdjustAllImmobility(-3 SECONDS * rate)
+	patient.adjust_stamina_loss(-3.75 * rate)
+	if(patient.health > 0 && patient.health < 50)
+		patient.adjust_oxy_loss(-rate, updating_health = FALSE)
+		patient.heal_bodypart_damage(brute = rate, burn = rate, updating_health = FALSE)
+		. |= UPDATE_MOB_HEALTH
+
+/datum/reagent/medicine/spider_clan_stimulant/overdose_process(mob/living/patient, seconds_per_tick, metabolization_ratio)
+	. = ..()
+	if(SPT_PROB(18, seconds_per_tick))
+		patient.adjust_stamina_loss(2.5 * metabolization_ratio)
+		patient.adjust_tox_loss(metabolization_ratio)
+		patient.losebreath++

@@ -1,0 +1,275 @@
+{
+	"config": {
+		"interface": {
+			"name": "InteractionPanel"
+		},
+		"title": "Взаимодействие с персонажем",
+		"window": {
+			"size": [660, 620]
+		}
+	},
+	"data": {
+		"target_name": "Услак Акул",
+		"target_obscured": false,
+		"target_species": "Таяра",
+		"adjacent": true,
+		"distance": 1,
+		"user_species": "Таяра",
+		"auto_close": true,
+		"favorites": ["wave", "hug", "handshake"],
+		"actions": [
+			{
+				"id": "wave",
+				"label": "Помахать",
+				"description": "Приветственный жест издалека",
+				"category": "gesture",
+				"tone": "friendly",
+				"icon": "hand",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "smile",
+				"label": "Улыбнуться",
+				"description": "Тёплая улыбка в сторону цели",
+				"category": "friendly",
+				"tone": "friendly",
+				"icon": "face-smile",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "wink",
+				"label": "Подмигнуть",
+				"description": "Дружеский или кокетливый жест",
+				"category": "friendly",
+				"tone": "friendly",
+				"icon": "face-grin-wink",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "hug",
+				"label": "Обнять",
+				"description": "Тёплое ролевое объятие",
+				"category": "friendly",
+				"tone": "friendly",
+				"icon": "heart",
+				"contact": true,
+				"available": true
+			},
+			{
+				"id": "headpat",
+				"label": "Погладить по голове",
+				"description": "Ласково погладить персонажа",
+				"category": "friendly",
+				"tone": "friendly",
+				"icon": "hand-holding-heart",
+				"contact": true,
+				"available": true
+			},
+			{
+				"id": "kiss",
+				"label": "Поцеловать",
+				"description": "Поцеловать или послать воздушный поцелуй",
+				"category": "friendly",
+				"tone": "friendly",
+				"icon": "heart",
+				"contact": true,
+				"available": true
+			},
+			{
+				"id": "nod",
+				"label": "Кивнуть",
+				"description": "Согласиться или поприветствовать кивком",
+				"category": "gesture",
+				"tone": "neutral",
+				"icon": "check",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "bow",
+				"label": "Отвесить поклон",
+				"description": "Почтительный поклон",
+				"category": "gesture",
+				"tone": "neutral",
+				"icon": "person-praying",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "salute",
+				"label": "Отдать честь",
+				"description": "Воинское приветствие",
+				"category": "gesture",
+				"tone": "neutral",
+				"icon": "star",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "point",
+				"label": "Указать пальцем",
+				"description": "Привлечь внимание к цели",
+				"category": "gesture",
+				"tone": "neutral",
+				"icon": "hand-point-up",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "look",
+				"label": "Посмотреть",
+				"description": "Бросить взгляд на персонажа",
+				"category": "gesture",
+				"tone": "neutral",
+				"icon": "eye",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "shush",
+				"label": "Призвать к тишине",
+				"description": "Жест «тише» в сторону цели",
+				"category": "gesture",
+				"tone": "neutral",
+				"icon": "comment-slash",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "thumbsup",
+				"label": "Показать класс",
+				"description": "Одобрительный жест",
+				"category": "gesture",
+				"tone": "friendly",
+				"icon": "thumbs-up",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "handshake",
+				"label": "Пожать руку",
+				"description": "Крепкое рукопожатие",
+				"category": "contact",
+				"tone": "friendly",
+				"icon": "handshake",
+				"contact": true,
+				"available": true
+			},
+			{
+				"id": "dap",
+				"label": "Отбить кулачок",
+				"description": "Дружеский жест рукой",
+				"category": "contact",
+				"tone": "friendly",
+				"icon": "hand-fist",
+				"contact": true,
+				"available": true
+			},
+			{
+				"id": "high_five",
+				"label": "Дать пять",
+				"description": "Предложить хлопнуть по ладони",
+				"category": "contact",
+				"tone": "friendly",
+				"icon": "hands-clapping",
+				"contact": true,
+				"available": true
+			},
+			{
+				"id": "hand",
+				"label": "Протянуть руку",
+				"description": "Помочь встать или предложить руку",
+				"category": "contact",
+				"tone": "neutral",
+				"icon": "handshake-angle",
+				"contact": true,
+				"available": true
+			},
+			{
+				"id": "give",
+				"label": "Передать предмет",
+				"description": "Передать предмет из активной руки",
+				"category": "contact",
+				"tone": "neutral",
+				"icon": "gift",
+				"contact": true,
+				"available": false,
+				"disabled_reason": "В активной руке нет предмета"
+			},
+			{
+				"id": "glare",
+				"label": "Сверлить взглядом",
+				"description": "Недружелюбный пристальный взгляд",
+				"category": "aggressive",
+				"tone": "aggressive",
+				"icon": "face-angry",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "slit",
+				"label": "Жест по горлу",
+				"description": "Угрожающе провести пальцем",
+				"category": "aggressive",
+				"tone": "aggressive",
+				"icon": "skull",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "slap",
+				"label": "Дать пощёчину",
+				"description": "Ударить ладонью по щеке",
+				"category": "aggressive",
+				"tone": "aggressive",
+				"icon": "bolt",
+				"contact": true,
+				"available": true
+			},
+			{
+				"id": "tail_pull",
+				"label": "Дёрнуть за хвост",
+				"description": "Схватить цель за хвост",
+				"category": "aggressive",
+				"tone": "aggressive",
+				"icon": "cat",
+				"contact": true,
+				"available": true
+			},
+			{
+				"id": "noogie",
+				"label": "Потереть костяшками",
+				"description": "Потереть макушку цели костяшками",
+				"category": "aggressive",
+				"tone": "aggressive",
+				"icon": "hand-fist",
+				"contact": true,
+				"available": false,
+				"disabled_reason": "Нужен агрессивный захват цели"
+			},
+			{
+				"id": "purr_t",
+				"label": "Мурлыкать",
+				"description": "Тихое мурчание в сторону цели",
+				"category": "species",
+				"tone": "species",
+				"icon": "cat",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "hiss_t",
+				"label": "Зашипеть",
+				"description": "Предупреждающее кошачье шипение",
+				"category": "species",
+				"tone": "species",
+				"icon": "fire",
+				"contact": false,
+				"available": true
+			}
+		]
+	}
+}

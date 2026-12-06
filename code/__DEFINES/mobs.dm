@@ -5,6 +5,8 @@
 //Ready states at roundstart for mob/dead/new_player
 #define PLAYER_NOT_READY "Not Ready"
 #define PLAYER_READY_TO_PLAY "Ready"
+/// Reserved in the lobby until an off-station token role is actually purchased.
+#define PLAYER_READY_FOR_ANTAG_TOKEN "Waiting for token role"
 
 //movement intent defines for the move_intent var
 #define MOVE_INTENT_WALK "walk"

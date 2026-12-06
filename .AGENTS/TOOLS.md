@@ -43,12 +43,7 @@ Setup генерирует локальный `.codex/config.toml` из [шаб�
 не меняет. Подробный [workflow и формат данных](../tgui/docs/preview.md) применимы
 к любому TGUI с подготовленными данными его DM-контракта.
 
-Проверяй страницу браузерным инструментом, размеры, нужные состояния и action
-payloads. Для отдельных компонентов используй
-[каталог tgui-core](https://tgstation.github.io/tgui-core/). Перед PR выполняй
-`bin/tgui-build.cmd` и обязательные проверки проекта; браузерное preview не
-заменяет DM-тесты и игровой сценарий. `bin/tgui-dev.cmd` оставлен для работы
-с реальным игровым клиентом и его cache. Останавливай только собственные процессы.
+Проверяй страницу браузерным инструментом, размеры, `ui_scale` (`em`/темы), нужные состояния и action payloads. Для отдельных компонентов используй [каталог tgui-core](https://tgstation.github.io/tgui-core/) и токены из `tgui/packages/tgui/styles/`. Перед PR выполняй `tools/build/build.bat tgui tgui-lint tgui-test` (или `bin/tgui-build.cmd`), `dreamchecker`, правила `tools/ci/check_grep.sh` и относящиеся тесты `tools/build/build.bat dm-test`; браузерное preview не заменяет DM-тесты и игровой сценарий. `bin/tgui-dev.cmd` оставлен для live-отладки JS/TSX/SCSS в игровом клиенте; DM hot-reload работает под отладчиком `auxtools` (VS Code `.vscode/launch.json`) сразу после правок DM-кода. Останавливай только собственные процессы.
 
 ## Проверка
 

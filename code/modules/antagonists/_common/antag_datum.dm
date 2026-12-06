@@ -208,7 +208,7 @@ GLOBAL_LIST_EMPTY(antagonists)
 			clear_mental_conditioning(old_body)
 		give_mental_conditioning(new_body)
 	apply_innate_effects(new_body)
-	if(new_body.stat != DEAD)
+	if(new_body.stat != DEAD && new_body.client)
 		new_body.add_to_current_living_antags()
 
 //This handles the application of antag huds/special abilities

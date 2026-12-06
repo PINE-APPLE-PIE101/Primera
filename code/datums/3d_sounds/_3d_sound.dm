@@ -3,7 +3,7 @@
 /// The mob is out of range of the sound
 #define MUTE_RANGE (1<<1)
 /// The mob muted their volume preference for this sound
-#define MUTE_VOLUME (1<<1)
+#define MUTE_VOLUME (1<<2)
 
 /datum/threed_sound
 	var/atom/parent
@@ -23,8 +23,12 @@
 	var/falloff_distance
 	var/falloff_exponent
 	var/pressure_affected = TRUE
+	/// Persistent sound status flags preserved across listener updates (e.g. SOUND_STREAM).
+	VAR_PRIVATE/base_sound_status = NONE
+	/// Whether teardown stops the active channel on listeners.
+	VAR_PRIVATE/stop_channel_on_cleanup = TRUE
 
-/datum/threed_sound/New(atom/new_parent, sound/new_sound, list/current_listeners, can_add_new_listeners = FALSE, volume = 50, sound_range = SOUND_RANGE, sound_length = 5 SECONDS, channel, preference_volume, preference_signal, falloff_exponent = SOUND_FALLOFF_EXPONENT, falloff_distance = SOUND_DEFAULT_FALLOFF_DISTANCE, pressure_affected = TRUE)
+/datum/threed_sound/New(atom/new_parent, sound/new_sound, list/current_listeners, can_add_new_listeners = FALSE, volume = 50, sound_range = SOUND_RANGE, sound_length = 5 SECONDS, channel, preference_volume, preference_signal, falloff_exponent = SOUND_FALLOFF_EXPONENT, falloff_distance = SOUND_DEFAULT_FALLOFF_DISTANCE, pressure_affected = TRUE, stop_channel_on_cleanup = TRUE)
 	if(!ismovable(new_parent) && !isturf(new_parent))
 		stack_trace("[type] created on non-turf or non-movable: [new_parent ? "[new_parent] ([new_parent.type])" : "null"])")
 		qdel(src)
@@ -42,6 +46,8 @@
 	src.falloff_distance = falloff_distance
 	src.falloff_exponent = falloff_exponent
 	src.pressure_affected = pressure_affected
+	src.stop_channel_on_cleanup = stop_channel_on_cleanup
+	base_sound_status = new_sound ? (new_sound.status & SOUND_STREAM) : NONE
 
 	if(isnull(sound_range))
 		src.sound_range = world.view
@@ -96,7 +102,7 @@
 
 /datum/threed_sound/proc/unlisten_all()
 	for(var/mob/listening as anything in listeners)
-		deregister_listener(listening)
+		deregister_listener(listening, stop_channel_on_cleanup)
 	our_sound = null
 
 /datum/threed_sound/proc/update_all()
@@ -123,7 +129,7 @@
 		if(new_listener != parent)
 			RegisterSignal(new_listener, COMSIG_QDELETING, PROC_REF(listener_deleted))
 
-		if(isnull(new_listener.client))
+		if(!GET_CLIENT(new_listener))
 			RegisterSignal(new_listener, COMSIG_MOB_LOGIN, PROC_REF(listener_login))
 			return
 		if(preference_signal)
@@ -134,7 +140,8 @@
 		RegisterSignals(new_listener, list(SIGNAL_ADDTRAIT(TRAIT_DEAF), SIGNAL_REMOVETRAIT(TRAIT_DEAF)), PROC_REF(listener_deaf))
 	listeners[new_listener] = NONE
 	if(preference_volume)
-		var/pref_volume = new_listener.client?.prefs.read_preference(preference_volume)
+		var/client/listener_client = GET_CLIENT(new_listener)
+		var/pref_volume = listener_client?.prefs?.read_preference(preference_volume)
 		if(HAS_TRAIT(new_listener, TRAIT_DEAF) || !pref_volume)
 			listeners[new_listener] |= SOUND_MUTE
 
@@ -173,7 +180,8 @@
 	if((reason & MUTE_DEAF) && HAS_TRAIT(listener, TRAIT_DEAF))
 		return FALSE
 	if(preference_volume)
-		var/pref_volume = listener.client?.prefs.read_preference(preference_volume)
+		var/client/listener_client = GET_CLIENT(listener)
+		var/pref_volume = listener_client?.prefs?.read_preference(preference_volume)
 		if((reason & MUTE_VOLUME) && !pref_volume)
 			return FALSE
 
@@ -192,11 +200,20 @@
 	listeners[listener] &= ~SOUND_MUTE
 	return TRUE
 
-/datum/threed_sound/proc/deregister_listener(mob/no_longer_listening)
+/// Detaches a single listener from 3D tracking without stopping other listeners on the same channel.
+/datum/threed_sound/proc/detach_listener(mob/listener, stop_channel = FALSE)
+	if(!(listener in listeners))
+		return
+	deregister_listener(listener, stop_channel)
+	if(!length(listeners))
+		qdel(src)
+
+/datum/threed_sound/proc/deregister_listener(mob/no_longer_listening, stop_channel = TRUE)
 	PROTECTED_PROC(TRUE)
 
 	listeners -= no_longer_listening
-	no_longer_listening.stop_sound_channel(our_channel)
+	if(stop_channel)
+		no_longer_listening.stop_sound_channel(our_channel)
 	var/list/unregister_signals = list(
 		COMSIG_MOB_LOGIN,
 		SIGNAL_ADDTRAIT(TRAIT_DEAF),
@@ -210,7 +227,6 @@
 
 /datum/threed_sound/proc/update_listener(mob/listener)
 	PROTECTED_PROC(TRUE)
-	our_sound.status = listeners[listener] || NONE
 	var/turf/sound_turf = get_turf(parent)
 	var/turf/listener_turf = get_turf(listener)
 	if(isnull(sound_turf) || isnull(listener_turf)) // ??
@@ -222,7 +238,8 @@
 
 	else
 		if(preference_volume)
-			var/pref_volume = listener.client?.prefs.read_preference(preference_volume)
+			var/client/listener_client = GET_CLIENT(listener)
+			var/pref_volume = listener_client?.prefs?.read_preference(preference_volume)
 			if(!pref_volume)
 				listeners[listener] |= SOUND_MUTE
 			else
@@ -240,6 +257,7 @@
 
 		our_sound.x = new_x
 		our_sound.z = new_z
+	our_sound.status = (listeners[listener] || NONE) | base_sound_status
 	var/original_volume = our_sound.volume
 	var/distance = get_dist_euclidean(sound_turf, listener_turf)
 	var/dist_ratio = CALCULATE_SOUND_VOLUME_RATIO(original_volume, distance, sound_range, falloff_distance, falloff_exponent)
@@ -278,3 +296,4 @@
 
 #undef MUTE_DEAF
 #undef MUTE_RANGE
+#undef MUTE_VOLUME

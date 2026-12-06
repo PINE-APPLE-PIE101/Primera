@@ -1,0 +1,137 @@
+{
+	"config": {
+		"interface": {
+			"name": "InteractionPanel"
+		},
+		"title": "Взаимодействие с персонажем",
+		"window": {
+			"size": [660, 620]
+		}
+	},
+	"data": {
+		"target_name": "Неизвестный",
+		"target_obscured": true,
+		"target_species": null,
+		"adjacent": false,
+		"distance": 4,
+		"user_species": "Человек",
+		"auto_close": true,
+		"favorites": ["wave", "nod"],
+		"actions": [
+			{
+				"id": "wave",
+				"label": "Помахать",
+				"description": "Приветственный жест издалека",
+				"category": "gesture",
+				"tone": "friendly",
+				"icon": "hand",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "wink",
+				"label": "Подмигнуть",
+				"description": "Дружеский жест",
+				"category": "friendly",
+				"tone": "friendly",
+				"icon": "face-grin-wink",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "hug",
+				"label": "Обнять",
+				"description": "Тёплое ролевое объятие",
+				"category": "friendly",
+				"tone": "friendly",
+				"icon": "heart",
+				"contact": true,
+				"available": false,
+				"disabled_reason": "Нужно подойти вплотную"
+			},
+			{
+				"id": "nod",
+				"label": "Кивнуть",
+				"description": "Согласиться или поприветствовать кивком",
+				"category": "gesture",
+				"tone": "neutral",
+				"icon": "check",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "bow",
+				"label": "Отвесить поклон",
+				"description": "Почтительный поклон",
+				"category": "gesture",
+				"tone": "neutral",
+				"icon": "person-praying",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "point",
+				"label": "Указать пальцем",
+				"description": "Привлечь внимание к цели",
+				"category": "gesture",
+				"tone": "neutral",
+				"icon": "hand-point-up",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "handshake",
+				"label": "Пожать руку",
+				"description": "Крепкое рукопожатие",
+				"category": "contact",
+				"tone": "friendly",
+				"icon": "handshake",
+				"contact": true,
+				"available": false,
+				"disabled_reason": "Нужно подойти вплотную"
+			},
+			{
+				"id": "give",
+				"label": "Передать предмет",
+				"description": "Передать предмет из активной руки",
+				"category": "contact",
+				"tone": "neutral",
+				"icon": "gift",
+				"contact": true,
+				"available": false,
+				"disabled_reason": "Нужно подойти вплотную"
+			},
+			{
+				"id": "glare",
+				"label": "Сверлить взглядом",
+				"description": "Недружелюбный пристальный взгляд",
+				"category": "aggressive",
+				"tone": "aggressive",
+				"icon": "face-angry",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "slit",
+				"label": "Жест по горлу",
+				"description": "Угрожающе провести пальцем",
+				"category": "aggressive",
+				"tone": "aggressive",
+				"icon": "skull",
+				"contact": false,
+				"available": true
+			},
+			{
+				"id": "slap",
+				"label": "Дать пощёчину",
+				"description": "Ударить ладонью по щеке",
+				"category": "aggressive",
+				"tone": "aggressive",
+				"icon": "bolt",
+				"contact": true,
+				"available": false,
+				"disabled_reason": "Нужно подойти вплотную"
+			}
+		]
+	}
+}

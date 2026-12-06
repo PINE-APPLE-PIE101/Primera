@@ -1,0 +1,5586 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"af" = (
+/obj/structure/table/wood/fancy/red,
+/obj/item/storage/medkit/ancient{
+	pixel_x = 3;
+	pixel_y = 5
+	},
+/obj/item/storage/medkit/fire,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"ag" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner,
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"aB" = (
+/obj/effect/light_emitter/podbay,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 10
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"aE" = (
+/obj/effect/turf_decal/siding/wood/corner,
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"aF" = (
+/obj/machinery/ninja_mind_scanner,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"aN" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/carpet/red,
+/area/centcom/ninja_dojo)
+"aU" = (
+/obj/structure/chair/sofa/corp/left{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"bd" = (
+/obj/structure/flora/bush/jungle,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"bU" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner,
+/obj/structure/table/wood,
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"cd" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/obj/structure/mineral_door/wood,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"ce" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 10
+	},
+/obj/machinery/vending/snack,
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"cm" = (
+/obj/effect/turf_decal/siding{
+	dir = 9
+	},
+/obj/structure/toilet,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"cn" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"cp" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/carpet/cyan,
+/area/centcom/ninja_dojo)
+"cw" = (
+/obj/structure/table/reinforced,
+/obj/structure/sign/poster/contraband/cc64k_ad/directional/north,
+/obj/machinery/ninja_blood_scanner,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"cB" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/item/radio/intercom{
+	dir = 1
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"cP" = (
+/obj/structure/flora/grass/both,
+/obj/item/storage/fancy/cigarettes/cigpack_robustgold,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"dL" = (
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"eh" = (
+/obj/structure/railing/corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/turf/open/floor/carpet/cyan,
+/area/centcom/ninja_dojo)
+"ej" = (
+/obj/effect/turf_decal/siding{
+	dir = 1
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"ev" = (
+/obj/effect/turf_decal/siding{
+	dir = 6
+	},
+/obj/structure/bed,
+/obj/item/bedsheet/black,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"eE" = (
+/obj/machinery/light,
+/obj/effect/turf_decal/siding/wood,
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"eK" = (
+/obj/machinery/hydroponics/soil,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"eR" = (
+/obj/effect/turf_decal/siding{
+	dir = 1
+	},
+/obj/structure/table/reinforced,
+/obj/item/storage/box/lights/mixed,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"eS" = (
+/obj/item/shard,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"eT" = (
+/turf/closed/indestructible/riveted,
+/area/centcom/ninja_dojo/laboratory)
+"eZ" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"fl" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"fQ" = (
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 1
+	},
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"fX" = (
+/obj/effect/turf_decal/siding{
+	dir = 6
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"gm" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/item/kirbyplants,
+/obj/effect/turf_decal/siding/wood/corner,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"gB" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/wood/corner,
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"gJ" = (
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 8
+	},
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"gL" = (
+/obj/machinery/vending/boozeomat,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"gT" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"gU" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/structure/mineral_door/wood,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"gX" = (
+/mob/living/basic/pet/penguin/baby/permanent,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"hc" = (
+/obj/structure/railing,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"hi" = (
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"hp" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"ht" = (
+/obj/effect/turf_decal/siding{
+	dir = 5
+	},
+/obj/structure/safe/floor,
+/obj/item/food/boiledrice,
+/obj/item/food/boiledrice,
+/obj/item/food/boiledrice,
+/obj/item/food/grown/rice,
+/obj/item/food/grown/rice,
+/obj/item/food/grown/rice,
+/obj/item/seeds/wheat/rice,
+/obj/item/seeds/wheat/rice,
+/obj/item/seeds/wheat/rice,
+/obj/item/seeds/wheat/rice,
+/obj/item/clothing/head/costume/rice_hat,
+/obj/item/reagent_containers/condiment/rice,
+/obj/item/reagent_containers/condiment/rice,
+/obj/item/reagent_containers/condiment/rice,
+/obj/item/reagent_containers/condiment/rice,
+/obj/item/reagent_containers/condiment/rice,
+/obj/item/food/grown/rice,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"hw" = (
+/obj/effect/turf_decal/siding{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"hG" = (
+/obj/structure/flora/bush/jungle,
+/obj/structure/flora/rock/pile/jungle,
+/obj/structure/flora/tree/jungle/small,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"hM" = (
+/obj/effect/turf_decal/siding{
+	dir = 9
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"hR" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
+	},
+/turf/open/floor/carpet/cyan,
+/area/centcom/ninja_dojo)
+"ii" = (
+/obj/effect/light_emitter/podbay,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 6
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"it" = (
+/obj/machinery/chem_dispenser/drinks,
+/obj/structure/table/wood,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"iE" = (
+/obj/item/kirbyplants,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"iU" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/wood/corner,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"iX" = (
+/obj/structure/railing{
+	dir = 4
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 1
+	},
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"ja" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"jc" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/item/kirbyplants,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"jk" = (
+/obj/effect/turf_decal/siding/green{
+	dir = 1
+	},
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"jW" = (
+/obj/effect/turf_decal/siding{
+	dir = 10
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"kg" = (
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 6
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"kp" = (
+/obj/structure/showcase{
+	pixel_x = 10
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"kw" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 5
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"kD" = (
+/obj/effect/turf_decal/siding/green{
+	dir = 4
+	},
+/obj/structure/flora/bush/flowers_yw,
+/obj/structure/flora/bush/flowers_br,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"kE" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 10
+	},
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"kS" = (
+/obj/machinery/hydroponics/soil,
+/obj/item/seeds/wheat/rice,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"kV" = (
+/obj/structure/flora/bush/sparsegrass,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"lb" = (
+/obj/effect/turf_decal/siding,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"lc" = (
+/obj/effect/baseturf_helper/asteroid/snow,
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"lk" = (
+/obj/effect/turf_decal/siding,
+/obj/effect/landmark/ninja_dojo,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"lQ" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 5
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"lT" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 1
+	},
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"lZ" = (
+/obj/effect/light_emitter/podbay,
+/obj/structure/flora/tree/pine{
+	pixel_x = 1
+	},
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"md" = (
+/turf/closed/indestructible/rock,
+/area/centcom/ninja_dojo/laboratory)
+"mf" = (
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"mO" = (
+/obj/structure/table/wood/fancy/green,
+/obj/item/food/salad/ricepudding,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"mR" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 9
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"mS" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood/corner,
+/turf/open/floor/carpet/cyan,
+/area/centcom/ninja_dojo)
+"nk" = (
+/obj/machinery/ninja_teleporter{
+	pixel_y = 25
+	},
+/obj/effect/turf_decal/box,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"nr" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/item/kirbyplants,
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"nv" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 4
+	},
+/obj/structure/fans/tiny/invisible,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"nP" = (
+/obj/item/radio/intercom{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"nS" = (
+/obj/effect/light_emitter/podbay,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"oh" = (
+/obj/structure/rack,
+/obj/item/bambostaff,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"ok" = (
+/obj/structure/railing/corner{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"om" = (
+/obj/structure/railing/corner{
+	dir = 4
+	},
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"oM" = (
+/obj/structure/flora/grass/both,
+/mob/living/basic/pet/penguin/emperor,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"oQ" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"oZ" = (
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"pN" = (
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"pO" = (
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"pP" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"qy" = (
+/obj/structure/bonfire/dense,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"qD" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"qV" = (
+/obj/machinery/chem_dispenser/drinks/beer,
+/obj/structure/table/wood,
+/obj/effect/turf_decal/siding/wood{
+	dir = 9
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"rb" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/turf/open/floor/carpet/cyan,
+/area/centcom/ninja_dojo)
+"rl" = (
+/obj/structure/flora/grass/both,
+/obj/structure/fans/tiny/invisible,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"rq" = (
+/obj/structure/rack,
+/obj/item/spear/bamboospear,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"rr" = (
+/obj/structure/flora/grass/both,
+/obj/structure/flora/grass/green,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"rw" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood/corner,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"rz" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner,
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"rJ" = (
+/obj/effect/turf_decal/siding/green{
+	dir = 8
+	},
+/obj/structure/flora/bush/flowers_yw,
+/obj/structure/flora/bush/jungle,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"rM" = (
+/obj/structure/flora/tree/pine{
+	pixel_x = 1
+	},
+/obj/structure/flora/bush/flowers_br,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"rO" = (
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 4
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo/outside)
+"rU" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/machinery/light/small{
+	dir = 8
+	},
+/obj/structure/railing/corner{
+	dir = 1
+	},
+/obj/item/radio/intercom{
+	dir = 8
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"rW" = (
+/obj/effect/turf_decal/siding,
+/obj/structure/table/reinforced,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"sc" = (
+/obj/item/grown/log/tree{
+	pixel_x = 3;
+	pixel_y = -3
+	},
+/obj/item/grown/log/tree,
+/obj/item/grown/log/tree{
+	pixel_x = -3;
+	pixel_y = 3
+	},
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"se" = (
+/obj/structure/rack,
+/obj/item/oar,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"ss" = (
+/turf/closed/indestructible/rock/snow,
+/area/centcom/ninja_dojo/outside)
+"sv" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
+	},
+/obj/structure/mineral_door/wood,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"sy" = (
+/obj/effect/turf_decal/siding{
+	dir = 5
+	},
+/obj/structure/mirror{
+	pixel_y = 30
+	},
+/obj/structure/sink,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"sA" = (
+/obj/structure/chair/sofa/corp/right{
+	dir = 8
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"sD" = (
+/obj/structure/marker_beacon,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"sG" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/obj/machinery/light/small,
+/obj/effect/turf_decal/siding/wood/corner,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"sK" = (
+/obj/effect/turf_decal/weather/snow/corner,
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"sP" = (
+/obj/structure/bed,
+/obj/effect/turf_decal/siding{
+	dir = 5
+	},
+/obj/item/bedsheet/black,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"tf" = (
+/turf/open/floor/carpet/blue,
+/area/centcom/ninja_dojo)
+"tl" = (
+/obj/structure/rack,
+/obj/item/oar,
+/obj/effect/turf_decal/siding/wood,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"tn" = (
+/obj/machinery/light,
+/turf/open/floor/carpet/red,
+/area/centcom/ninja_dojo)
+"tz" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 9
+	},
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"tA" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"tH" = (
+/obj/structure/rack,
+/obj/item/spear/bamboospear,
+/obj/effect/turf_decal/siding/wood,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"tJ" = (
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"ug" = (
+/obj/effect/light_emitter/podbay,
+/obj/structure/flora/grass/both,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"uh" = (
+/obj/structure/railing/corner{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"uv" = (
+/obj/effect/turf_decal/siding/wood,
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"uH" = (
+/obj/machinery/door/airlock/shuttle,
+/obj/effect/turf_decal/sand,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"uJ" = (
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/grass/brown,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"uL" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"uN" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"uU" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/structure/railing/corner,
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"uV" = (
+/obj/structure/flora/rock/pile/jungle,
+/obj/structure/flora/tree/jungle/small,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"uW" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 6
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"vj" = (
+/obj/structure/railing,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo/laboratory)
+"vo" = (
+/obj/structure/chair/stool{
+	dir = 8
+	},
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"vE" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/structure/mineral_door/wood,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"vF" = (
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 4
+	},
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"vN" = (
+/obj/structure/flora/rock/icy,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"vU" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 10
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"wc" = (
+/obj/effect/turf_decal/siding{
+	dir = 1
+	},
+/obj/structure/table/reinforced,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"wd" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"wh" = (
+/obj/structure/flora/tree/pine{
+	pixel_x = 1
+	},
+/obj/structure/flora/grass/both,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"wi" = (
+/obj/effect/turf_decal/siding/green{
+	dir = 1
+	},
+/obj/structure/flora/bush/sunny,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"wn" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"wp" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/structure/railing{
+	dir = 1
+	},
+/turf/open/floor/carpet/red,
+/area/centcom/ninja_dojo)
+"wx" = (
+/obj/structure/table/reinforced,
+/obj/item/toy/figure/ninja{
+	pixel_x = 8;
+	pixel_y = 14
+	},
+/obj/item/storage/box/syringes{
+	pixel_x = -1;
+	pixel_y = 12
+	},
+/obj/item/storage/box/beakers,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"wU" = (
+/obj/structure/table/wood/fancy/green,
+/obj/item/food/classic_chimichanga,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"xa" = (
+/obj/structure/railing/corner,
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"xj" = (
+/obj/effect/baseturf_helper/asteroid/snow,
+/turf/closed/indestructible/riveted,
+/area/centcom/ninja_dojo/laboratory)
+"xl" = (
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"xR" = (
+/obj/structure/closet/crate/medical,
+/obj/item/reagent_containers/cup/bottle/morphine,
+/obj/item/storage/box/beakers,
+/obj/item/clothing/mask/surgical,
+/obj/item/tank/internals/anesthetic,
+/obj/item/clothing/mask/breath/medical,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"ya" = (
+/obj/structure/flora/grass/both,
+/obj/structure/flora/tree/pine{
+	pixel_x = 1
+	},
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"yd" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/item/kirbyplants,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"yg" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 10
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"yl" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"yr" = (
+/obj/item/grown/log/tree{
+	pixel_x = 3;
+	pixel_y = -3
+	},
+/obj/item/grown/log/tree,
+/obj/item/grown/log/tree{
+	pixel_x = -3;
+	pixel_y = 3
+	},
+/obj/item/hatchet/wooden,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"ys" = (
+/obj/structure/table/reinforced,
+/obj/item/stack/nanopaste{
+	pixel_x = -7
+	},
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"yu" = (
+/turf/open/floor/carpet/red,
+/area/centcom/ninja_dojo)
+"yv" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"yw" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"yA" = (
+/obj/structure/rack,
+/obj/item/toy/katana,
+/obj/effect/turf_decal/siding/wood,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"yT" = (
+/obj/structure/flora/grass/brown,
+/obj/structure/flora/grass/both,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"yW" = (
+/obj/effect/turf_decal/siding{
+	dir = 10
+	},
+/obj/structure/toilet,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"ze" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/floor/carpet/cyan,
+/area/centcom/ninja_dojo)
+"zs" = (
+/obj/effect/turf_decal/ninja_katanas{
+	dir = 1
+	},
+/turf/closed/indestructible/riveted,
+/area/centcom/ninja_dojo/laboratory)
+"zz" = (
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"zA" = (
+/obj/structure/chair/sofa/corp/right{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"zG" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"zJ" = (
+/obj/effect/turf_decal/sand,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"zO" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/structure/railing/corner,
+/obj/effect/turf_decal/siding/wood/corner,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"zU" = (
+/obj/structure/chair/stool,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 5
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"Aq" = (
+/obj/structure/flora/tree/dead,
+/obj/structure/flora/bush/flowers_br,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"Au" = (
+/obj/structure/flora/bush/flowers_br,
+/obj/structure/flora/bush/jungle,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"AA" = (
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"Ba" = (
+/obj/structure/flora/bush/jungle,
+/obj/effect/turf_decal/siding/green{
+	dir = 4
+	},
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"Bc" = (
+/obj/effect/turf_decal/siding/green{
+	dir = 6
+	},
+/obj/structure/flora/bush/flowers_pp,
+/obj/structure/flora/bush/jungle,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"Bp" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Bu" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"BI" = (
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"BS" = (
+/obj/structure/flora/bush/jungle,
+/obj/effect/turf_decal/siding/green{
+	dir = 10
+	},
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"BW" = (
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"Ca" = (
+/obj/structure/flora/bush/jungle,
+/obj/effect/turf_decal/siding/green{
+	dir = 5
+	},
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"Cf" = (
+/obj/effect/turf_decal/siding/green,
+/obj/structure/flora/bush/lavendergrass,
+/obj/structure/flora/bush/ferny,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"Cm" = (
+/obj/structure/chair{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"CB" = (
+/obj/structure/flora/bush/lavendergrass,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"CF" = (
+/obj/structure/flora/bush/jungle,
+/obj/effect/turf_decal/siding/green{
+	dir = 8
+	},
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"CY" = (
+/obj/structure/table/wood/fancy/green,
+/obj/item/reagent_containers/cup/glass/mug/tea{
+	pixel_y = 7
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Dd" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/machinery/light/small{
+	dir = 8
+	},
+/obj/structure/railing/corner{
+	dir = 8
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Dg" = (
+/obj/structure/showcase,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"Do" = (
+/obj/structure/railing{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo/laboratory)
+"Ds" = (
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo/outside)
+"Dv" = (
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"DN" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/turf/open/floor/carpet/cyan,
+/area/centcom/ninja_dojo)
+"DO" = (
+/obj/structure/flora/bush/flowers_br,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"DP" = (
+/obj/structure/flora/grass/both,
+/obj/effect/light_emitter/podbay,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"DQ" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 1
+	},
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"Ez" = (
+/obj/structure/chair/sofa/corp/right{
+	dir = 8
+	},
+/obj/structure/railing,
+/obj/effect/turf_decal/siding/wood,
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"EQ" = (
+/obj/structure/rack,
+/obj/machinery/light,
+/obj/item/toy/katana,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"EX" = (
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 8
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo/outside)
+"EZ" = (
+/obj/effect/light_emitter/podbay,
+/obj/structure/fans/tiny/invisible,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"Fd" = (
+/obj/effect/light_emitter/podbay,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"Fn" = (
+/obj/effect/turf_decal/siding{
+	dir = 1
+	},
+/obj/effect/landmark/ninja_dojo,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"Fp" = (
+/obj/structure/flora/grass/brown,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"Fw" = (
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"FH" = (
+/obj/effect/turf_decal/siding{
+	dir = 6
+	},
+/obj/structure/mirror{
+	pixel_y = -30
+	},
+/obj/structure/sink,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"FI" = (
+/obj/structure/flora/tree/dead,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"GH" = (
+/obj/structure/flora/tree/dead,
+/obj/structure/flora/grass/both,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"GL" = (
+/obj/effect/light_emitter/podbay,
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"GM" = (
+/obj/structure/chair/sofa/corp/left{
+	dir = 8
+	},
+/obj/structure/railing{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"GO" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/structure/railing/corner{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Hf" = (
+/obj/effect/light_emitter/podbay,
+/obj/structure/flora/bush/flowers_br,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"Hp" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Ht" = (
+/obj/item/storage/medkit/ancient{
+	pixel_x = 3;
+	pixel_y = 5
+	},
+/obj/item/storage/medkit/fire,
+/obj/structure/table/wood,
+/obj/effect/turf_decal/siding/wood,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"HA" = (
+/obj/effect/turf_decal/siding/green{
+	dir = 4
+	},
+/obj/structure/flora/bush/sparsegrass,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"HB" = (
+/obj/structure/chair/stool{
+	dir = 4
+	},
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"HE" = (
+/obj/effect/turf_decal/siding/wood,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"HK" = (
+/obj/structure/chair/stool{
+	dir = 1
+	},
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"HU" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"Id" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 1
+	},
+/obj/effect/light_emitter/podbay,
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"Ik" = (
+/obj/structure/flora/bush/jungle,
+/obj/effect/turf_decal/siding/green{
+	dir = 1
+	},
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"Is" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Iz" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/machinery/vending/snack,
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"IC" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"IK" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 6
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"IP" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"IT" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 9
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"Jc" = (
+/obj/structure/bookcase/manuals/research_and_development,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"Jx" = (
+/obj/machinery/computer/operating,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"JD" = (
+/obj/structure/rack,
+/obj/item/bambostaff,
+/obj/effect/turf_decal/siding/wood,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"JG" = (
+/obj/effect/turf_decal/siding,
+/obj/structure/table/reinforced,
+/obj/item/storage/box/lights/mixed,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"JL" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/structure/railing/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"JM" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 6
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 8
+	},
+/obj/structure/chair/stool{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"JO" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 6
+	},
+/obj/item/shard,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"JQ" = (
+/obj/structure/flora/grass/both,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"JR" = (
+/turf/closed/indestructible/wood,
+/area/centcom/ninja_dojo)
+"JY" = (
+/obj/item/broken_bottle,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"Ko" = (
+/obj/effect/turf_decal/siding/green,
+/obj/structure/flora/bush/pale,
+/obj/structure/flora/bush/jungle,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"Kp" = (
+/obj/structure/chair/sofa/corp/left{
+	dir = 8
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"Kt" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"KA" = (
+/obj/structure/flora/bush/jungle,
+/obj/effect/turf_decal/siding/green,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"KB" = (
+/obj/effect/turf_decal/siding/green{
+	dir = 8
+	},
+/obj/structure/flora/bush/reed,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"KC" = (
+/obj/effect/baseturf_helper/asteroid/snow,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"KN" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/structure/railing/corner{
+	dir = 4
+	},
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"KQ" = (
+/obj/effect/turf_decal/siding{
+	dir = 5
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"KV" = (
+/obj/structure/rack,
+/obj/item/tank/internals/emergency_oxygen/double{
+	pixel_x = -3;
+	pixel_y = 3
+	},
+/obj/item/tank/internals/emergency_oxygen/double,
+/obj/item/tank/internals/emergency_oxygen/double{
+	pixel_x = 3;
+	pixel_y = -3
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"Ls" = (
+/obj/structure/railing{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"LE" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 5
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"LK" = (
+/obj/effect/turf_decal/ninja_katanas,
+/turf/closed/indestructible/riveted,
+/area/centcom/ninja_dojo/laboratory)
+"LL" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/obj/item/kirbyplants,
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Mj" = (
+/obj/machinery/light,
+/obj/effect/turf_decal/siding,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"Mw" = (
+/obj/item/tank/internals/oxygen{
+	pixel_x = -3;
+	pixel_y = 3
+	},
+/obj/item/tank/internals/oxygen,
+/obj/item/tank/internals/oxygen{
+	pixel_x = 3;
+	pixel_y = -3
+	},
+/obj/structure/rack,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"Mx" = (
+/obj/effect/turf_decal/siding/wood/corner,
+/obj/structure/railing/corner,
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood/corner,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Mz" = (
+/obj/structure/window/paperframe,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"MA" = (
+/obj/effect/turf_decal/siding{
+	dir = 5
+	},
+/obj/structure/dresser,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"MF" = (
+/obj/structure/marker_beacon,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 10
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"MG" = (
+/obj/structure/fans/tiny/invisible,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"MQ" = (
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/obj/structure/railing/corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"MX" = (
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"Ne" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 5
+	},
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"Nf" = (
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 6
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"Nh" = (
+/obj/structure/table/reinforced,
+/obj/item/storage/box/handcuffs{
+	pixel_x = 1;
+	pixel_y = 5
+	},
+/obj/item/storage/box/handcuffs{
+	pixel_x = -3;
+	pixel_y = 2
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"No" = (
+/obj/structure/railing/corner,
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood/corner,
+/turf/open/floor/carpet/cyan,
+/area/centcom/ninja_dojo)
+"NZ" = (
+/obj/structure/flora/bush,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"Oc" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner,
+/obj/structure/mineral_door/wood,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"Og" = (
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/structure/flora/grass/both,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"Oh" = (
+/obj/effect/turf_decal/siding{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"Or" = (
+/obj/structure/fermenting_barrel,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"Ow" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/carpet/blue,
+/area/centcom/ninja_dojo)
+"Ox" = (
+/obj/structure/chair{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"OE" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/item/kirbyplants,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"OL" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood,
+/obj/structure/mineral_door/wood,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"Pb" = (
+/obj/structure/flora/bush/flowers_yw,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"Pp" = (
+/obj/machinery/light,
+/obj/effect/turf_decal/siding/wood,
+/obj/machinery/vending/cola,
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"PB" = (
+/obj/item/kirbyplants,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"PF" = (
+/obj/item/storage/medkit/brute{
+	pixel_x = 4;
+	pixel_y = 4
+	},
+/obj/item/storage/medkit/regular,
+/obj/structure/table/wood,
+/obj/effect/turf_decal/siding/wood,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"PP" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/obj/structure/sign/poster/contraband/hacking_guide/directional/east,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"PQ" = (
+/obj/effect/turf_decal/siding{
+	dir = 6
+	},
+/obj/structure/dresser,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"PY" = (
+/obj/machinery/door/airlock/shuttle,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"Qj" = (
+/obj/structure/table/wood/fancy/green,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"QH" = (
+/obj/structure/chair{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood,
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"QM" = (
+/obj/structure/table/optable,
+/obj/machinery/shower{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"Rc" = (
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"Rr" = (
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"RP" = (
+/obj/effect/turf_decal/siding/green,
+/obj/structure/flora/bush/flowers_yw,
+/obj/structure/flora/bush/jungle,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"Sh" = (
+/obj/item/kirbyplants,
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Sy" = (
+/obj/effect/turf_decal/box,
+/obj/machinery/ninja_teleporter{
+	pixel_y = 25
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"Sz" = (
+/obj/effect/light_emitter/podbay,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"SI" = (
+/obj/structure/flora/grass/both,
+/obj/structure/flora/grass/both,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"Tq" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"Tz" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/carpet/blue,
+/area/centcom/ninja_dojo)
+"TR" = (
+/obj/structure/flora/rock/pile/jungle,
+/obj/effect/turf_decal/siding/green{
+	dir = 9
+	},
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"TU" = (
+/obj/effect/turf_decal/weather/snow/corner,
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"Uc" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"Uj" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/structure/railing/corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Ul" = (
+/obj/structure/flora/grass/both,
+/obj/structure/flora/bush/flowers_br,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"Up" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"Ur" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 9
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Uu" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 6
+	},
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"Uw" = (
+/obj/machinery/recharge_station,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"UP" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/item/kirbyplants,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"UX" = (
+/obj/item/kirbyplants,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"UZ" = (
+/obj/effect/turf_decal/siding/green{
+	dir = 1
+	},
+/obj/structure/flora/bush/flowers_br,
+/obj/structure/flora/bush,
+/obj/structure/flora/bush/jungle,
+/turf/open/misc/grass,
+/area/centcom/ninja_dojo/outside)
+"Vg" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Vj" = (
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Vn" = (
+/obj/structure/table/wood/fancy/red,
+/obj/item/storage/medkit/brute{
+	pixel_x = 4;
+	pixel_y = 4
+	},
+/obj/item/storage/medkit/regular,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Vp" = (
+/obj/structure/chair{
+	dir = 4
+	},
+/turf/open/floor/carpet/black,
+/area/centcom/ninja_dojo)
+"VC" = (
+/obj/item/kirbyplants,
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 8
+	},
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"VE" = (
+/obj/machinery/portable_atmospherics/canister/oxygen,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"VO" = (
+/obj/structure/railing{
+	dir = 4
+	},
+/obj/effect/turf_decal/weather/snow/corner,
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"Wj" = (
+/obj/structure/marker_beacon,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 6
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"Wm" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood/corner{
+	dir = 4
+	},
+/obj/structure/mineral_door/wood,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"WC" = (
+/obj/effect/turf_decal/siding{
+	dir = 4
+	},
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"WI" = (
+/obj/machinery/door/window/left/directional/west,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"WT" = (
+/obj/effect/light_emitter/podbay,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 1
+	},
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"Xc" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/structure/mineral_door/wood,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"Xp" = (
+/obj/machinery/power/smes/magical,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"XE" = (
+/obj/machinery/light/small,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"XG" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/structure/railing,
+/turf/open/floor/carpet/blue,
+/area/centcom/ninja_dojo)
+"XK" = (
+/obj/structure/railing{
+	dir = 4
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 9
+	},
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"XR" = (
+/obj/structure/flora/tree/pine{
+	pixel_x = 1
+	},
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"XX" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/item/kirbyplants,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+"Ya" = (
+/obj/structure/punching_bag,
+/turf/open/floor/iron,
+/area/centcom/ninja_dojo)
+"Yd" = (
+/obj/effect/turf_decal/weather/snow/corner,
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"YX" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 10
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 1
+	},
+/obj/structure/chair/stool{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/outside)
+"YZ" = (
+/obj/effect/turf_decal/weather/snow/corner,
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/water/no_planet_atmos/deep,
+/area/centcom/ninja_dojo/outside)
+"Zg" = (
+/obj/structure/flora/grass/green,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"Zj" = (
+/obj/structure/window/reinforced/plasma/spawner/directional/west,
+/obj/machinery/ninja_clonepod{
+	pixel_x = 3
+	},
+/turf/open/floor/plating,
+/area/centcom/ninja_dojo/laboratory)
+"Zw" = (
+/obj/effect/turf_decal/siding/wood,
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"Zx" = (
+/obj/docking_port/stationary/ninja,
+/turf/open/misc/asteroid/snow/ninja_dojo,
+/area/centcom/ninja_dojo/outside)
+"ZO" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 5
+	},
+/turf/open/floor/carpet/green,
+/area/centcom/ninja_dojo)
+"ZU" = (
+/obj/structure/table/wood,
+/turf/open/floor/wood,
+/area/centcom/ninja_dojo)
+
+(1,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+sK
+vN
+JQ
+tJ
+tJ
+tJ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+tJ
+tJ
+tJ
+Zg
+tJ
+tJ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(2,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+pO
+sK
+JQ
+tJ
+FI
+JQ
+JQ
+tJ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+tJ
+tJ
+tJ
+FI
+tJ
+Zg
+tJ
+tJ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(3,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+pO
+GL
+sK
+tJ
+tJ
+JQ
+JQ
+tJ
+Zg
+tJ
+FI
+ss
+ss
+ss
+tJ
+tJ
+XR
+tJ
+tJ
+tJ
+vN
+tJ
+tJ
+tJ
+JQ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(4,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+tz
+pO
+pO
+sK
+JQ
+JQ
+tJ
+vN
+Zg
+JQ
+JQ
+JQ
+JQ
+JQ
+Fp
+tJ
+tJ
+yT
+tJ
+Zg
+tJ
+tJ
+tJ
+JQ
+XR
+tJ
+JQ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(5,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+tJ
+DQ
+pO
+pO
+Uu
+tJ
+tJ
+tJ
+XR
+rr
+mR
+cn
+cn
+cn
+vU
+tJ
+Fp
+tJ
+JQ
+tJ
+tJ
+Fp
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(6,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+tJ
+tz
+pO
+pO
+sK
+tJ
+tJ
+tJ
+tJ
+Zg
+mR
+fl
+fl
+fl
+fl
+Dv
+vU
+FI
+Fp
+Fp
+JQ
+uJ
+tJ
+FI
+JQ
+JQ
+tJ
+Zg
+Zg
+vN
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(7,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+tJ
+tJ
+DQ
+GL
+pO
+Uu
+tJ
+tJ
+tJ
+Zg
+mR
+uW
+JQ
+FI
+tJ
+JQ
+LE
+Dv
+cn
+cn
+cn
+cn
+cn
+cn
+cn
+cn
+vU
+tJ
+tJ
+tJ
+tJ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(8,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+tJ
+tJ
+tz
+pO
+pO
+Uu
+tJ
+vN
+JQ
+mR
+cn
+uW
+Fd
+tJ
+tJ
+tJ
+tJ
+ug
+LE
+fl
+fl
+fl
+fl
+fl
+fl
+fl
+fl
+Dv
+vU
+FI
+tJ
+Zg
+tJ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(9,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+tJ
+tJ
+XK
+pN
+pN
+VO
+tJ
+JQ
+mR
+cn
+fl
+uW
+JQ
+JQ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+JQ
+tJ
+wh
+tJ
+tJ
+tJ
+JQ
+LE
+Dv
+vU
+tJ
+tJ
+Zg
+tJ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(10,1,1) = {"
+ss
+ss
+tJ
+JQ
+tJ
+vN
+tJ
+tJ
+JQ
+tJ
+tJ
+tJ
+tJ
+mR
+EX
+EX
+EX
+EX
+cn
+cn
+Dv
+uW
+JQ
+JR
+JR
+JR
+Mz
+Mz
+Mz
+Mz
+JR
+JR
+JR
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+FI
+tJ
+HU
+Yd
+JQ
+tJ
+Fp
+tJ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(11,1,1) = {"
+ss
+tJ
+JQ
+tJ
+JQ
+tJ
+tJ
+JQ
+JQ
+JQ
+FI
+tJ
+mR
+fl
+Ds
+Ds
+Ds
+rO
+Sz
+fl
+uW
+lZ
+tJ
+JR
+qV
+yv
+yv
+lc
+yv
+yv
+yv
+ce
+JR
+tJ
+Fd
+tJ
+Pb
+tJ
+tJ
+DO
+tJ
+HU
+Yd
+JQ
+tJ
+tJ
+tJ
+tJ
+XR
+tJ
+JQ
+tJ
+JQ
+JQ
+tJ
+tJ
+JQ
+JQ
+tJ
+ss
+ss
+ss
+ss
+ss
+"}
+(12,1,1) = {"
+tJ
+tJ
+tJ
+tJ
+JQ
+XR
+JQ
+DO
+JQ
+tJ
+tJ
+IT
+uW
+tJ
+lT
+AA
+YZ
+Og
+JQ
+tJ
+tJ
+tJ
+tJ
+JR
+it
+Fw
+Ur
+IC
+IC
+yg
+Fw
+Iz
+JR
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+Fd
+tJ
+LE
+Dv
+vU
+JQ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+XR
+JQ
+JQ
+JQ
+JQ
+JQ
+vN
+tJ
+tJ
+ss
+ss
+ss
+ss
+"}
+(13,1,1) = {"
+tJ
+tJ
+JQ
+tJ
+JQ
+tJ
+tJ
+JQ
+JQ
+JQ
+FI
+JQ
+tJ
+tJ
+DQ
+pO
+sK
+JR
+JR
+JR
+JR
+JR
+JR
+JR
+gL
+Fw
+gT
+Qj
+wU
+HE
+Fw
+Pp
+JR
+JR
+JR
+JR
+JR
+JR
+JR
+tJ
+DO
+JQ
+HU
+Yd
+JQ
+tJ
+tJ
+tJ
+SI
+JQ
+tJ
+JQ
+JQ
+tJ
+JQ
+JQ
+tJ
+JQ
+JQ
+vN
+tJ
+ss
+ss
+ss
+"}
+(14,1,1) = {"
+tJ
+XR
+tJ
+tJ
+tJ
+tJ
+JQ
+tJ
+Ul
+DO
+JQ
+tJ
+tJ
+vN
+DQ
+pO
+sK
+JR
+nr
+eZ
+OE
+eZ
+gm
+JR
+Or
+Fw
+gT
+mO
+CY
+HE
+Fw
+bU
+JR
+nr
+eZ
+OE
+eZ
+gm
+JR
+tJ
+Pb
+tJ
+LE
+Dv
+vU
+tJ
+Fp
+tJ
+JQ
+tJ
+tJ
+tJ
+tJ
+sD
+tJ
+tJ
+tJ
+tJ
+JQ
+tJ
+tJ
+tJ
+ss
+ss
+"}
+(15,1,1) = {"
+tJ
+tJ
+JQ
+JQ
+DO
+JQ
+tJ
+JQ
+tJ
+eK
+JQ
+eK
+tJ
+eK
+DQ
+GL
+sK
+JR
+uN
+BI
+BI
+BI
+BI
+Xc
+Fw
+Fw
+lQ
+eZ
+eZ
+IK
+Fw
+Fw
+Xc
+BI
+BI
+BI
+BI
+Zw
+JR
+tJ
+vN
+tJ
+JQ
+HU
+Yd
+JQ
+tJ
+tJ
+tJ
+tJ
+tJ
+EZ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+FI
+tJ
+tJ
+tJ
+tJ
+ss
+"}
+(16,1,1) = {"
+tJ
+JQ
+tJ
+tJ
+FI
+tJ
+tJ
+tJ
+JQ
+eK
+tJ
+kS
+JQ
+eK
+DQ
+pO
+sK
+JR
+uN
+aE
+qD
+zz
+BI
+Xc
+Fw
+Fw
+Fw
+Fw
+Fw
+Fw
+Fw
+Fw
+Xc
+BI
+aE
+qD
+zz
+Zw
+JR
+tJ
+tJ
+Pb
+tJ
+LE
+Dv
+vU
+FI
+Fp
+tJ
+tJ
+MG
+tJ
+MG
+tJ
+tJ
+tJ
+tJ
+JQ
+tJ
+JQ
+tJ
+JQ
+tJ
+tJ
+"}
+(17,1,1) = {"
+tJ
+Ul
+tJ
+tJ
+JQ
+JQ
+md
+md
+md
+md
+md
+md
+md
+tJ
+DQ
+pO
+sK
+JR
+uN
+Zw
+JR
+Uc
+gB
+JR
+Sh
+IC
+jc
+wn
+tA
+LL
+IC
+VC
+JR
+yl
+Zw
+JR
+uN
+Zw
+JR
+tJ
+tJ
+tJ
+tJ
+tJ
+LE
+Dv
+vU
+JQ
+Fp
+tJ
+MG
+tJ
+tJ
+MG
+tJ
+sD
+tJ
+JQ
+tJ
+JQ
+tJ
+JQ
+tJ
+tJ
+"}
+(18,1,1) = {"
+vN
+tJ
+FI
+JQ
+JQ
+md
+md
+md
+md
+md
+md
+md
+md
+md
+Ne
+pO
+sK
+JR
+uN
+Zw
+JR
+vE
+vE
+JR
+JR
+JR
+JR
+cB
+uv
+JR
+JR
+JR
+JR
+vE
+vE
+JR
+uN
+Zw
+JR
+tJ
+tJ
+tJ
+tJ
+tJ
+JQ
+LE
+Dv
+vU
+JQ
+tJ
+MG
+tJ
+tJ
+tJ
+EZ
+tJ
+tJ
+JQ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+"}
+(19,1,1) = {"
+tJ
+tJ
+tJ
+tJ
+md
+md
+md
+md
+Jc
+Jc
+Jc
+md
+md
+md
+md
+Id
+sK
+JR
+hp
+Zw
+JR
+hM
+jW
+OL
+hM
+yW
+JR
+Bu
+ag
+JR
+cm
+jW
+Xc
+hM
+jW
+JR
+uN
+eE
+JR
+tJ
+DO
+Fd
+Pb
+DO
+tJ
+JQ
+LE
+Dv
+cn
+cn
+nv
+tJ
+tJ
+tJ
+tJ
+MG
+tJ
+tJ
+tJ
+FI
+tJ
+JQ
+vN
+tJ
+"}
+(20,1,1) = {"
+DO
+XR
+JQ
+md
+md
+md
+md
+Rc
+Rc
+Rc
+Rc
+zJ
+md
+md
+md
+DQ
+sK
+JR
+uN
+Zw
+JR
+Oh
+rW
+JR
+ht
+FH
+JR
+vE
+vE
+JR
+sy
+fX
+JR
+wc
+lb
+JR
+uN
+Zw
+JR
+tJ
+tJ
+tJ
+tJ
+vN
+tJ
+tJ
+tJ
+HU
+Dv
+ii
+MG
+tJ
+tJ
+tJ
+tJ
+tJ
+MG
+tJ
+sD
+tJ
+JQ
+tJ
+JQ
+tJ
+"}
+(21,1,1) = {"
+tJ
+tJ
+JQ
+md
+md
+md
+Rc
+Rc
+xa
+xl
+om
+zJ
+zJ
+md
+md
+DQ
+sK
+JR
+uN
+Zw
+JR
+ej
+JG
+JR
+Mz
+Mz
+JR
+Ls
+hc
+JR
+Mz
+Mz
+JR
+eR
+Mj
+JR
+uN
+Zw
+JR
+tJ
+tJ
+DO
+tJ
+tJ
+tJ
+FI
+mR
+Dv
+Wj
+MG
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+EZ
+tJ
+tJ
+JQ
+tJ
+JQ
+tJ
+"}
+(22,1,1) = {"
+tJ
+tJ
+JQ
+md
+md
+Rc
+Rc
+Rc
+md
+Rc
+md
+zJ
+zJ
+md
+md
+DQ
+sK
+JR
+Uc
+rz
+JR
+Fn
+lb
+Mz
+bd
+bd
+RP
+Dv
+Dv
+UZ
+CB
+bd
+Mz
+Oh
+lk
+JR
+Uc
+rz
+JR
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+HU
+Yd
+MG
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+MG
+tJ
+tJ
+tJ
+JQ
+tJ
+"}
+(23,1,1) = {"
+tJ
+JQ
+tJ
+md
+md
+PY
+PY
+md
+md
+md
+md
+md
+Do
+md
+md
+WT
+sK
+JR
+vE
+vE
+JR
+sP
+PQ
+Mz
+bd
+hG
+Cf
+nS
+Dv
+Ik
+uV
+Au
+Mz
+MA
+ev
+JR
+vE
+vE
+JR
+JR
+JR
+Mz
+JR
+JR
+tJ
+tJ
+HU
+Yd
+MG
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+MG
+FI
+tJ
+tJ
+tJ
+"}
+(24,1,1) = {"
+tJ
+tJ
+XR
+md
+md
+Do
+vj
+md
+md
+PB
+md
+md
+uH
+md
+md
+iX
+TU
+JR
+pP
+sG
+JR
+JR
+JR
+JR
+HA
+kD
+Bc
+Dv
+Dv
+Ca
+Ba
+Ba
+JR
+JR
+JR
+JR
+Vg
+iU
+JR
+JR
+yd
+eZ
+OE
+JR
+JR
+UX
+HU
+Yd
+MG
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+MG
+tJ
+tJ
+JQ
+tJ
+"}
+(25,1,1) = {"
+tJ
+tJ
+tJ
+md
+md
+Kt
+Rc
+PY
+ok
+dL
+uh
+md
+Rc
+PY
+EX
+EX
+EX
+OL
+Vj
+Vj
+cd
+IC
+IC
+gJ
+Dv
+Dv
+Dv
+KC
+Dv
+Dv
+nS
+Dv
+mf
+IC
+IC
+sv
+Vj
+Vj
+OL
+Vj
+Vj
+Vj
+Vj
+Vj
+OL
+gJ
+Dv
+Yd
+tJ
+MG
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+rl
+tJ
+JQ
+tJ
+tJ
+"}
+(26,1,1) = {"
+tJ
+tJ
+JQ
+md
+md
+kp
+Dg
+md
+Rc
+PP
+Rc
+md
+Up
+PY
+Ds
+Ds
+Ds
+OL
+Vj
+Vj
+Oc
+eZ
+eZ
+vF
+Dv
+nS
+Dv
+Dv
+Dv
+Dv
+Dv
+Dv
+MX
+eZ
+eZ
+Wm
+Vj
+Vj
+OL
+Vj
+Vj
+Vj
+Vj
+Vj
+OL
+vF
+Dv
+Yd
+tJ
+MG
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+MG
+tJ
+tJ
+JQ
+tJ
+"}
+(27,1,1) = {"
+tJ
+FI
+tJ
+md
+md
+md
+md
+md
+PY
+eT
+PY
+md
+md
+md
+md
+fQ
+YZ
+JR
+pP
+sG
+JR
+JR
+JR
+JR
+CF
+KB
+BS
+Dv
+Dv
+TR
+rJ
+CF
+JR
+JR
+JR
+JR
+Vg
+iU
+JR
+JR
+UP
+IC
+XX
+JR
+JR
+UX
+HU
+Yd
+MG
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+MG
+tJ
+tJ
+vN
+tJ
+"}
+(28,1,1) = {"
+tJ
+DO
+tJ
+md
+md
+md
+Xp
+LK
+Do
+eT
+vj
+zs
+VE
+md
+md
+WT
+sK
+JR
+vE
+vE
+JR
+zA
+aU
+Mz
+BW
+uV
+KA
+Dv
+nS
+jk
+uV
+NZ
+Mz
+zA
+aU
+JR
+vE
+vE
+JR
+JR
+JR
+Mz
+JR
+JR
+tJ
+tJ
+HU
+Yd
+MG
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+MG
+GH
+tJ
+JQ
+tJ
+"}
+(29,1,1) = {"
+JQ
+JQ
+tJ
+tJ
+md
+md
+Sy
+wd
+Rc
+nP
+Rc
+wd
+Mw
+md
+md
+DQ
+sK
+JR
+tf
+tf
+JR
+Hp
+ZU
+Mz
+bd
+kV
+Ko
+Dv
+Dv
+wi
+kV
+bd
+Mz
+ZU
+XE
+JR
+yu
+yu
+JR
+tJ
+tJ
+JQ
+tJ
+tJ
+tJ
+tJ
+HU
+Yd
+MG
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+MG
+tJ
+tJ
+tJ
+tJ
+tJ
+"}
+(30,1,1) = {"
+JQ
+tJ
+ya
+JQ
+md
+md
+aF
+Rc
+Ox
+eT
+cw
+Rc
+KV
+md
+md
+DQ
+sK
+JR
+tf
+tf
+JR
+Is
+Mx
+JR
+Mz
+Mz
+JR
+Ls
+hc
+JR
+Mz
+Mz
+JR
+MQ
+rw
+JR
+yu
+yu
+JR
+JQ
+JQ
+JQ
+tJ
+JQ
+tJ
+FI
+LE
+Dv
+MF
+MG
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+EZ
+tJ
+tJ
+JQ
+tJ
+tJ
+tJ
+"}
+(31,1,1) = {"
+tJ
+JQ
+tJ
+JQ
+md
+md
+aF
+Rc
+Ox
+xj
+wx
+Rc
+Nh
+md
+md
+DQ
+sK
+JR
+Ow
+tf
+tf
+tf
+XG
+iE
+Vj
+iE
+JR
+gU
+gU
+JR
+iE
+Vj
+iE
+wp
+yu
+yu
+yu
+tn
+JR
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+LE
+Dv
+aB
+MG
+tJ
+tJ
+tJ
+tJ
+tJ
+MG
+tJ
+sD
+tJ
+tJ
+JQ
+JQ
+JQ
+"}
+(32,1,1) = {"
+tJ
+Ul
+JQ
+tJ
+md
+md
+nk
+Rc
+Rc
+Rc
+Rc
+Rc
+Uw
+md
+md
+WT
+sK
+JR
+yg
+tf
+Ur
+IC
+JL
+uL
+uL
+uL
+rU
+IC
+IC
+Dd
+uL
+uL
+uL
+GO
+IC
+yg
+yu
+Ur
+JR
+tJ
+JQ
+Fd
+JQ
+tJ
+JQ
+DO
+tJ
+tJ
+LE
+fl
+nv
+Zx
+tJ
+tJ
+tJ
+MG
+tJ
+tJ
+tJ
+FI
+tJ
+tJ
+tJ
+tJ
+"}
+(33,1,1) = {"
+FI
+tJ
+JQ
+JQ
+md
+md
+md
+eT
+WI
+Zj
+WI
+eT
+md
+md
+md
+DQ
+sK
+JR
+PF
+tf
+gT
+hM
+hw
+hw
+hw
+hw
+hw
+hw
+hw
+hw
+hw
+hw
+hw
+hw
+jW
+HE
+yu
+Vn
+JR
+tJ
+JQ
+tJ
+tJ
+XR
+tJ
+JQ
+tJ
+tJ
+tJ
+tJ
+MG
+tJ
+tJ
+tJ
+EZ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+JQ
+vN
+tJ
+"}
+(34,1,1) = {"
+JQ
+JQ
+tJ
+DO
+md
+md
+md
+md
+md
+md
+md
+md
+md
+md
+md
+DQ
+sK
+JR
+yA
+tf
+gT
+Oh
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+lb
+HE
+yu
+se
+JR
+JQ
+tJ
+JQ
+tJ
+tJ
+tJ
+tJ
+JQ
+tJ
+tJ
+tJ
+MG
+tJ
+tJ
+MG
+tJ
+sD
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+"}
+(35,1,1) = {"
+Fp
+tJ
+JQ
+Ul
+JQ
+md
+md
+md
+md
+md
+md
+md
+md
+md
+tz
+pO
+sK
+JR
+JD
+tf
+gT
+Oh
+hi
+hi
+hi
+hi
+hi
+hi
+Ya
+hi
+hi
+hi
+hi
+hi
+lb
+HE
+yu
+rq
+JR
+tJ
+JQ
+tJ
+DO
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+JQ
+MG
+tJ
+MG
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+"}
+(36,1,1) = {"
+tJ
+tJ
+tJ
+ya
+tJ
+tJ
+Fp
+sc
+yr
+JQ
+tJ
+JQ
+JQ
+tJ
+DQ
+GL
+sK
+JR
+tH
+tf
+gT
+Oh
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+lb
+HE
+yu
+oh
+JR
+JQ
+JQ
+JQ
+JQ
+JQ
+tJ
+JQ
+tJ
+FI
+tJ
+JQ
+tJ
+EZ
+tJ
+tJ
+tJ
+tJ
+tJ
+tJ
+FI
+JQ
+tJ
+JQ
+tJ
+ss
+"}
+(37,1,1) = {"
+ss
+Fp
+tJ
+Ul
+JQ
+JQ
+XR
+JQ
+YX
+tJ
+HB
+tJ
+tJ
+tz
+pO
+pO
+sK
+JR
+tl
+tf
+gT
+Oh
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+hi
+lb
+HE
+yu
+EQ
+JR
+tJ
+XR
+tJ
+tJ
+tJ
+tJ
+tJ
+DO
+tJ
+tJ
+tJ
+JQ
+JQ
+sD
+tJ
+tJ
+tJ
+JQ
+JQ
+tJ
+tJ
+tJ
+tJ
+ss
+ss
+"}
+(38,1,1) = {"
+ss
+ss
+tJ
+Ul
+Fp
+tJ
+tJ
+JQ
+HU
+JY
+cn
+JM
+tJ
+DQ
+pO
+pO
+sK
+JR
+Ht
+tf
+IP
+KQ
+WC
+WC
+WC
+WC
+WC
+WC
+WC
+WC
+WC
+WC
+WC
+WC
+fX
+Bp
+yu
+af
+JR
+tJ
+tJ
+JQ
+JQ
+Ul
+DO
+XR
+DO
+tJ
+tJ
+tJ
+XR
+tJ
+tJ
+tJ
+tJ
+JQ
+tJ
+tJ
+JQ
+tJ
+tJ
+ss
+ss
+ss
+"}
+(39,1,1) = {"
+ss
+ss
+vN
+JQ
+Fp
+JQ
+tJ
+zU
+eS
+qy
+Yd
+HK
+tJ
+DQ
+pO
+pO
+Uu
+JR
+IK
+tf
+lQ
+eZ
+zO
+zG
+zG
+zG
+KN
+eZ
+eZ
+uU
+zG
+zG
+zG
+Uj
+eZ
+IK
+yu
+lQ
+JR
+tJ
+Fd
+JQ
+XR
+tJ
+tJ
+tJ
+JQ
+tJ
+JQ
+tJ
+tJ
+tJ
+JQ
+tJ
+JQ
+JQ
+tJ
+JQ
+JQ
+tJ
+ss
+ss
+ss
+ss
+"}
+(40,1,1) = {"
+ss
+ss
+ss
+tJ
+rM
+tJ
+JQ
+JQ
+LE
+fl
+JO
+tJ
+tz
+pO
+GL
+sK
+vN
+JR
+Ow
+tf
+Tz
+tf
+XG
+iE
+Vj
+iE
+JR
+JR
+JR
+JR
+iE
+Vj
+iE
+wp
+yu
+aN
+yu
+tn
+JR
+tJ
+tJ
+JQ
+tJ
+JQ
+JQ
+tJ
+tJ
+tJ
+tJ
+tJ
+JQ
+tJ
+tJ
+tJ
+JQ
+tJ
+tJ
+vN
+tJ
+ss
+ss
+ss
+ss
+ss
+"}
+(41,1,1) = {"
+ss
+ss
+ss
+ss
+tJ
+JQ
+JQ
+FI
+vo
+vo
+tJ
+FI
+DQ
+pO
+pO
+Uu
+oM
+JR
+tf
+tf
+JR
+Mz
+Mz
+JR
+Mz
+Mz
+JR
+QM
+Jx
+JR
+Mz
+Mz
+JR
+Mz
+Mz
+JR
+yu
+yu
+JR
+XR
+tJ
+tJ
+tJ
+tJ
+DO
+JQ
+JQ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(42,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+JQ
+tJ
+tJ
+tJ
+XR
+tJ
+JQ
+DQ
+pO
+sK
+tJ
+gX
+JR
+tf
+tf
+JR
+nr
+rw
+JR
+Vp
+QH
+ys
+hi
+xR
+ja
+Cm
+Vp
+JR
+Is
+gm
+JR
+yu
+yu
+JR
+tJ
+JQ
+DO
+JQ
+JQ
+tJ
+tJ
+JQ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(43,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+cP
+tJ
+JQ
+tJ
+DQ
+pO
+sK
+JQ
+Aq
+JR
+vE
+vE
+JR
+uN
+BI
+Oc
+hR
+rb
+cp
+cp
+cp
+cp
+hR
+rb
+Oc
+BI
+Zw
+JR
+vE
+vE
+JR
+tJ
+Ul
+tJ
+JQ
+JQ
+JQ
+tJ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(44,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+JQ
+XR
+tJ
+DQ
+pO
+sK
+tJ
+JQ
+JR
+yl
+oZ
+oQ
+Rr
+BI
+cd
+DN
+No
+ze
+ze
+ze
+ze
+eh
+mS
+cd
+BI
+oZ
+oQ
+Rr
+yw
+JR
+tJ
+Fd
+tJ
+FI
+JQ
+tJ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(45,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+JQ
+JQ
+Ne
+pO
+pO
+kE
+JQ
+JR
+ZO
+Tq
+Tq
+Tq
+Nf
+JR
+Kp
+Ez
+Vj
+iE
+iE
+Vj
+GM
+sA
+JR
+kw
+Tq
+Tq
+Tq
+kg
+JR
+tJ
+tJ
+DO
+tJ
+vN
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(46,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+vN
+JQ
+DQ
+GL
+sK
+tJ
+JR
+JR
+Mz
+Mz
+Mz
+JR
+JR
+JR
+JR
+Mz
+Mz
+Mz
+Mz
+JR
+JR
+JR
+JR
+Mz
+Mz
+Mz
+JR
+JR
+tJ
+JQ
+tJ
+tJ
+tJ
+JQ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(47,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+JQ
+tJ
+DQ
+pO
+sK
+DO
+tJ
+tJ
+JQ
+tJ
+JQ
+tJ
+tJ
+tJ
+tJ
+JQ
+JQ
+JQ
+tJ
+tJ
+JQ
+tJ
+DO
+tJ
+tJ
+tJ
+tJ
+JQ
+tJ
+tJ
+tJ
+tJ
+JQ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(48,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+FI
+DQ
+pO
+sK
+XR
+tJ
+JQ
+tJ
+DP
+tJ
+tJ
+FI
+Ul
+tJ
+DO
+Fd
+Hf
+JQ
+tJ
+tJ
+XR
+JQ
+JQ
+Fd
+tJ
+JQ
+tJ
+tJ
+JQ
+JQ
+DO
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(49,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+vN
+DQ
+pO
+sK
+JQ
+vN
+JQ
+tJ
+tJ
+JQ
+DO
+DO
+JQ
+tJ
+vN
+ss
+ss
+ss
+ss
+tJ
+tJ
+JQ
+Ul
+JQ
+tJ
+FI
+JQ
+tJ
+DO
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(50,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+JQ
+JQ
+tJ
+XR
+tJ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+tJ
+tJ
+tJ
+tJ
+JQ
+tJ
+tJ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}
+(51,1,1) = {"
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+tJ
+JQ
+tJ
+vN
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+vN
+tJ
+tJ
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+ss
+"}

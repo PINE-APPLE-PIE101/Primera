@@ -261,7 +261,7 @@
 		airlock.run_animation(DOOR_DENY_ANIMATION) // Already cycling
 		return
 	if(!cycling_set_up)
-		airlock.say("Airlock pair not found.")
+		airlock.say("Пара шлюзов не найдена.")
 		return
 	if(airlock in external_airlocks)
 		// If it's not null - we shuttledocked
@@ -325,7 +325,7 @@
 		if(!source_airlock)
 			source_airlock = internal_airlocks[1]
 		if(is_cycling_audible)
-			source_airlock.say("Pressurizing airlock.")
+			source_airlock.say("Герметизация шлюза.")
 	else
 		cycle_pressure_target = docked_side_pressure != null ? docked_side_pressure : external_pressure_target
 		var/pressure_delta = tile_air_pressure - cycle_pressure_target
@@ -336,7 +336,7 @@
 		if(!source_airlock)
 			source_airlock = external_airlocks[1]
 		if(is_cycling_audible)
-			source_airlock.say("Decompressing airlock.")
+			source_airlock.say("Разгерметизация шлюза.")
 
 	return TRUE
 
@@ -379,10 +379,10 @@
 
 	// We just finishing previous cycle
 	if (airlocks_animating)
-		say("Docking request queued.")
+		say("Запрос на стыковку поставлен в очередь.")
 		stoplag(1.1 SECONDS) // Wait for opening animation
 		if (airlocks_animating)	// Should (almost) never happened
-			say("ERROR: D11. Please re-initiate docking sequence.")
+			say("ОШИБКА: D11. Пожалуйста, повторите последовательность стыковки.")
 			return
 
 	if (on)
@@ -402,7 +402,7 @@
 		safe_dock()
 	else
 		var/obj/machinery/door/airlock/source_airlock = pick(internal_airlocks)
-		source_airlock.say("Docking sequence initiated")
+		source_airlock.say("Запущена последовательность стыковки.")
 		start_cycle(ATMOS_DIRECTION_RELEASING)
 
 
@@ -449,7 +449,7 @@
 	stoplag(1 SECONDS) // Wait for closing animation
 	airlocks_animating = FALSE
 	update_appearance(UPDATE_ICON)
-	say("Docking complete.")
+	say("Стыковка завершена.")
 	return TRUE
 
 
@@ -463,7 +463,7 @@
 	for(var/obj/machinery/door/airlock/airlock as anything in external_airlocks)
 		INVOKE_ASYNC(airlock, TYPE_PROC_REF(/obj/machinery/door/airlock, secure_close), TRUE)
 
-	say("Docking connection terminated.")
+	say("Соединение стыковки разорвано.")
 	airlocks_animating = TRUE
 	stoplag(1 SECONDS) // Wait for closing animation
 	airlocks_animating = FALSE
@@ -500,7 +500,7 @@
 			CRASH("[type] couldn't find airlocks to cycle with!")
 		internal_airlocks.Cut()
 		external_airlocks.Cut()
-		say("Cycling setup failed. No opposite airlocks found.")
+		say("Настройка цикла не удалась. Противоположные шлюзы не найдены.")
 		return
 
 	for(var/obj/machinery/door/airlock/airlock as anything in (internal_airlocks + external_airlocks))
@@ -513,7 +513,7 @@
 
 	cycling_set_up = TRUE
 	if(can_unwrench)
-		say("Cycling setup complete.")
+		say("Настройка цикла завершена.")
 
 
 ///Get the turf of the first found airlock or an airtight structure (walls) within the allowed range

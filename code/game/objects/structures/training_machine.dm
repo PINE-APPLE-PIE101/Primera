@@ -224,7 +224,7 @@
 /obj/structure/training_machine/proc/start_moving()
 	moving = TRUE
 	starting_turf = get_turf(src)
-	say("Beginning training simulation.")
+	say("Начало тренировочной симуляции.")
 	playsound(src,'sound/machines/beep/triple_beep.ogg',50,FALSE)
 	START_PROCESSING(SSfastprocess, src)
 

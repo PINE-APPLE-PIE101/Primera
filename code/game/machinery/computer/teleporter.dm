@@ -89,7 +89,7 @@
 		return
 
 	if(!check_hub_connection())
-		say("Error: Unable to detect hub.")
+		say("Ошибка: не удаётся обнаружить хаб.")
 		return
 	if(calibrating)
 		say("Error: Calibration in progress. Stand by.")
@@ -109,10 +109,10 @@
 				say("Error: No target set to calibrate to.")
 				return
 			if(power_station.teleporter_hub.calibrated || power_station.teleporter_hub.accuracy >= 3)
-				say("Hub is already calibrated!")
+				say("Хаб уже откалиброван!")
 				return
 
-			say("Processing hub calibration to target...")
+			say("Выполняется калибровка хаба на цель...")
 			calibrating = TRUE
 			power_station.update_appearance()
 			addtimer(CALLBACK(src, PROC_REF(finish_calibration)), 5 SECONDS * (3 - power_station.teleporter_hub.accuracy)) //Better parts mean faster calibration
@@ -136,9 +136,9 @@
 	calibrating = FALSE
 	if(check_hub_connection())
 		power_station.teleporter_hub.calibrated = TRUE
-		say("Calibration complete.")
+		say("Калибровка завершена.")
 	else
-		say("Error: Unable to detect hub.")
+		say("Ошибка: не удаётся обнаружить хаб.")
 	power_station.update_appearance()
 
 /obj/machinery/computer/teleporter/proc/check_hub_connection()

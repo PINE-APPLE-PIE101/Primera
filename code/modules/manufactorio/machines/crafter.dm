@@ -76,7 +76,7 @@
 		else
 			deltimer(craft_timer)
 			craft_timer = null
-			say("Power failure!")
+			say("Сбой питания!")
 		return
 	if(isnull(recipe) || !craftsman.check_contents(src, recipe, craftsman.get_surroundings(src)))
 		return
@@ -102,7 +102,7 @@
 	var/list/prediff = get_overfloor_objects()
 	var/result = craftsman.construct_item(src, recipe)
 	if(istext(result))
-		say("Crafting failed[result]")
+		say("Создание не удалось[result]")
 		return
 	if(isstack(result)) //it doesn't have hands to pick up stacks so let's try to merge them instead
 		var/obj/item/stack/stack = result

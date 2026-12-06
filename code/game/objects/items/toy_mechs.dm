@@ -235,7 +235,7 @@
 				user.adjust_stamina_loss(25)
 
 		if(!combat_sleep(1 SECONDS, null, user))
-			say("PATHETIC.")
+			say("ЖАЛОК.")
 			combat_health = max_combat_health
 			in_combat = FALSE
 			return SHAME
@@ -244,7 +244,7 @@
 	user.adjust_brute_loss(450)
 
 	in_combat = FALSE
-	say("AN EASY WIN. MY POWER INCREASES.") // steal a soul, become swole
+	say("ЛЁГКАЯ ПОБЕДА. МОЯ СИЛА РАСТЁТ.") // steal a soul, become swole
 	add_atom_colour(rgb(255, 115, 115), ADMIN_COLOUR_PRIORITY)
 	max_combat_health = round(max_combat_health*1.5 + 0.1)
 	combat_health = max_combat_health
@@ -416,9 +416,9 @@
 		attacker_controller.visible_message(span_notice("[attacker] demolishes [src] and walks away victorious!"), \
 							"[span_notice("You raise up [attacker] proudly over [src]")]!")
 	else //both win?
-		say("NEXT TIME.")
+		say("В СЛЕДУЮЩИЙ РАЗ.")
 		//don't want to make this a one sided conversation
-		quiet? attacker.say("I WENT EASY ON YOU.") : attacker.say("OF COURSE.")
+		quiet? attacker.say("Я ПОДДАВАЛСЯ ТЕБЕ.") : attacker.say("КОНЕЧНО.")
 
 	in_combat = FALSE
 	attacker.in_combat = FALSE
@@ -486,7 +486,7 @@
 		if(SPECIAL_ATTACK_OTHER) //other
 			super_special_attack(victim)
 		else
-			say("I FORGOT MY SPECIAL ATTACK...")
+			say("Я ЗАБЫЛ СВОЮ ОСОБУЮ АТАКУ...")
 
 /**
  * Base proc for 'other' special attack moves.
@@ -606,7 +606,7 @@
 /obj/item/toy/mecha/deathripley/super_special_attack(obj/item/toy/mecha/victim)
 	playsound(src, 'sound/items/weapons/sonic_jackhammer.ogg', 20, TRUE)
 	if(victim.combat_health < combat_health) //Instantly kills the other mech if its health is below ours.
-		say("EXECUTE!!")
+		say("КАЗНИТЬ!!")
 		victim.combat_health = 0
 	else //Otherwise, just deal one damage.
 		victim.combat_health--

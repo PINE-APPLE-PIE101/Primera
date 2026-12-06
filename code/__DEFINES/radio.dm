@@ -65,6 +65,10 @@
 #define RADIO_TOKEN_SYNDICATE ":t"
 #define RADIO_COLOR_SYNDICATE "#8f4a4b"
 
+#define RADIO_CHANNEL_SPIDER_CLAN "Клан Паука"
+#define RADIO_KEY_SPIDER_CLAN "w"
+#define RADIO_TOKEN_SPIDER_CLAN ":w"
+
 #define RADIO_CHANNEL_CENTCOM "ЦК"
 #define RADIO_KEY_CENTCOM "y"
 #define RADIO_TOKEN_CENTCOM ":y"
@@ -95,6 +99,7 @@
 #define FREQ_CTF_GREEN 1219 // CTF green team comms frequency, green
 #define FREQ_CTF_YELLOW 1221 // CTF yellow team comms frequency, yellow
 #define FREQ_FUGITIVE_HUNTER 1243
+#define FREQ_SPIDER_CLAN 1245
 #define FREQ_CENTCOM 1337 // CentCom comms frequency, gray
 #define FREQ_SUPPLY 1347 // Supply comms frequency, light brown
 #define FREQ_SERVICE 1349 // Service comms frequency, green
@@ -177,6 +182,7 @@
 #define RADIO_SPECIAL_CENTCOM (1<<1)
 ///Bitflag for if a headset can use the binary radio channel
 #define RADIO_SPECIAL_BINARY (1<<2)
+#define RADIO_SPECIAL_SPIDER_CLAN (1<<4)
 
 /// Past this amount of compression, the resulting gibberish will actually
 /// replace characters, making it even harder to understand.

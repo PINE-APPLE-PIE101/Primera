@@ -396,14 +396,14 @@
 		bci_organ.Remove(carbon_occupant)
 
 		if (isnull(bci_to_implant))
-			say("Occupant's previous brain-computer interface has been transferred to internal storage unit.")
+			say("Предыдущий нейрокомпьютерный интерфейс субъекта перемещён во внутреннее хранилище.")
 			carbon_occupant.transferItemToLoc(bci_organ, src)
 			bci_to_implant = bci_organ
 		else
-			say("Occupant's previous brain-computer interface has been ejected.")
+			say("Предыдущий нейрокомпьютерный интерфейс субъекта извлечён.")
 			bci_organ.forceMove(drop_location())
 	else if (!isnull(bci_to_implant))
-		say("Occupant has been injected with [bci_to_implant].")
+		say("Субъекту имплантирован [bci_to_implant].")
 		bci_to_implant.Insert(carbon_occupant)
 
 /obj/machinery/bci_implanter/open_machine(drop = TRUE, density_to_set = FALSE)
@@ -424,7 +424,7 @@
 	if (istype(occupant))
 		var/obj/item/organ/cyberimp/bci/bci_organ = carbon_occupant.get_organ_by_type(/obj/item/organ/cyberimp/bci)
 		if (isnull(bci_organ) && isnull(bci_to_implant))
-			say("No brain-computer interface inserted, and occupant does not have one. Insert a BCI to implant one.")
+			say("Нейрокомпьютерный интерфейс не вставлен, и у субъекта его нет. Вставьте НКИ для имплантации.")
 			playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 30, TRUE)
 			return FALSE
 

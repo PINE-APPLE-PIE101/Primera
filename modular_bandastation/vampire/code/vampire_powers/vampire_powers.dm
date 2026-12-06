@@ -169,6 +169,12 @@
 /datum/action/cooldown/spell/aoe/vampire_glare/cast_on_thing_in_aoe(mob/living/target, mob/living/user)
 	if(!target.affects_vampire(user))
 		return
+	if(ishuman(target) && IS_SPACE_NINJA(target))
+		var/mob/living/carbon/human/operative = target
+		var/obj/item/clothing/glasses/night/spider_clan/visor = operative.glasses
+		if(istype(visor) && visor.vampire_countermeasures && visor.flash_protect >= FLASH_PROTECTION_FLASH)
+			to_chat(operative, span_notice("Глаза вампира вспыхивают, но фильтр визора удерживает его взгляд."))
+			return
 
 	var/deviation
 	if(user.body_position == LYING_DOWN)

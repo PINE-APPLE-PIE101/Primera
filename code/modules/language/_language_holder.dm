@@ -305,10 +305,12 @@ Key procs
 			add_blocked_language(language, UNDERSTOOD_LANGUAGE, from_holder.blocked_understanding[language])
 	return TRUE
 
-/// Transfers all mind languages to the supplied language holder.
-/datum/language_holder/proc/transfer_mind_languages(datum/language_holder/to_holder)
+/// Transfers mind languages, optionally leaving the owner's upbringing in place.
+/datum/language_holder/proc/transfer_mind_languages(datum/language_holder/to_holder, include_background = TRUE)
 	// BANDASTATION EDIT START - Learned upbringing languages travel with their owner, preserving their source
 	for(var/source in list(LANGUAGE_MIND, LANGUAGE_BACKGROUND))
+		if(source == LANGUAGE_BACKGROUND && !include_background)
+			continue
 		for(var/language in understood_languages)
 			if(source in understood_languages[language])
 				remove_language(language, UNDERSTOOD_LANGUAGE, source)

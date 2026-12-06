@@ -163,7 +163,7 @@
 	for(var/obj/item/dish in dish_drive_contents)
 		if(is_type_in_list(dish, disposable_items))
 			if(!use_energy(active_power_usage, force = FALSE))
-				say("Not enough energy to continue!")
+				say("Недостаточно энергии для продолжения!")
 				break
 			LAZYREMOVE(dish_drive_contents, dish)
 			dish.forceMove(bin)

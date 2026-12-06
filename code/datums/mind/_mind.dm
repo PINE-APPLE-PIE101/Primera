@@ -197,8 +197,8 @@
 		var/datum/language_holder/empty/temp_holder = new()
 		var/datum/language_holder/old_holder = old_current.get_language_holder()
 		var/datum/language_holder/new_holder = new_character.get_language_holder()
-		// Off load mind languages to the temp holder momentarily
-		new_holder.transfer_mind_languages(temp_holder)
+		// At spawn, the new body already has the upbringing chosen for the incoming lobby mind.
+		new_holder.transfer_mind_languages(temp_holder, include_background = !isnewplayer(old_current))
 		// Transfer the old holder's mind languages to the new holder
 		old_holder.transfer_mind_languages(new_holder)
 		// And finally transfer the temp holder's mind languages back to the old holder

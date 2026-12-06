@@ -49,8 +49,8 @@
 		if(STABLE)
 			if(shell)
 				. += "[p_They()] appear[p_s()] to be an [deployed ? "active" : "empty"] AI shell."
-			else if(!client)
-				. += "[p_They()] appear[p_s()] to be in stand-by mode." //afk
+			else if(!client || niko_standby_requested)
+				. += "[p_They()] appear[p_s()] to be in stand-by mode."
 		if(DEAD)
 			. += span_deadsay("[p_They()] look[p_s()] like its system is corrupted and requires a reset.")
 

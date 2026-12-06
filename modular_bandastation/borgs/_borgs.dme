@@ -1,3 +1,6 @@
 #include "_borgs.dm"
 
 #include "code/robot_model.dm"
+#include "code/diagnostic_hud.dm"
+#include "code/standby.dm"
+#include "code/standby_action.dm"

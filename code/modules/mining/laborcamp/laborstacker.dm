@@ -99,39 +99,39 @@
 				var/obj/item/card/id/advanced/prisoner/worn_prisoner_id = worn_id
 				worn_prisoner_id.points += stacking_machine.points
 				stacking_machine.points = 0
-				say("Points transferred.")
+				say("Очки переведены.")
 				return TRUE
 			else
 				if(COOLDOWN_FINISHED(src, say_cooldown))
-					say("No valid id for point transfer detected.")
+					say("Не обнаружена действительная ID-карта для перевода очков.")
 					COOLDOWN_START(src, say_cooldown, 2 SECONDS)
 
 		if("move_shuttle")
 			if(isnull(SSshuttle.getShuttle("laborcamp")))
 				if(COOLDOWN_FINISHED(src, say_cooldown))
-					say("Shuttle not found.")
+					say("Шаттл не найден.")
 					COOLDOWN_START(src, say_cooldown, 2 SECONDS)
 				return
 
 			var/list/labor_shuttle_mobs = find_labor_shuttle_mobs()
 			if(length(labor_shuttle_mobs) > 1 || labor_shuttle_mobs[1] != user_mob)
 				if(COOLDOWN_FINISHED(src, say_cooldown))
-					say("Prisoners may only be released one at a time.")
+					say("Заключённых можно освобождать только по одному.")
 					COOLDOWN_START(src, say_cooldown, 2 SECONDS)
 				return
 
 			switch(SSshuttle.moveShuttle("laborcamp", "laborcamp_home", TRUE))
 				if(1)
 					if(COOLDOWN_FINISHED(src, say_cooldown))
-						say("Shuttle not found.")
+						say("Шаттл не найден.")
 						COOLDOWN_START(src, say_cooldown, 2 SECONDS)
 				if(2)
 					if(COOLDOWN_FINISHED(src, say_cooldown))
-						say("Shuttle already at station.")
+						say("Шаттл уже на станции.")
 						COOLDOWN_START(src, say_cooldown, 2 SECONDS)
 				if(3)
 					if(COOLDOWN_FINISHED(src, say_cooldown))
-						say("No permission to dock could be granted.")
+						say("Не удалось получить разрешение на стыковку.")
 						COOLDOWN_START(src, say_cooldown, 2 SECONDS)
 				else
 					if(!(obj_flags & EMAGGED))
@@ -140,7 +140,7 @@
 
 						aas_config_announce(/datum/aas_config_entry/security_labor_stacker, list("PERSON" = user_mob.real_name), src, list(RADIO_CHANNEL_SECURITY))
 					user_mob.log_message("has completed their labor points goal and is now sending the gulag shuttle back to the station.", LOG_GAME)
-					say("Labor sentence finished, shuttle returning.")
+					say("Трудовой срок завершён, шаттл возвращается.")
 					initiated_launch = TRUE
 					return TRUE
 
@@ -160,7 +160,7 @@
 
 	if(initiated_launch && length(find_labor_shuttle_mobs()) > 1)
 		initiated_launch = FALSE
-		say("Takeoff aborted. Prisoners may only be released one at a time.")
+		say("Взлёт отменён. Заключённых можно освобождать только по одному.")
 		return BLOCK_SHUTTLE_MOVE
 
 /obj/machinery/mineral/labor_claim_console/proc/locate_stacking_machine()
@@ -230,12 +230,12 @@
 
 	var/obj/item/card/id/advanced/prisoner/prisoner_id = tool
 	if(!prisoner_id.goal) //no goal to reach
-		say("No goal required for this ID.")
+		say("Для этой ID-карты не требуется выполнение цели.")
 		return ITEM_INTERACT_BLOCKING
 
 	say("ID: [prisoner_id.registered_name].")
-	say("Points Collected: [prisoner_id.points] / [prisoner_id.goal].")
-	say("Collect points by bringing smelted minerals to the Labor Shuttle stacking machine. Reach your quota to earn your release.")
+	say("Собрано очков: [prisoner_id.points] / [prisoner_id.goal].")
+	say("Собирайте очки, доставляя переплавленные минералы в приёмник трудового шаттла. Выполните квоту для освобождения.")
 	return ITEM_INTERACT_SUCCESS
 
 /datum/aas_config_entry/security_labor_stacker

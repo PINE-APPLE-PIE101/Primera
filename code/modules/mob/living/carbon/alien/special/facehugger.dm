@@ -181,7 +181,7 @@
 		return
 
 	if(!IS_UNCONSCIOUS(victim)) //sorry bro you gotta be awake
-		victim.say("AAAA!!") //triggers muffled speech and also visual feedback i guess
+		victim.say("АААА!!") //triggers muffled speech and also visual feedback i guess
 	// early returns and validity checks done: attach.
 	attached++
 	//ensure we detach once we no longer need to be attached

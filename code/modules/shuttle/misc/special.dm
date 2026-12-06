@@ -232,7 +232,7 @@
 			var/obj/vehicle/vehicle = mover
 			for(var/mob/living/rat in vehicle.occupants)
 				if(!(rat in approved_passengers))
-					say("Stowaway detected. Please exit the vehicle first.")
+					say("Обнаружен безбилетник. Пожалуйста, сначала покиньте транспортное средство.")
 					return FALSE
 		return TRUE
 	if(isitem(mover))
@@ -240,7 +240,7 @@
 	if(isstructure(mover))
 		var/obj/structure/struct = mover
 		for(var/mob/living/rat in struct.contents)
-			say("Stowaway detected. Please exit the structure first.")
+			say("Обнаружен безбилетник. Пожалуйста, сначала покиньте конструкцию.")
 			return FALSE
 		return TRUE
 
@@ -363,7 +363,7 @@
 				AM.pulling = holocred
 			payees[AM] -= payees[AM]
 
-		say("Welcome to first class, [driver_holdout ? "[driver_holdout]" : "[AM]" ]![change ? " Here is your change." : ""]")
+		say("Добро пожаловать в первый класс, [driver_holdout ? "[driver_holdout]" : "[AM]" ]![change ? " Вот ваша сдача." : ""]")
 		approved_passengers |= AM
 		if(vehicle)
 			approved_passengers |= vehicle

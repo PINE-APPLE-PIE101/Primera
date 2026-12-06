@@ -233,7 +233,7 @@
 
 		//we use initial(active_power_usage) because higher tier parts will have higher active usage but we have no benefit from it
 		if(!directly_use_energy(ROUND_UP((amount / MAX_STACK_SIZE) * 0.4 * initial(active_power_usage))))
-			say("No power to dispense sheets")
+			say("Нет питания для выдачи листов.")
 			return
 
 		materials.retrieve_stack(amount, material)
@@ -245,11 +245,11 @@
 		return
 
 	if(disabled)
-		say("Unable to print, voltage mismatch in internal wiring.")
+		say("Невозможно напечатать, несоответствие напряжения во внутренней проводке.")
 		return
 
 	if(busy)
-		say("Currently printing.")
+		say("Идёт печать.")
 		return
 
 	//validate design
@@ -266,7 +266,7 @@
 		stack_trace("Autolathe ui_act() got passed an invalid design: \[[design_path]\] and somehow made it past all checks")
 		return
 	if(!(design.build_type & AUTOLATHE))
-		say("This fabricator does not have the necessary keys to decrypt this design.")
+		say("У этого фабрикатора нет необходимых ключей для расшифровки этого чертежа.")
 		return
 
 	//validate print quantity
@@ -298,7 +298,7 @@
 				choices[valid_candidate.name] = valid_candidate
 
 		if(!length(choices))
-			say("No valid materials with applicable amounts detected for design.")
+			say("Не обнаружено подходящих материалов в достаточном количестве для чертежа.")
 			return
 
 		var/chosen = tgui_input_list(
@@ -321,7 +321,7 @@
 
 	//checks for available materials
 	if(!materials.has_materials(materials_needed, ipc_calibrated_cost(design, material_cost_coefficient), build_count))
-		say("Not enough materials to begin production.")
+		say("Недостаточно материалов для начала производства.")
 		return
 
 	//compute power & time to print 1 item
@@ -376,7 +376,7 @@
 		return
 
 	if(!is_operational)
-		say("Unable to continue production, power failure.")
+		say("Невозможно продолжить производство, сбой питания.")
 		finalize_build()
 		return
 
@@ -386,18 +386,18 @@
 		if(!QDELETED(my_apc))
 			var/charging_wait = my_apc.time_to_charge(charge_per_item)
 			if(!isnull(charging_wait))
-				say("Unable to continue production, APC overload. Wait [DisplayTimeText(charging_wait, round_seconds_to = 1)] and try again.")
+				say("Невозможно продолжить производство, перегрузка ЛКП. Подождите [DisplayTimeText(charging_wait, round_seconds_to = 1)] и повторите попытку.")
 			else
-				say("Unable to continue production, power grid overload.")
+				say("Невозможно продолжить производство, перегрузка электросети.")
 		else
-			say("Unable to continue production, no APC in area.")
+			say("Невозможно продолжить производство, в помещении нет ЛКП.")
 		finalize_build()
 		return
 
 	var/is_stack = ispath(design.build_path, /obj/item/stack)
 	var/calibrated_cost = ipc_calibrated_cost(design, material_cost_coefficient)
 	if(!materials.has_materials(materials_needed, calibrated_cost, is_stack ? items_remaining : 1))
-		say("Unable to continue production, missing materials.")
+		say("Невозможно продолжить производство, не хватает материалов.")
 		finalize_build()
 		return
 	materials.use_materials(materials_needed, calibrated_cost, is_stack ? items_remaining : 1)

@@ -55,6 +55,7 @@
 #include "hydroponics/_hydroponics.dme"
 #include "id_stickers/_id_stickers.dme"
 #include "implants/_implants.dme"
+#include "interaction_panel/_interaction_panel.dme"
 #include "job_restrictions/_job_restrictions.dme"
 #include "job_slots_preferences/_job_slots_preferences.dme"
 #include "jobs/_jobs.dme"
@@ -84,6 +85,7 @@
 #include "quirks/_quirks.dme"
 #include "redspace/_redspace.dme"
 #include "revolution_overhaul/_revolution_overhaul.dme"
+#include "roundstart_roster/_roundstart_roster.dme"
 #include "ru_jobs/_ru_jobs.dme"
 #include "security_levels/_security_levels.dme"
 #include "shadow_demon/_shadow_demon.dme"
@@ -111,6 +113,7 @@
 #include "weapon/_weapon.dme"
 #include "world_topics/_world_topics.dme"
 // --- MODULES END --- //
+#include "cyberpsychosis/_cyberpsychosis.dme"
 
 // --- PRIME --- //
 // #define DISABLE_PRIME_MODPACKS

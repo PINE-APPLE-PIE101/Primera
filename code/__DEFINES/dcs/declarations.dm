@@ -65,6 +65,7 @@
 #define CALTROP_NOSTUN (1 << 3)
 #define CALTROP_NOCRAWL (1 << 4)
 #define CALTROP_ANTS (1 << 5)
+#define CALTROP_PIERCE_ROBOTIC_LEGS (1 << 6)
 
 //Ingredient type in datum/component/ingredients_holder
 #define CUSTOM_INGREDIENT_TYPE_EDIBLE 1

@@ -118,7 +118,7 @@
 		if("deconstruct")
 			var/node_path = text2path(params["deconstruct_path"])
 			if(!try_deconstruct_loaded_item(node_path))
-				say("Destructive analysis failed!")
+				say("Деструктивный анализ не удался!")
 			return TRUE
 
 /obj/machinery/rnd/destructive_analyzer/item_interaction_secondary(mob/living/user, obj/item/tool, list/modifiers)

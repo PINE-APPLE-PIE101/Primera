@@ -56,15 +56,15 @@
 		if(INCLUSIVE_MODE)
 			recorded = raw_message
 			listening = FALSE
-			say("Activation message is '[recorded]'.", sanitize = FALSE, language = message_language)
+			say("Сообщение активации: «[recorded]».", sanitize = FALSE, language = message_language)
 		if(EXCLUSIVE_MODE)
 			recorded = raw_message
 			listening = FALSE
-			say("Activation message is '[recorded]'.", sanitize = FALSE, language = message_language)
+			say("Сообщение активации: «[recorded]».", sanitize = FALSE, language = message_language)
 		if(RECOGNIZER_MODE)
 			recorded = speaker.get_voice()
 			listening = FALSE
-			say("Your voice pattern is saved.", language = message_language)
+			say("Ваш образец голоса сохранён.", language = message_language)
 		if(VOICE_SENSOR_MODE)
 			if(length(raw_message))
 				send_pulse()
@@ -107,7 +107,7 @@
 	if(!secured || holder)
 		return FALSE
 	listening = !listening
-	say("[listening ? "Now" : "No longer"] recording input.")
+	say("Запись [listening ? "включена" : "остановлена"].")
 	return TRUE
 
 /obj/item/assembly/voice/attack_self(mob/user)

@@ -73,6 +73,8 @@
 	desc = "An integrated tracking device, jury-rigged to search for living Syndicate operatives."
 	flags_1 = NONE
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | ACID_PROOF
+	/// Antagonist role tracked by this chassis.
+	var/target_antag = /datum/antagonist/nukeop
 
 /obj/item/pinpointer/syndicate_cyborg/cyborg_unequip(mob/user)
 	if(!active)
@@ -83,7 +85,7 @@
 	target = null
 	var/list/possible_targets = list()
 	var/turf/here = get_turf(src)
-	for(var/V in get_antag_minds(/datum/antagonist/nukeop))
+	for(var/V in get_antag_minds(target_antag))
 		var/datum/mind/M = V
 		if(ishuman(M.current) && M.current.stat != DEAD)
 			possible_targets |= M.current

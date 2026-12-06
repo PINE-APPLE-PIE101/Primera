@@ -145,7 +145,7 @@
 /// Use this to absorb explosions.
 /obj/machinery/atmospherics/components/binary/tank_compressor/proc/explosion_handle(atom/source, list/arguments)
 	SIGNAL_HANDLER
-	say("Internal explosion detected and absorbed.")
+	say("Обнаружен и поглощён внутренний взрыв.")
 	SSexplosions.shake_the_room(get_turf(src), 1, 8, 0.5, 0.25, FALSE)
 	return COMSIG_CANCEL_EXPLOSION
 
@@ -159,10 +159,10 @@
 	if(leaked_gas_buffer.total_moles() > SIGNIFICANT_AMOUNT_OF_MOLES)
 		record_data()
 	else
-		say("Buffer data discarded. Required moles for storage: [SIGNIFICANT_AMOUNT_OF_MOLES] moles.")
+		say("Данные буфера сброшены. Требуемое количество молей для сохранения: [SIGNIFICANT_AMOUNT_OF_MOLES] моль.")
 	var/datum/gas_mixture/removed = leaked_gas_buffer.remove_ratio(1)
 	airs[1].merge(removed)
-	say("Gas stored in buffer flushed to output port. Compressor ready to start the next experiment.")
+	say("Газ из буфера сброшен в выходной порт. Компрессор готов к следующему эксперименту.")
 
 /// This proc should be called whenever we want to store our buffer data.
 /obj/machinery/atmospherics/components/binary/tank_compressor/proc/record_data()
@@ -175,7 +175,7 @@
 
 	compressor_record += new_record
 	record_number += 1
-	say("Buffer data stored.")
+	say("Данные буфера сохранены.")
 
 /obj/machinery/atmospherics/components/binary/tank_compressor/proc/apply_experiments(datum/data/compressor_record/record)
 	var/list/passed_experiments = list()

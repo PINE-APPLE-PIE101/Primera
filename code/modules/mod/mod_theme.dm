@@ -1633,6 +1633,7 @@
 
 /datum/mod_theme/ninja
 	name = "ninja"
+	activation_sound = 'sound/effects/sparks/sparks1.ogg'
 	desc = "A unique, vacuum-proof suit of nano-enhanced armor designed specifically for Spider Clan assassins."
 	extended_desc = "A suit of nano-enhanced armor designed specifically for Spider Clan assassin-saboteurs. \
 		This MODsuit employs the cutting edge of stealth and combat technology, built skin-tight but just as durable as \
@@ -1647,7 +1648,7 @@
 	siemens_coefficient = 0
 	slowdown_deployed = 0
 	ui_theme = "hackerman"
-	inbuilt_modules = list(/obj/item/mod/module/welding/camera_vision, /obj/item/mod/module/hacker, /obj/item/mod/module/weapon_recall, /obj/item/mod/module/adrenaline_boost, /obj/item/mod/module/energy_net)
+	inbuilt_modules = list(/obj/item/mod/module/welding/camera_vision/spider_clan, /obj/item/mod/module/hacker, /obj/item/mod/module/weapon_recall)
 	hearing_protection = EAR_PROTECTION_NORMAL
 	allowed_suit_storage = list(
 		/obj/item/gun,
@@ -1688,6 +1689,44 @@
 	)
 	cerulean_tail_palette = list("security" = list("#212022", "#2f2e31", "#2f2e31"))
 	cerulean_flipper_palette = "#21a52e"
+
+/datum/mod_theme/ninja/New()
+	variants = deep_copy_list_alt(variants)
+	var/list/native_skin = variants["ninja"]
+	native_skin[MOD_ICON_OVERRIDE] = 'icons/obj/clothing/modsuit/mod_clothing.dmi'
+	native_skin[MOD_WORN_ICON_OVERRIDE] = 'icons/mob/clothing/modsuit/mod_clothing.dmi'
+	var/list/hood = deep_copy_list_alt(native_skin)
+	hood[MOD_ICON_OVERRIDE] = 'icons/obj/antags/ninja/mod_items.dmi'
+	hood[MOD_WORN_ICON_OVERRIDE] = 'icons/obj/antags/ninja/mod_worn.dmi'
+	var/list/scarf = deep_copy_list_alt(hood)
+	scarf[/obj/item/clothing/head/mod][UNSEALED_INVISIBILITY] &= ~HIDEHAIR
+	for(var/design in list("classic", "new"))
+		for(var/colour in list("green", "red", "blue"))
+			for(var/headwear in list("hood", "classic", "new"))
+				for(var/cut in list("m", "f"))
+					variants["ninja_[design]_[colour]_[headwear]_[cut]"] = headwear == "hood" ? hood : scarf
+	return ..()
+
+/datum/mod_theme/ninja/set_skin(obj/item/mod/control/mod, skin)
+	. = ..()
+	var/list/parts = splittext(skin, "_")
+	var/colour = length(parts) >= 3 ? parts[3] : "green"
+	var/obj/item/mod/control/pre_equipped/ninja/suit = mod
+	if(istype(suit))
+		suit.clan_color = colour
+		suit.update_clan_optics()
+		suit.refresh_combat_hud()
+		for(var/slot in list(ITEM_SLOT_EAR_LEFT, ITEM_SLOT_EAR_RIGHT))
+			var/obj/item/radio/headset/spider_clan/headset = suit.wearer?.get_item_by_slot(slot)
+			if(istype(headset))
+				headset.icon_state = "headset_[colour]"
+		for(var/obj/item/mod/module/module as anything in suit.modules)
+			var/datum/action/item_action/mod/pinnable/module/pinned = module.pinned_to[REF(suit.wearer)]
+			pinned?.build_all_button_icons()
+	var/obj/item/mod/module/weapon_recall/recall = locate() in mod.modules
+	var/obj/item/energy_katana/spider_clan/blade = recall?.linked_weapon
+	if(istype(blade))
+		blade.set_blade_color(colour)
 
 /datum/armor/mod_theme_ninja
 	melee = 40

@@ -434,8 +434,8 @@
 /obj/item/toy/plush/ratplush/proc/clash_of_the_plushies(obj/item/toy/plush/narplush/P)
 	clash_target = P
 	P.clashing = TRUE
-	say("YOU.")
-	P.say("Ratvar?!")
+	say("ТЫ.")
+	P.say("Ратвар?!")
 	var/obj/item/toy/plush/a_winnar_is
 	var/victory_chance = 10
 	for(var/i in 1 to 10) //We only fight ten times max
@@ -494,7 +494,7 @@
 		qdel(P)
 		clash_target = null
 	else
-		say("NO! I will not be banished again...")
+		say("НЕТ! Меня больше не изгонят...")
 		P.say(pick("Ha.", "Ra'sha fonn dest.", "You fool. To come here."))
 		playsound(src, 'sound/effects/magic/clockwork/anima_fragment_death.ogg', 62, TRUE, frequency = 2)
 		playsound(P, 'sound/effects/magic/demon_attack1.ogg', 50, TRUE, frequency = 2)

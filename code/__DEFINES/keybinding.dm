@@ -44,6 +44,7 @@
 #define COMSIG_KB_CLIENT_PRAY_DOWN "keybinding_client_pray_down"
 
 //Human
+#define COMSIG_KB_HUMAN_KATANA_PARRY "keybinding_human_katana_parry"
 #define COMSIG_KB_HUMAN_QUICKEQUIP_DOWN "keybinding_human_quickequip_down"
 #define COMSIG_KB_HUMAN_QUICKEQUIPBELT_DOWN "keybinding_human_quickequipbelt_down"
 #define COMSIG_KB_HUMAN_BAGEQUIP_DOWN "keybinding_human_bagequip_down"

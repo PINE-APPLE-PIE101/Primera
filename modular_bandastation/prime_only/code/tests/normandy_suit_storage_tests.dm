@@ -380,7 +380,7 @@
 			return
 		opened_walls = list(stance, landing)
 		for(var/turf/wall as anything in opened_walls)
-			wall.ChangeTurf(/turf/open/indestructible/airblock)
+			wall.ChangeTurf(/turf/open/indestructible/binary)
 
 	var/mob/living/carbon/human/wearer = allocate(/mob/living/carbon/human/consistent, stance)
 	wearer.equipOutfit(outfit)

@@ -222,7 +222,7 @@ GLOBAL_VAR_INIT(security_closets_count, 0)
 	if(!isnull(id_card))
 		return ITEM_INTERACT_BLOCKING
 
-	say("Prisoner ID linked to locker.")
+	say("ID-карта заключённого привязана к шкафчику.")
 	id_card = WEAKREF(tool)
 	name = "genpop storage locker - [astype(tool, /obj/item/card/id/advanced/prisoner).registered_name]"
 	return ITEM_INTERACT_SUCCESS
@@ -236,7 +236,7 @@ GLOBAL_VAR_INIT(security_closets_count, 0)
 	return ITEM_INTERACT_SUCCESS
 
 /obj/structure/closet/secure_closet/brig/genpop/proc/clear_access()
-	say("Authorized ID detected. Unlocking locker and resetting ID.")
+	say("Обнаружена авторизованная ID-карта. Разблокировка шкафчика и сброс ID.")
 	locked = FALSE
 	id_card = null
 	name = initial(name)

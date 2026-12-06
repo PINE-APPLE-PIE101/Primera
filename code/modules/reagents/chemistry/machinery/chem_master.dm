@@ -404,7 +404,7 @@
 	switch(action)
 		if("eject")
 			if(is_printing)
-				say("The buffer is locked while printing.")
+				say("Буфер заблокирован во время печати.")
 				return
 
 			replace_beaker(ui.user)
@@ -431,7 +431,7 @@
 
 		if("transfer")
 			if(is_printing)
-				say("The buffer is locked while printing.")
+				say("Буфер заблокирован во время печати.")
 				return
 
 			var/reagent_ref = params["reagentRef"]
@@ -446,7 +446,7 @@
 
 			var/should_transfer = is_transfering || (target == "buffer") // we should always transfer if target is the buffer
 			if(should_transfer && isnull(beaker)) // if there's no beaker, we cannot transfer
-				say("No reagent container is inserted.")
+				say("Ёмкость для реагентов не вставлена.")
 				return FALSE
 
 			var/reagents_from

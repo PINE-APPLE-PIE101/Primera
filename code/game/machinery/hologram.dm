@@ -824,11 +824,11 @@ For the other part of the code, check silicon say.dm. Particularly robot talk.*/
 
 /obj/machinery/holopad/proc/replay_start()
 	if(!disk)
-		say("Please insert the disc to play the recording.")
+		say("Пожалуйста, вставьте диск для воспроизведения записи.")
 		return
 
 	if(!disk.record)
-		say("There is no record on the disc. Please check the disk.")
+		say("На диске нет записи. Пожалуйста, проверьте диск.")
 		return
 
 	if(!replay_mode)

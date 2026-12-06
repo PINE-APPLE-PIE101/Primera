@@ -152,7 +152,7 @@
 	if (!ishuman(user))
 		return
 	var/mob/living/carbon/human/suffocater = user
-	suffocater.say("WHAT THE FUCK IS CARBON DIOXIDE?")
+	suffocater.say("БЛЯТЬ, ЧТО?! УГЛЕКИСЛЫЙ ГАЗ?!")
 	suffocater.visible_message(span_suicide("[user] is suffocating [user.p_them()]self with [src]! It looks like [user.p_they()] didn't read what that jetpack says!"))
 	return OXYLOSS
 

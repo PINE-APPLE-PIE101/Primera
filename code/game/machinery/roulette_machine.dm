@@ -135,7 +135,7 @@
 		return ITEM_INTERACT_BLOCKING
 
 	if(!player_card.registered_account)
-		say("You don't have a bank account!")
+		say("У вас нет банковского счёта!")
 		playsound(src, 'sound/machines/buzz/buzz-two.ogg', 30, TRUE)
 		return ITEM_INTERACT_BLOCKING
 
@@ -152,12 +152,12 @@
 		return ITEM_INTERACT_SUCCESS
 
 	if(IS_DEPARTMENTAL_CARD(player_card)) // Are they using a department ID
-		say("You cannot gamble with the department budget!")
+		say("Вы не можете играть на бюджет отдела!")
 		playsound(src, 'sound/machines/buzz/buzz-two.ogg', 30, TRUE)
 		return ITEM_INTERACT_BLOCKING
 
 	if(player_card.registered_account.account_balance < chosen_bet_amount) //Does the player have enough funds
-		say("You do not have the funds to play! Lower your bet or get more money.")
+		say("У вас недостаточно средств для игры! Уменьшите ставку или пополните счёт.")
 		playsound(src, 'sound/machines/buzz/buzz-two.ogg', 30, TRUE)
 		return ITEM_INTERACT_BLOCKING
 
@@ -247,14 +247,14 @@
 	var/color = numbers["[rolled_number]"] //Weird syntax, but dict uses strings.
 	var/result = "[rolled_number] [color]" //e.g. 31 black
 
-	say("The result is: [result]")
+	say("Выпало: [result]")
 
 	playing = FALSE
 	update_icon(ALL, potential_payout, color, rolled_number, is_winner)
 	handle_color_light(color)
 
 	if(!is_winner)
-		say("You lost! Better luck next time.")
+		say("Вы проиграли! Повезёт в следующий раз.")
 		playsound(src, 'sound/machines/synth/synth_no.ogg', 50)
 		if(isliving(user) && (user in viewers(src)))
 			var/mob/living/living_user = user
@@ -265,7 +265,7 @@
 	var/account_balance = my_card?.registered_account?.account_balance
 	potential_payout = (account_balance >= potential_payout) ? potential_payout : account_balance
 
-	say("You have won [potential_payout][MONEY_NAME]! Congratulations!")
+	say("Вы выиграли [potential_payout][MONEY_NAME]! Поздравляем!")
 	playsound(src, 'sound/machines/synth/synth_yes.ogg', 50)
 	if(isliving(user) && (user in viewers(src)))
 		var/mob/living/living_user = user
@@ -379,7 +379,7 @@
 /obj/machinery/roulette/proc/check_owner_funds(payout)
 	if(my_card.registered_account.account_balance >= payout)
 		return TRUE //We got the betting amount
-	say("The bank account of [my_card.registered_account.account_holder] does not have enough funds to pay out the potential prize, contact them to fill up their account or lower your bet!")
+	say("На банковском счёте [my_card.registered_account.account_holder] недостаточно средств для выплаты потенциального приза, свяжитесь с владельцем для пополнения или уменьшите ставку!")
 	playsound(src, 'sound/machines/buzz/buzz-two.ogg', 30, TRUE)
 	return FALSE
 

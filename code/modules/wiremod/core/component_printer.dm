@@ -164,7 +164,7 @@
 				return
 
 			if (!materials.mat_container.has_materials(design.materials, efficiency_coeff))
-				say("Not enough materials.")
+				say("Недостаточно материалов.")
 				return
 
 			balloon_alert_to_viewers("printed [design.name]")
@@ -426,7 +426,7 @@
 				return TRUE
 
 			if (!materials.mat_container.has_materials(design["materials"], efficiency_coeff))
-				say("Not enough materials.")
+				say("Недостаточно материалов.")
 				return TRUE
 
 			materials.use_materials(design["materials"], efficiency_coeff, 1, design["name"], design["materials"], user_data = user_data)

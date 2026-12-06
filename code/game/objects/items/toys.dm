@@ -1682,7 +1682,7 @@ GLOBAL_LIST_EMPTY(intento_players)
 	player_input(user, input)
 
 /obj/item/toy/intento/proc/boot()
-	say("Game starting!")
+	say("Игра начинается!")
 	playsound(src, 'sound/machines/synth/synth_yes.ogg', 50, FALSE)
 
 	state = STATE_STARTING
@@ -1761,7 +1761,7 @@ GLOBAL_LIST_EMPTY(intento_players)
 		if(award_score > 0)
 			user.client.give_award(/datum/award/score/intento_score, user, award_score)
 
-	say("GAME OVER. Your score was [score]!")
+	say("ИГРА ОКОНЧЕНА. Ваш счёт: [score]!")
 	playsound(src, 'sound/machines/synth/synth_no.ogg', 50, FALSE)
 
 	if(user && loc == user && obj_flags & EMAGGED)

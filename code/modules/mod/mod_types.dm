@@ -414,25 +414,27 @@
 
 /obj/item/mod/control/pre_equipped/ninja
 	theme = /datum/mod_theme/ninja
+	applied_skin = "ninja_new_green_hood_m"
+	activate_on_outfit_equip = FALSE
 	starting_frequency = null
 	applied_cell = /obj/item/stock_parts/power_store/cell/ninja
 	applied_modules = list(
 		/obj/item/mod/module/storage,
 		/obj/item/mod/module/noslip,
 		/obj/item/mod/module/status_readout/ninja,
-		/obj/item/mod/module/stealth/ninja,
-		/obj/item/mod/module/dispenser/ninja,
+		/obj/item/mod/module/jetpack,
+		/obj/item/mod/module/spider_clan/autodust,
 		/obj/item/mod/module/dna_lock/reinforced,
-		/obj/item/mod/module/emp_shield,
 		/obj/item/mod/module/quick_cuff,
 	)
 	default_pins = list(
-		/obj/item/mod/module/stealth/ninja,
-		/obj/item/mod/module/dispenser/ninja,
+		/obj/item/mod/module/jetpack,
 		/obj/item/mod/module/weapon_recall,
-		/obj/item/mod/module/adrenaline_boost,
-		/obj/item/mod/module/energy_net,
 	)
+
+/obj/item/mod/control/pre_equipped/ninja/plasmaman/Initialize(mapload, new_theme, new_skin, new_core)
+	applied_modules += /obj/item/mod/module/plasma_stabilizer
+	return ..()
 
 /obj/item/mod/control/pre_equipped/prototype
 	theme = /datum/mod_theme/prototype
@@ -680,5 +682,6 @@
 
 /obj/item/mod/control/pre_equipped/empty/ninja
 	theme = /datum/mod_theme/ninja
+	applied_skin = "ninja_new_green_hood_m"
 
 INITIALIZE_IMMEDIATE(/obj/item/mod/control/pre_equipped/empty)

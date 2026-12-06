@@ -8,6 +8,8 @@
 /datum/dynamic_ruleset/roundstart/is_valid_candidate(mob/candidate, client/candidate_client)
 	if(isnull(candidate.mind))
 		return FALSE
+	if(SEND_SIGNAL(SSjob, COMSIG_CHECK_ROUNDSTART_ANTAG_CANDIDATE, src, candidate) & BLOCK_ROUNDSTART_ANTAG_CANDIDATE)
+		return FALSE
 	// Checks that any other roundstart ruleset hasn't already picked this guy
 	for(var/datum/dynamic_ruleset/roundstart/ruleset as anything in SSdynamic.queued_rulesets)
 		if(candidate.mind in ruleset.selected_minds)
@@ -16,6 +18,8 @@
 
 /// Helpful proc - to use if your ruleset forces a job - which ensures a candidate can play the passed job typepath
 /datum/dynamic_ruleset/roundstart/proc/ruleset_forced_job_check(mob/candidate, client/candidate_client, datum/job/job_typepath)
+	if(SEND_SIGNAL(SSjob, COMSIG_CHECK_JOB_ASSIGNMENT, candidate, SSjob.get_job_type(job_typepath), FALSE) & BLOCK_JOB_ASSIGNMENT)
+		return FALSE
 	// Malf AI can only go to people who want to be AI
 	if(!candidate_client.prefs.job_preferences[job_typepath::title])
 		return FALSE
@@ -42,6 +46,41 @@
 
 /datum/dynamic_ruleset/roundstart/traitor/assign_role(datum/mind/candidate)
 	candidate.add_antag_datum(/datum/antagonist/traitor)
+
+/datum/dynamic_ruleset/roundstart/space_ninja
+	name = "Space Ninja"
+	config_tag = "Roundstart Space Ninja"
+	preview_antag_datum = /datum/antagonist/ninja
+	pref_flag = ROLE_NINJA
+	ruleset_flags = RULESET_INVADER|RULESET_VARIATION
+	weight = alist(DYNAMIC_TIER_LOW = 0, DYNAMIC_TIER_LOWMEDIUM = 0, DYNAMIC_TIER_MEDIUMHIGH = 1, DYNAMIC_TIER_HIGH = 2)
+	min_pop = 25
+	max_antag_cap = 1
+	repeatable = FALSE
+	ruleset_lazy_templates = list(LAZY_TEMPLATE_KEY_NINJA_DOJO)
+
+/datum/dynamic_ruleset/roundstart/space_ninja/can_be_selected()
+	return ..() && !(locate(/datum/dynamic_ruleset/roundstart/space_ninja) in SSdynamic.antag_token_rulesets)
+
+/datum/dynamic_ruleset/roundstart/space_ninja/prepare_for_role(datum/mind/candidate)
+	if(antag_token_ckey)
+		return // The token holder receives this job only after checkout.
+	LAZYSET(SSjob.forced_occupations, candidate, /datum/job/space_ninja)
+
+/datum/dynamic_ruleset/roundstart/space_ninja/execute()
+	// Other roundstart roles already reserved their players. Wait until their datums are attached.
+	if(!antag_token_ckey && (locate(/datum/dynamic_ruleset/roundstart) in SSdynamic.queued_rulesets))
+		RegisterSignal(SSticker, COMSIG_TICKER_ROUNDSTART_ROLES_ASSIGNED, PROC_REF(after_other_roles))
+		return
+	return ..()
+
+/datum/dynamic_ruleset/roundstart/space_ninja/proc/after_other_roles(datum/source)
+	SIGNAL_HANDLER
+	UnregisterSignal(source, COMSIG_TICKER_ROUNDSTART_ROLES_ASSIGNED)
+	INVOKE_ASYNC(src, PROC_REF(execute))
+
+/datum/dynamic_ruleset/roundstart/space_ninja/assign_role(datum/mind/candidate)
+	candidate.add_antag_datum(/datum/antagonist/ninja)
 
 /datum/dynamic_ruleset/roundstart/malf_ai
 	name = "Malfunctioning AI"

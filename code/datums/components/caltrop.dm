@@ -93,7 +93,7 @@
 	if(!istype(leg))
 		return
 
-	if(!IS_ORGANIC_LIMB(leg))
+	if(!IS_ORGANIC_LIMB(leg) && !(flags & CALTROP_PIERCE_ROBOTIC_LEGS))
 		return
 
 	if (!(flags & CALTROP_BYPASS_SHOES))

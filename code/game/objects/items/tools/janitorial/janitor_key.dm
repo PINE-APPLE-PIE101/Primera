@@ -70,7 +70,7 @@
 /obj/item/access_key/proc/department_access_given(obj/machinery/keycard_auth/source, list/region_access)
 	SIGNAL_HANDLER
 	department_access = region_access[1]
-	say("Access granted to [department_access] area.")
+	say("Доступ в зону [department_access] разрешён.")
 	playsound(src, 'sound/machines/ding.ogg', 25, TRUE)
 	addtimer(CALLBACK(src, PROC_REF(clear_access)), ACCESS_TIMER_LIMIT, TIMER_UNIQUE|TIMER_OVERRIDE)
 	log_game("Access to the [department_access] department was given to [src] [(ismob(loc)) ? "held by [loc]" : "which is not being held"]")
@@ -84,7 +84,7 @@
 	log_game("Access to the [department_access] department on [src] has expired.")
 	investigate_log("Access to the [department_access] department on [src] has expired.]", INVESTIGATE_ACCESSCHANGES)
 	department_access = null
-	say("Access revoked, time ran out.")
+	say("Доступ отозван, время вышло.")
 	playsound(src, 'sound/machines/scanner/scanbuzz.ogg', 25, TRUE)
 
 #undef ACCESS_TIMER_LIMIT

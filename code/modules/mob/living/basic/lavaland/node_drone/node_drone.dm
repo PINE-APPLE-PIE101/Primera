@@ -98,7 +98,7 @@
 	flying_state = FLY_OUT_STATE
 	update_appearance(UPDATE_ICON_STATE)
 	if(prob(1))
-		say("I have to go now, my planet needs me.")
+		say("Мне пора, моя планета нуждается во мне.")
 		funny_ending = TRUE
 	if(success)
 		visible_message(span_notice("The drone flies away to safety as the vent is secured."))

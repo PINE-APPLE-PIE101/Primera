@@ -126,7 +126,7 @@
 	program.pilot = src
 	target.ipc_neural_pilot = WEAKREF(src)
 	transferring = TRUE
-	body.add_traits(list(TRAIT_IMMOBILIZED, TRAIT_HANDS_BLOCKED, TRAIT_IPC_REMOTE_PILOT_BODY), REF(src))
+	body.add_traits(list(TRAIT_IMMOBILIZED, TRAIT_HANDS_BLOCKED, TRAIT_SSD_SUPPRESSED), REF(src))
 	RegisterSignals(body, list(COMSIG_LIVING_DEATH, COMSIG_QDELETING, COMSIG_ATOM_EMP_ACT, COMSIG_MOVABLE_MOVED, COMSIG_MOB_MIND_TRANSFERRED_INTO), PROC_REF(invalidated))
 	RegisterSignals(core, list(COMSIG_QDELETING, COMSIG_ATOM_EMP_ACT), PROC_REF(invalidated))
 	RegisterSignal(source_mind, COMSIG_MIND_TRANSFERRED, PROC_REF(mind_changed))
@@ -367,9 +367,7 @@
 		else if(!QDELETED(controlled))
 			controlled.ghostize(can_reenter_corpse = FALSE)
 	if(!QDELETED(body))
-		body.remove_traits(list(TRAIT_IMMOBILIZED, TRAIT_HANDS_BLOCKED, TRAIT_IPC_REMOTE_PILOT_BODY), REF(src))
-		if(!body.client && !body.player_logged && body.stat != DEAD)
-			body.add_overlay(GLOB.ssd_indicator_overlay)
+		body.remove_traits(list(TRAIT_IMMOBILIZED, TRAIT_HANDS_BLOCKED, TRAIT_SSD_SUPPRESSED), REF(src))
 	if(target?.ipc_neural_pilot?.resolve() == src)
 		target.ipc_neural_pilot = null
 	if(istype(target, /obj/vehicle/sealed/mecha))

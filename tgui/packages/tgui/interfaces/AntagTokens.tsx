@@ -50,6 +50,10 @@ const roleDetails: Record<string, { icon: string; description: string }> = {
     icon: 'droplet',
     description: 'Питайтесь кровью и открывайте вампирские способности.',
   },
+  space_ninja: {
+    icon: 'user-ninja',
+    description: 'Проникните на станцию и выполните контракт клана Паука.',
+  },
 };
 
 export const AntagTokens = () => {

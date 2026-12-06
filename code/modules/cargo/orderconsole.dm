@@ -255,17 +255,17 @@
 		account = id_card?.registered_account // We can still assign an account for request department purposes.
 		if(self_paid)
 			if(!istype(id_card))
-				say("No ID card detected.")
+				say("ID-карта не обнаружена.")
 				return
 			if(IS_DEPARTMENTAL_CARD(id_card))
-				say("The [src] rejects [id_card].")
+				say("[src] отклоняет [id_card].")
 				return
 			if(!istype(account))
-				say("Invalid bank account.")
+				say("Недействительный банковский счёт.")
 				return
 			var/list/access = id_card.GetAccess()
 			if((pack.access_view && !(pack.access_view in access)) && !bypass)
-				say("[id_card] lacks the requisite access for this purchase.")
+				say("На [id_card] недостаточно прав доступа для этой покупки.")
 				return
 
 	// The list we are operating on right now
@@ -301,7 +301,7 @@
 				// We want to block cargo requests when a player is requesting a restricted pack that they don't have access to.
 				// BUT only when it's requested with non-cargo funds, as cargo had direct oversight over their own purchases with their own budget.
 				// HOWEVER, this shouldn't prevent someone from buying something using their own personal funds.
-				say("ERROR: User lacks the requisite access for this purchase request.")
+				say("ОШИБКА: У пользователя недостаточно прав доступа для этого запроса на покупку.")
 				return
 
 	if(was_self_paid != self_paid || (self_paid && QDELETED(account)))
@@ -309,13 +309,13 @@
 
 	if((pack.order_flags & ORDER_GOODY) && !self_paid)
 		playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 50, FALSE)
-		say("ERROR: Small crates may only be purchased by private accounts.")
+		say("ОШИБКА: Малые ящики могут быть приобретены только с личных счетов.")
 		return
 
 	var/similar_count = SSshuttle.supply.get_order_count(pack)
 	if(similar_count == OVER_ORDER_LIMIT)
 		playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 50, FALSE)
-		say("ERROR: No more then [CARGO_MAX_ORDER] of any pack may be ordered at once")
+		say("ОШИБКА: Нельзя заказать более [CARGO_MAX_ORDER] единиц одного набора за раз.")
 		return
 
 	if(!self_paid)
@@ -326,7 +326,7 @@
 		var/obj/item/coupon/applied_coupon
 		for(var/obj/item/coupon/coupon_check in loaded_coupons)
 			if(pack.type == coupon_check.discounted_pack)
-				say("Coupon found! [round(coupon_check.discount_pct_off * 100)]% off applied!")
+				say("Купон найден! Применена скидка [round(coupon_check.discount_pct_off * 100)]%!")
 				coupon_check.moveToNullspace()
 				applied_coupon = coupon_check
 				break
@@ -343,7 +343,7 @@
 		working_list += order
 
 	if(self_paid)
-		say("Order processed. The price will be charged to [account.account_holder]'s bank account on delivery.")
+		say("Заказ обработан. Стоимость будет списана со счёта [account.account_holder] при доставке.")
 	if(requestonly && message_cooldown < world.time)
 		aas_config_announce(/datum/aas_config_entry/cargo_orders_announcement, list("AMOUNT" = amount), src, list(RADIO_CHANNEL_SUPPLY), amount == 1 ? "Single Order" : "Multiple Orders")
 		message_cooldown = world.time + 30 SECONDS
@@ -358,10 +358,10 @@
 		if(order.id != id)
 			continue
 		if(order.department_destination)
-			say("Only the department that ordered this item may cancel it.")
+			say("Только отдел, заказавший этот предмет, может отменить заказ.")
 			return FALSE
 		if(order.applied_coupon)
-			say("Coupon refunded.")
+			say("Купон возвращён.")
 			order.applied_coupon.forceMove(get_turf(src))
 		SSshuttle.shopping_list -= order
 		qdel(order)
@@ -395,7 +395,7 @@
 			if(SSshuttle.supply.getDockedId() == docking_home)
 				ui.user.investigate_log("sent the supply shuttle away.", INVESTIGATE_CARGO)
 				SSshuttle.moveShuttle(cargo_shuttle, docking_away, TRUE)
-				say("The supply shuttle is departing.")
+				say("Грузовой шаттл отправляется.")
 			else
 				//create the paper from the SSshuttle.shopping_list
 				if(length(SSshuttle.shopping_list))
@@ -423,7 +423,7 @@
 					requisition_paper.update_appearance()
 
 				ui.user.investigate_log("called the supply shuttle.", INVESTIGATE_CARGO)
-				say("The supply shuttle has been called and will arrive in [SSshuttle.supply.timeLeft(600)] minute\s.")
+				say("Грузовой шаттл вызван и прибудет через [SSshuttle.supply.timeLeft(600)] мин.")
 				SSshuttle.moveShuttle(cargo_shuttle, docking_home, TRUE)
 
 			. = TRUE
@@ -441,7 +441,7 @@
 				return
 			else
 				SSshuttle.shuttle_loan.loan_shuttle()
-				say("The supply shuttle has been loaned to CentCom.")
+				say("Грузовой шаттл передан в распоряжение ЦентКома.")
 				ui.user.investigate_log("accepted a shuttle loan event.", INVESTIGATE_CARGO)
 				ui.user.log_message("accepted a shuttle loan event.", LOG_GAME)
 				. = TRUE

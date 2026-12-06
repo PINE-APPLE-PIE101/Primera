@@ -161,11 +161,11 @@
 		currentstate = STATE_NO
 		update_appearance(UPDATE_OVERLAYS)
 		playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 20, TRUE)
-		say("No mail for the following department: [sorting_dept].")
+		say("Нет почты для следующего отдела: [sorting_dept].")
 	else
 		currentstate = STATE_YES
 		update_appearance(UPDATE_OVERLAYS)
-		say("[sorted] envelope\s sorted successfully.")
+		say("Успешно отсортировано конвертов: [sorted].")
 		playsound(src, 'sound/machines/ping.ogg', 20, TRUE)
 		to_chat(user, span_notice("[src] ejects [length(sorted_mail)] envelope\s."))
 		var/turf/unload_turf = get_unload_turf()
@@ -179,10 +179,10 @@
 /obj/machinery/mailsorter/proc/check_sorted(mob/user, unable_to_sort, total_to_sort)
 	if (unable_to_sort > 0)
 		playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 20, TRUE)
-		say("Couldn't sort [unable_to_sort] envelope\s.")
+		say("Не удалось отсортировать конвертов: [unable_to_sort].")
 	else
 		playsound(src, 'sound/machines/ping.ogg', 20, TRUE)
-		say("[total_to_sort] envelope\s processed.")
+		say("Обработано конвертов: [total_to_sort].")
 	addtimer(CALLBACK(src, PROC_REF(update_state_after_sorting)), 1 SECONDS)
 
 /obj/machinery/mailsorter/proc/update_state_after_sorting()

@@ -539,15 +539,15 @@ Diagnostic HUDs!
 /atom/proc/get_hud_x_offset()
 	return -(get_cached_width() - ICON_SIZE_X) / 2
 
-/atom/proc/get_hud_y_offset()
+/atom/proc/get_hud_y_offset(image/holder)
 	return get_cached_height() - ICON_SIZE_Y
 
 /atom/proc/adjust_hud_position(image/holder, animate_time = null)
 	if (animate_time)
-		animate(holder, pixel_w = get_hud_x_offset(), pixel_z = get_hud_y_offset(), time = animate_time)
+		animate(holder, pixel_w = get_hud_x_offset(), pixel_z = get_hud_y_offset(holder), time = animate_time)
 		return
 	holder.pixel_w = get_hud_x_offset()
-	holder.pixel_z = get_hud_y_offset()
+	holder.pixel_z = get_hud_y_offset(holder)
 
 /atom/proc/set_hud_image_state(hud_type, hud_icon = DEFAULT_HUDS_DMI, hud_state, x_offset = 0, y_offset = 0)
 	if (!hud_list) // Still initializing

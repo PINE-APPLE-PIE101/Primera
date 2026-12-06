@@ -40,7 +40,7 @@
 	body.mock_client = client
 	program.disconnect_link()
 	TEST_ASSERT_EQUAL(mind.current, body, "Disconnect did not return the mind to its body.")
-	TEST_ASSERT(!HAS_TRAIT(body, TRAIT_IPC_REMOTE_PILOT_BODY), "Ending the pilot session left SSD suppression on the body.")
+	TEST_ASSERT(!HAS_TRAIT(body, TRAIT_SSD_SUPPRESSED), "Ending the pilot session left SSD suppression on the body.")
 	TEST_ASSERT_EQUAL(mind.original_character, original, "Pilot round trip changed original_character.")
 	TEST_ASSERT_EQUAL(length(mech.occupants), 0, "Disconnect left a phantom occupant.")
 	TEST_ASSERT_NULL(mech.ipc_neural_pilot, "Disconnect left an exclusive target reservation.")

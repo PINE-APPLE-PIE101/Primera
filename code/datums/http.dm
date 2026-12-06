@@ -84,6 +84,8 @@
 
 	return response
 
+GENERAL_PROTECT_DATUM(/datum/http_request)
+
 /datum/http_response
 	var/status_code
 	var/body

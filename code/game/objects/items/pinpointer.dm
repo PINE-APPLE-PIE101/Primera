@@ -264,5 +264,5 @@ GLOBAL_LIST_EMPTY(sniffable_sheets)
 	if(!new_sheet_target)
 		target = null
 		return
-	say("Located [new_sheet_target.amount] [new_sheet_target.singular_name]s!")
+	say("Обнаружено [new_sheet_target.amount] [new_sheet_target.singular_name]!")
 	target = new_sheet_target

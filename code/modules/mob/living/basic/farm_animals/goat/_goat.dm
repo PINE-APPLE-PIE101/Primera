@@ -136,5 +136,5 @@
 			eaten = TRUE
 
 	if(eaten && prob(10))
-		say("Nom") // bon appetit
+		say("Ням") // bon appetit
 		playsound(src, 'sound/items/eatfood.ogg', rand(30, 50), TRUE)

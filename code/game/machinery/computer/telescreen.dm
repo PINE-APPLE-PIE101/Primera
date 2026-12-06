@@ -554,7 +554,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/security/telescreen/deep_sto
 
 /obj/item/assembly/control/showtime/activate()
 	is_show_active = !is_show_active
-	say("The [tv_show_name] show has [is_show_active ? "begun" : "ended"]")
+	say("Шоу «[tv_show_name]» [is_show_active ? "началось" : "закончилось"]")
 	var/announcement = is_show_active ? pick(tv_starters) : pick(tv_enders)
 	set_network_broadcast_status(tv_network_id, is_show_active, announcement)
 

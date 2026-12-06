@@ -16,5 +16,7 @@
 #define TTS_SOUND_NO_RADIO "Выключен"
 //Flag for TTS ghost radio
 #define TTS_GHOST_RADIO "GHOST RADIO"
+/// Virtual radio source key for radio messages received on the listener's own worn or carried radio.
+#define TTS_PERSONAL_RADIO "PERSONAL RADIO"
 #define TTS_BLIPS_MASCULINE "Masculine"
 #define TTS_BLIPS_FEMININE "Feminine"

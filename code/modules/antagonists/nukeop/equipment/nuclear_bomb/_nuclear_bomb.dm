@@ -106,7 +106,7 @@ GLOBAL_VAR(station_nuke_source)
 /// Checks if the disk inserted is a real nuke disk or not.
 /obj/machinery/nuclearbomb/proc/disk_check(obj/item/disk/nuclear/inserted_disk)
 	if(inserted_disk.fake)
-		say("Authentication failure; disk not recognised.")
+		say("Ошибка аутентификации; диск не распознан.")
 		return FALSE
 
 	return TRUE

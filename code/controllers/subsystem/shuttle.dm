@@ -530,6 +530,11 @@ SUBSYSTEM_DEF(shuttle)
 /datum/controller/subsystem/shuttle/proc/autoEvac()
 	if (!SSticker.IsRoundInProgress() || supermatter_cascade)
 		return
+#ifdef UNIT_TESTS
+	// Deleting temporary communications consoles or AIs must not call the round's shuttle.
+	if(GLOB.running_create_and_destroy)
+		return
+#endif
 
 	var/callShuttle = TRUE
 
