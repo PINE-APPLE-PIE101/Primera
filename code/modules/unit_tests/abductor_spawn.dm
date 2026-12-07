@@ -55,6 +55,7 @@
 /datum/unit_test/abductor_spawn_tongue/Run()
 	var/datum/team/abductor_team/team = allocate(/datum/team/abductor_team)
 	team.team_number = -1
+	team.team_skincolor = COLOR_EMERALD
 	for(var/role_path in list(/datum/antagonist/abductor/agent, /datum/antagonist/abductor/scientist, /datum/antagonist/abductor/scientist/onemanteam))
 		var/datum/antagonist/abductor/role = allocate(role_path)
 		role.team = team

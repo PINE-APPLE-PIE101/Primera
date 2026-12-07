@@ -248,7 +248,8 @@
 /obj/machinery/computer/piratepad_control/Initialize(mapload)
 	..()
 	if(isnull(nosell_typecache))
-		nosell_typecache = typecacheof(/mob/living/silicon/robot)
+		// Currency cannot be exported back into payouts and farm the loot objective.
+		nosell_typecache = typecacheof(list(/mob/living/silicon/robot, /obj/item/holochip, /obj/item/stack/spacecash))
 	return INITIALIZE_HINT_LATELOAD
 
 /obj/machinery/computer/piratepad_control/multitool_act(mob/living/user, obj/item/multitool/I)
@@ -329,6 +330,10 @@
 		return
 
 	var/obj/machinery/piratepad/pad = pad_ref?.resolve()
+	if(!pad)
+		sending = FALSE
+		status_report = "Площадка недоступна."
+		return
 	var/datum/export_report/report = pirate_export_loop(pad, dry_run = FALSE)
 
 	status_report = "Получено: "
@@ -352,6 +357,8 @@
 		playsound(loc, 'sound/machines/wewewew.ogg', 70, TRUE)
 
 	points += value
+	if(value > 0)
+		new /obj/item/holochip(get_turf(pad), value)
 
 	if(!value)
 		status_report += "Ничего"
@@ -370,6 +377,9 @@
 		var/skip_movable = FALSE
 		var/list/item_contents = item_on_pad.get_all_contents()
 		for(var/atom/movable/thing in reverse_range(item_contents))
+			// Ignore contained currency during validation; the export loop leaves it unsold.
+			if(thing != item_on_pad && (istype(thing, /obj/item/holochip) || istype(thing, /obj/item/stack/spacecash)))
+				continue
 			///Don't destroy/sell stuff like the captain's laser gun, or borgs.
 			if(thing.resistance_flags & INDESTRUCTIBLE || is_type_in_typecache(thing, nosell_typecache))
 				skip_movable = TRUE

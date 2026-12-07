@@ -1,6 +1,6 @@
 // Clients aren't datums so we have to define these procs indpendently.
 // These verbs are called for all key press and release events
-GAME_VERB_NATIVE_INSTANT(/client, keyDown, "keyDown", null, _key as text, mousepos_x as num, mousepos_y as num, sizex as num, sizey as num)
+GAME_VERB_NATIVE_INSTANT(/client, keyDown, "keyDown", null, _key as text, mousepos_x as num, mousepos_y as num, sizex as num, sizey as num, mod_flags = 0 as num)
 
 	client_keysend_amount += 1
 
@@ -53,9 +53,10 @@ GAME_VERB_NATIVE_INSTANT(/client, keyDown, "keyDown", null, _key as text, mousep
 
 	// Client-level keybindings are ones anyone should be able to do at any time
 	// Things like taking screenshots, hitting tab, and adminhelps.
-	var/AltMod = keys_held["Alt"] ? "Alt" : ""
-	var/CtrlMod = keys_held["Ctrl"] ? "Ctrl" : ""
-	var/ShiftMod = keys_held["Shift"] ? "Shift" : ""
+	var/safe_mod_flags = (isnum(mod_flags) && mod_flags >= 0 && mod_flags <= (KEYBIND_MOD_ALT | KEYBIND_MOD_CTRL | KEYBIND_MOD_SHIFT)) ? round(mod_flags) : 0
+	var/AltMod = (keys_held["Alt"] || (safe_mod_flags & KEYBIND_MOD_ALT)) ? "Alt" : ""
+	var/CtrlMod = (keys_held["Ctrl"] || (safe_mod_flags & KEYBIND_MOD_CTRL)) ? "Ctrl" : ""
+	var/ShiftMod = (keys_held["Shift"] || (safe_mod_flags & KEYBIND_MOD_SHIFT)) ? "Shift" : ""
 	var/full_key
 	switch(_key)
 		if("Alt", "Ctrl", "Shift")
@@ -66,6 +67,11 @@ GAME_VERB_NATIVE_INSTANT(/client, keyDown, "keyDown", null, _key as text, mousep
 				key_combos_held[_key] = full_key
 			else
 				full_key = _key
+
+	if((_key == MOUSE_SIDE_BUTTON_BACK || _key == MOUSE_SIDE_BUTTON_FORWARD) && try_capture_side_mouse_keybind(full_key))
+		keys_held -= _key
+		key_combos_held -= _key
+		return
 
 	var/list/click_data = get_loc_from_mousepos(mousepos_x, mousepos_y, sizex, sizey, src)
 
@@ -111,3 +117,52 @@ GAME_VERB_NATIVE_INSTANT(/client, keyUp, "keyUp", null, _key as text, mousepos_x
 	mob.focus?.key_up(_key, src)
 	mob.update_mouse_pointer()
 
+/// Returns the keybinding key for a side mouse button event, or null. Dream Seeker 516 sends it in map MouseDown/MouseUp/Click as button=xbutton1/xbutton2.
+/proc/mouse_event_side_button_key(params)
+	if(!params)
+		return null
+	if(findtext(params, "button=xbutton1"))
+		return MOUSE_SIDE_BUTTON_BACK
+	if(findtext(params, "button=xbutton2"))
+		return MOUSE_SIDE_BUTTON_FORWARD
+	return null
+
+/// Extracts modifier bitflags from mouse event params so Alt/Ctrl/Shift+Mouse4/5 from the map work even when the map lacks keyboard focus.
+/proc/mouse_event_modifier_flags(params)
+	if(!params)
+		return NONE
+	var/flags = NONE
+	if(findtext(params, "alt=1"))
+		flags |= KEYBIND_MOD_ALT
+	if(findtext(params, "ctrl=1"))
+		flags |= KEYBIND_MOD_CTRL
+	if(findtext(params, "shift=1"))
+		flags |= KEYBIND_MOD_SHIFT
+	return flags
+
+/// Forwards a side mouse button press to the topmost TGUI window actively capturing a keybind.
+/client/proc/try_capture_side_mouse_keybind(full_key)
+	var/list/open_uis = mob?.tgui_open_uis
+	if(!length(open_uis))
+		return FALSE
+	for(var/i in length(open_uis) to 1 step -1)
+		var/datum/tgui/ui = open_uis[i]
+		if(QDELETED(ui) || ui.closing || ui.status != UI_INTERACTIVE || !ui.capturing_keybind || !ui.window)
+			continue
+		ui.capturing_keybind = FALSE
+		ui.window.send_message("keybind/capture", list("combo" = full_key))
+		return TRUE
+	return FALSE
+
+/// Treat each mouse press as fresh so a button cannot get stuck if its release happened outside the map.
+/client/proc/mouse_side_button_down(key, params)
+	var/mod_flags = mouse_event_modifier_flags(params)
+	if(!(mod_flags & KEYBIND_MOD_ALT) && keys_held["Alt"])
+		keyUp("Alt", 0, 0, 0, 0)
+	if(!(mod_flags & KEYBIND_MOD_CTRL) && keys_held["Ctrl"])
+		keyUp("Ctrl", 0, 0, 0, 0)
+	if(!(mod_flags & KEYBIND_MOD_SHIFT) && keys_held["Shift"])
+		keyUp("Shift", 0, 0, 0, 0)
+	if(keys_held[key])
+		keyUp(key, 0, 0, 0, 0)
+	keyDown(key, 0, 0, 0, 0, mod_flags)

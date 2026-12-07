@@ -1,8 +1,30 @@
-#define SISTER_DOME_DAMAGE_PER_100_STAMINA 220
+/obj/item/dualsaber/legendary_saber/sister
+	/// Keep our place in the prayer when the wielder resumes an interrupted meditation.
+	var/sister_prayer_lines_spoken = 0
+
+/obj/item/dualsaber/legendary_saber/sister/update_meditation(mob/living/user, turf/user_start, turf/sword_start, datum/progressbar/bond_bar, start_time, start_health)
+	. = ..()
+	if(!. || sister_prayer_lines_spoken >= 2)
+		return
+	var/verse
+	if(!sister_prayer_lines_spoken)
+		verse = "Встаньте рядом, братья и сёстры. Кто ещё может держать клинок — плечом к плечу со мной. Кто больше не может — за мою спину."
+	else if(bond_meditation_time + (world.time - start_time) >= 10 SECONDS)
+		verse = "Светлая Сестра, дай мне верную руку и тихое сердце. Пусть в самый тёмный час твой свет укажет дорогу тому, кто всё ещё ищет наш круг."
+	else
+		return
+	sister_prayer_lines_spoken++
+	if(user.can_speak() && !HAS_TRAIT(user, TRAIT_SIGN_LANG))
+		// The player-input punctuation filter drops em dashes from these fixed verses.
+		INVOKE_ASYNC(user, TYPE_PROC_REF(/mob, whisper), verse, null, list(), FALSE)
+	else
+		to_chat(user, span_notice("Вы произносите про себя: «[verse]»"))
+
+#define SISTER_DOME_DAMAGE_PER_100_STAMINA 550
 
 /datum/action/cooldown/legendary_sword/sister_dome
 	name = "Световой купол"
-	desc = "Пустите свет по лезвию, чтобы укрыть всех в радиусе двух клеток. Те, кто был внутри, могут выйти и вернуться. 100 единиц выносливости хватает на 220 единиц поглощённого урона. Когда выносливость иссякнет, купол лопнет. Нажмите ещё раз, чтобы рассеять купол."
+	desc = "Пустите свет по лезвию, чтобы укрыть всех в радиусе двух клеток. Те, кто был внутри, могут выйти и вернуться. 100 единиц выносливости хватает на 550 единиц поглощённого урона. Когда выносливость иссякнет, купол лопнет. Нажмите ещё раз, чтобы рассеять купол."
 	button_icon = 'modular_bandastation/weapon/icons/melee/sister_dome_action.dmi'
 	button_icon_state = "sister_dome"
 	check_flags = AB_CHECK_CONSCIOUS | AB_CHECK_INCAPACITATED | AB_CHECK_HANDS_BLOCKED | AB_CHECK_LYING | AB_CHECK_OPEN_TURF

@@ -1,0 +1,92 @@
+.StationTrafficControl {
+  &__name,
+  &__docks td {
+    overflow-wrap: anywhere;
+  }
+
+  &__request + &__request {
+    border-top: var(--divider-border);
+    margin-top: var(--space-m);
+    padding-top: var(--space-m);
+  }
+
+  &__time {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  &__sectionMeta {
+    display: inline-block;
+    font-weight: normal;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  &__select {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  &__request .Button {
+    border: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-xs) var(--space-m);
+  }
+
+  &__select,
+  &__request .Button {
+    font-family: inherit;
+    font-size: inherit;
+    min-height: 2.25rem;
+  }
+
+  &__select:focus-visible,
+  &__request .Button:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: -2px;
+  }
+
+  &__lockdownNotice {
+    margin-bottom: var(--space-m);
+  }
+
+  &__lockdownButton.Button {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.4;
+    padding: var(--space-xs) var(--space-m);
+
+    &.Button--hasIcon {
+      padding-left: var(--space-s);
+    }
+  }
+
+  &__docks {
+    td {
+      border-top: var(--divider-border);
+      padding-block: var(--space-s);
+      vertical-align: top;
+    }
+
+    td:first-child {
+      width: max(12rem, 40%);
+    }
+  }
+
+  &__epsilonLock {
+    padding: var(--space-l);
+  }
+
+  &__epsilonNoticeWrap {
+    margin-bottom: var(--space-l);
+  }
+
+  &__epsilonText {
+    max-width: 32rem;
+  }
+}

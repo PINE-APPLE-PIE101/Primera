@@ -1,0 +1,232 @@
+.CommandTabletRecords {
+  &__tools,
+  &__target,
+  &__filters {
+    display: grid;
+    align-items: start;
+    gap: 0.6rem;
+  }
+
+  &__tools {
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 35%);
+    margin-bottom: 0.85rem;
+  }
+
+  &__target {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  &__filters {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    margin-block: 0.7rem;
+  }
+
+  &__switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-bottom: 0.9rem;
+  }
+
+  &__task,
+  &__assignment,
+  &__device {
+    display: grid;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 0;
+    border-bottom: 1px solid var(--tablet-line);
+    background: var(--tablet-panel);
+    color: var(--color-text);
+    font: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  &__task,
+  &__assignment {
+    cursor: var(--cursor-pointer);
+    &:enabled:hover,
+    &[aria-expanded='true'] {
+      background: var(--tablet-raised);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--tablet-accent);
+      outline-offset: -2px;
+    }
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  &__task {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 13rem) auto;
+  }
+
+  &__assignment {
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr) 1rem;
+    min-height: 3rem;
+  }
+
+  &__meta {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--tablet-muted);
+    font-size: 0.96em;
+  }
+
+  &__device {
+    grid-template-columns: minmax(0, 1fr) 9rem 12rem;
+
+    .Button {
+      justify-self: end;
+      max-width: 100%;
+      white-space: normal;
+    }
+  }
+
+  &__notes {
+    margin: 0.75rem 0 0;
+    padding-block-start: 0.75rem;
+    border-top: var(--border-thickness-tiny) solid var(--tablet-line);
+
+    dt {
+      color: var(--tablet-muted);
+    }
+
+    dd {
+      margin: 0.25rem 0 0;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    dd + dt {
+      margin-top: 0.75rem;
+    }
+  }
+
+  &__editor {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0.8rem;
+    border-bottom: 1px solid var(--tablet-line);
+    background: var(--tablet-surface);
+  }
+
+  &__history .Table__row > .Table__cell {
+    padding-inline: 0.6rem;
+  }
+
+  &__history .candystripe > td {
+    vertical-align: baseline;
+    padding-block: 0.6rem;
+    line-height: 1.4;
+  }
+
+  &__history .candystripe > td:first-child {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__event {
+    overflow-wrap: anywhere;
+  }
+
+  &__eventTitle {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+
+    .Button {
+      margin: 0;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+  }
+
+  &__money,
+  &__emptyMoney {
+    text-align: right;
+  }
+
+  &__moneyLabel {
+    display: none;
+  }
+
+  @media (width < 510px) {
+    &__history,
+    &__history tbody {
+      display: block;
+    }
+
+    &__history .Table__row {
+      display: grid;
+      grid-template-columns: 4.75rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+
+    &__history .candystripe {
+      padding-block: 0.55rem;
+    }
+
+    &__history .Table__cell {
+      width: auto;
+    }
+
+    &__history .candystripe > td {
+      padding-block: 0;
+    }
+
+    &__history &__moneyHeader,
+    &__history &__emptyMoney {
+      display: none;
+    }
+
+    &__history &__money {
+      display: flex;
+      flex-wrap: wrap;
+      grid-column: 2;
+      align-items: baseline;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+      text-align: left;
+    }
+
+    &__moneyLabel {
+      display: inline;
+      color: var(--tablet-muted);
+    }
+  }
+
+  @media (max-width: 35em) {
+    &__tools {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    &__device {
+      grid-template-columns: minmax(0, 1fr) auto;
+      > :first-child {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  @media (max-width: 28em) {
+    &__task,
+    &__assignment {
+      grid-template-columns: minmax(0, 1fr) 1rem;
+
+      > :nth-child(2) {
+        grid-column: 1;
+      }
+
+      > .Icon {
+        grid-column: 2;
+        grid-row: 1 / 3;
+      }
+    }
+  }
+}

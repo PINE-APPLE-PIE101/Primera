@@ -57,6 +57,7 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
 	return data
 
 
+/// Builds the observable sections, including away crews grouped by their assigned mission.
 /datum/orbit_menu/ui_static_data(mob/user)
 	var/list/new_mob_pois = SSpoints_of_interest.get_mob_pois(CALLBACK(src, PROC_REF(validate_mob_poi)), append_dead_role = FALSE)
 	var/list/new_other_pois = SSpoints_of_interest.get_other_pois()
@@ -64,12 +65,14 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
 
 	var/list/alive = list()
 	var/list/antagonists = list()
+	var/list/away_crews = list()
 	var/list/critical = list()
 	var/list/deadchat_controlled = list()
 	var/list/dead = list()
 	var/list/ghosts = list()
 	var/list/misc = list()
 	var/list/npcs = list()
+	var/list/delta_droids = list()
 	// BANDASTATION ADD - SSD INDICATOR
 	var/list/ssds = list()
 
@@ -86,12 +89,39 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
 		if (is_admin)
 			serialized["ckey"] = mob_poi.ckey
 
+		if(istype(mob_poi, /mob/living/basic/tanya_operator))
+			var/mob/living/basic/tanya_operator/operator = mob_poi
+			serialized += get_living_data(operator)
+			serialized["full_name"] = operator.name
+			delta_droids += list(serialized)
+			continue
+
+		if(istype(mob_poi, /mob/living/basic/tanya_droid))
+			var/mob/living/basic/tanya_droid/droid = mob_poi
+			serialized += get_living_data(droid)
+			var/status = "Автономный"
+			if(droid.stat == DEAD)
+				status = "Мёртв"
+			else if(GET_CLIENT(droid))
+				status = "Под управлением"
+			else if(droid.mind || droid.key)
+				status = "ССД"
+			serialized["full_name"] = "[droid.network_name()] · [status]"
+			delta_droids += list(serialized)
+			continue
+
 		if(mob_poi.GetComponent(/datum/component/deadchat_control))
 			deadchat_controlled += list(serialized)
 
 		if(isobserver(mob_poi))
 			ghosts += list(serialized)
 			continue
+
+		var/datum/job/away_mission/away_job = mob_poi.mind?.assigned_role
+		var/datum/roundstart_away_mission/mission = istype(away_job) ? away_job.get_away_mission() : null
+		if(mission)
+			var/list/crew = (away_crews[mission.name] ||= list())
+			crew += list(serialized)
 
 		if(mob_poi.stat == DEAD)
 			dead += list(serialized)
@@ -125,7 +155,8 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
 			antagonists += list(serialized)
 			continue
 
-		alive += list(serialized)
+		if(!mission)
+			alive += list(serialized)
 
 	for(var/name in new_other_pois)
 		var/atom/atom_poi = new_other_pois[name]
@@ -151,12 +182,14 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
 	return list(
 		"alive" = alive,
 		"antagonists" = antagonists,
+		"away_crews" = away_crews,
 		"critical" = critical,
 		"deadchat_controlled" = deadchat_controlled,
 		"dead" = dead,
 		"ghosts" = ghosts,
 		"misc" = misc,
 		"npcs" = npcs,
+		"delta_droids" = delta_droids,
 		"can_observe" = !HAS_TRAIT(user, TRAIT_NO_OBSERVE),
 		"ssds" = ssds, // BANDASTATION ADD - SSD INDICATOR,
 	)
@@ -310,6 +343,16 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
  */
 /datum/orbit_menu/proc/validate_mob_poi(datum/point_of_interest/mob_poi/potential_poi)
 	var/mob/potential_mob_poi = potential_poi.target
+	if(istype(potential_mob_poi, /mob/living/basic/tanya_operator))
+		var/mob/living/basic/tanya_operator/operator = potential_mob_poi
+		var/obj/machinery/tanya_relay/relay = operator.tanya_ref?.resolve()
+		return relay?.has_online_operator() && potential_poi.validate()
+	if(istype(potential_mob_poi, /mob/living/basic/tanya_droid))
+		var/mob/living/basic/tanya_droid/droid = potential_mob_poi
+		var/obj/machinery/tanya_relay/relay = droid.tanya_ref?.resolve()
+		if(!relay && droid.stat == DEAD)
+			relay = droid.wreck_relay_ref?.resolve()
+		return isturf(droid.loc) && relay?.has_online_operator() && potential_poi.validate()
 	if(!potential_mob_poi.mind && !potential_mob_poi.ckey)
 		if(!mob_allowed_typecache)
 			mob_allowed_typecache = typecacheof(list(

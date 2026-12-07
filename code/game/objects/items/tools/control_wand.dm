@@ -51,9 +51,8 @@
 /obj/item/door_remote/LateInitialize()
 	access_list = SSid_access.get_region_access_list(list(region_access))
 	if(!isnull(owner_trim))
-		var/datum/id_trim/job/trim_singlet = SSid_access.trim_singletons_by_path[owner_trim]
-		access_list |= trim_singlet.access
-		access_list |= trim_singlet.wildcard_access // BANDASTATION ADDITION - Door remote access fix
+		var/datum/id_trim/job/trim = SSid_access.trim_singletons_by_path[owner_trim]
+		access_list = access_list | trim.access | trim.wildcard_access
 
 /obj/item/door_remote/proc/is_my_domain(area/restricted_area)
 	for(var/area/dominion as anything in our_domain)

@@ -35,6 +35,8 @@ LINEN BINS
 	var/stack_amount = 3
 	/// Denotes if the bedsheet is a single, double, or other kind of bedsheet
 	var/bedsheet_type = BEDSHEET_SINGLE
+	/// Whether unrestricted random bedsheet spawners may select this type.
+	var/random_spawnable = TRUE
 	var/datum/weakref/signal_sleeper //this is our goldylocks
 
 /obj/item/bedsheet/Initialize(mapload)

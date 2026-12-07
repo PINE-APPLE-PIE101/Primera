@@ -459,13 +459,17 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 		show_to.client?.screen += reuse
 
 /// Rebuilds our mob's hand slot screen elements
+/// Screen object used for each held-item slot in this HUD.
+/datum/hud/proc/held_item_slot_type()
+	return /atom/movable/screen/inventory/hand
+
 /datum/hud/proc/build_hand_slots(update_hud = FALSE)
 	// Clean up existing hand slot objects
 	for (var/atom/movable/screen/inventory/hand/hand in screen_groups[HUD_GROUP_STATIC])
 		remove_screen_object(hand, FALSE)
 
 	for(var/i in 1 to mymob.get_num_hand_slots())
-		var/atom/movable/screen/inventory/hand/hand_box = add_screen_object(/atom/movable/screen/inventory/hand, HUD_KEY_HAND_SLOT(i), HUD_GROUP_STATIC, ui_style, ui_hand_position(i))
+		var/atom/movable/screen/inventory/hand/hand_box = add_screen_object(held_item_slot_type(), HUD_KEY_HAND_SLOT(i), HUD_GROUP_STATIC, ui_style, ui_hand_position(i))
 		hand_box.name = mymob.get_held_index_name(i)
 		hand_box.icon_state = "hand_[mymob.held_index_to_dir(i)]"
 		hand_box.held_index = i
@@ -575,6 +579,8 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 
 /// Removes the passed in action from its current position on the screen
 /datum/hud/proc/hide_action(atom/movable/screen/movable/action_button/button)
+	if(mymob?.client?.tooltips?.last_target == button)
+		closeToolTip(mymob)
 	switch(button.location)
 		if(SCRN_OBJ_DEFAULT) // Invalid
 			CRASH("We just tried to hide an action buttion that somehow has the default position as its location, you done fucked up")

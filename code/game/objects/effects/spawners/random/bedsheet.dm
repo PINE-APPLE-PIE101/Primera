@@ -53,7 +53,7 @@
 	if(isnull(bedsheet_list[spawn_type]))
 		var/list/spawn_list = list()
 		for(var/obj/item/bedsheet/sheet as anything in typesof(/obj/item/bedsheet))
-			if(initial(sheet.bedsheet_type) == spawn_type)
+			if(initial(sheet.random_spawnable) && initial(sheet.bedsheet_type) == spawn_type)
 				spawn_list += sheet
 		bedsheet_list[spawn_type] = spawn_list
 	loot = bedsheet_list[spawn_type]

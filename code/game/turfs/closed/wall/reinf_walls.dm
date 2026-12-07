@@ -190,7 +190,7 @@
 				return TRUE
 	return FALSE
 
-/turf/closed/wall/r_wall/copyTurf(turf/copy_to_turf, copy_air = FALSE, flags = null)
+/turf/closed/wall/r_wall/copy_turf_state(turf/copy_to_turf, shuttle_move)
 	. = ..()
 	var/turf/closed/wall/r_wall/copied_wall = .
 	copied_wall.d_state = d_state

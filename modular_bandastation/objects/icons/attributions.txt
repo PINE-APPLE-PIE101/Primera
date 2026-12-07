@@ -6,3 +6,9 @@ inferno.dmi (mob/clothing/under and obj/clothing/under)
 Faction stamps (large_stamp-skrell_empire.png, large_stamp-elysium.png, large_stamp-free_sectors.png)
     Emblems adapted from Imperium.svg, Elysium.svg and Freedom.svg on the SS220 Political Map.
     Original source: https://github.com/SpaceStation220/SS220-Political-Map/tree/master/public/logo
+
+NanoTrasen fleet stamp (stamp_icons/large_stamp-nt_fleet.png and the *stamp-nt_fleet states in icons/obj/service/bureaucracy.dmi)
+    Frame and ornaments adapted from the NanoTrasen representative stamp, BandaStation contributors (BandaStation #833).
+    The NanoTrasen logo is taken from icons/ui/logos/nanotrasen-logo.png, tgstation contributors (tgstation #95149).
+    The stamp item, paper and paper plane sprites are recoloured from the corresponding CentCom stamp states, tgstation contributors.
+    English lettering and fleet-blue ink added for BandaStation. Licensed under CC BY-SA 3.0.

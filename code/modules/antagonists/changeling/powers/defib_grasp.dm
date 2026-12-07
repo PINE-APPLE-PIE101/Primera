@@ -29,7 +29,10 @@
 
 /// Executes the defib action, causing the changeling to fully heal and get up.
 /datum/action/changeling/defib_grasp/proc/execute_defib(mob/living/carbon/changeling, mob/living/defibber, obj/item/shockpaddles/defib)
-	remove_arms(changeling, defibber, defib)
+	if(QDELETED(changeling))
+		return
+	if(!QDELETED(defibber))
+		remove_arms(changeling, defibber, defib)
 
 	if(changeling.stat == DEAD)
 		changeling.revive(heal_flags)
@@ -43,14 +46,17 @@
 	playsound(changeling, 'sound/effects/magic/demon_consume.ogg', 50, TRUE)
 
 	// Mimics some real defib stuff (wish this was more generalized)
-	playsound(defib, SFX_BODYFALL, 50, TRUE)
-	playsound(defib, 'sound/machines/defib/defib_zap.ogg', 75, TRUE, -1)
-	playsound(defib, 'sound/machines/defib/defib_success.ogg', 50, FALSE) // I guess
-	defib.shock_pulling(30, changeling)
+	var/atom/sound_source = QDELETED(defib) ? changeling : defib
+	playsound(sound_source, SFX_BODYFALL, 50, TRUE)
+	playsound(sound_source, 'sound/machines/defib/defib_zap.ogg', 75, TRUE, -1)
+	playsound(sound_source, 'sound/machines/defib/defib_success.ogg', 50, FALSE)
+	if(!QDELETED(defib))
+		defib.shock_pulling(30, changeling)
 
 /// Removes the arms of the defibber if they're a carbon, and stuns them for a bit.
 /// If they're a cyborg, they'll just get stunned instead.
 /datum/action/changeling/defib_grasp/proc/remove_arms(mob/living/carbon/changeling, mob/living/defibber, obj/item/shockpaddles/defib)
+	var/defib_name = QDELETED(defib) ? "разряда" : defib.declent_ru(GENITIVE)
 
 	if(iscyborg(defibber))
 		if(defibber.flash_act(affect_silicon = TRUE))
@@ -76,12 +82,13 @@
 				defibber.adjust_eye_blur(10 SECONDS)
 				defibber.emote("scream")
 
+				var/grab_message = QDELETED(defib) ? "" : "выхватывает [defib.declent_ru(ACCUSATIVE)] из рук [defibber.declent_ru(GENITIVE)] и "
 				changeling.visible_message(
-					span_bolddanger("[capitalize(changeling.declent_ru(NOMINATIVE))] внезапно просыпается, выхватывает [defib.declent_ru(ACCUSATIVE)] из рук [defibber.declent_ru(GENITIVE)] при этом отрывая [removed_arms >= 2 ? "их руки" : "одну из рук"][defibber.p_their()]!"),
+					span_bolddanger("[capitalize(changeling.declent_ru(NOMINATIVE))] внезапно просыпается, [grab_message]отрывает [removed_arms >= 2 ? "их руки" : "одну из рук"][defibber.p_their()]!"),
 					vision_distance = COMBAT_MESSAGE_RANGE,
 					ignored_mobs = list(changeling, defibber),
 				)
-				to_chat(changeling, span_changeling("Сила [defib.declent_ru(GENITIVE)] проходит через нас, оживляя нас из стазиса! \
+				to_chat(changeling, span_changeling("Сила [defib_name] проходит через нас, оживляя нас из стазиса! \
 					С этой вновь обретенной энергией мы отрываем [removed_arms >= 2 ? "руки " : "одну из рук "][defibber.declent_ru(GENITIVE)]!"))
 				to_chat(defibber, span_userdanger("[capitalize(changeling.declent_ru(NOMINATIVE))] внезапно просыпается, отрывая [removed_arms >= 2 ? "ваши руки" : "одну из ваших рук"]!"))
 				return // no default message if we got an arm
@@ -91,4 +98,4 @@
 		vision_distance = COMBAT_MESSAGE_RANGE,
 		ignored_mobs = changeling,
 	)
-	to_chat(changeling, span_changeling("Сила [defib.declent_ru(GENITIVE)] проходит через нас, оживляя нас из стазиса!"))
+	to_chat(changeling, span_changeling("Сила [defib_name] проходит через нас, оживляя нас из стазиса!"))

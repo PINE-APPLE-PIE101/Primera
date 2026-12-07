@@ -690,6 +690,11 @@
  */
 /atom/movable/proc/abstract_move(atom/new_loc)
 	RESOLVE_INTERRUPTED_MOVEMENT // This should NEVER happen, but, just in case...
+	complete_abstract_move(new_loc)
+
+/// Commit the location before notifying observers. Shuttle recovery can finish this step for cargo whose custom move threw.
+/atom/movable/proc/complete_abstract_move(atom/new_loc)
+	SHOULD_NOT_OVERRIDE(TRUE)
 	var/atom/old_loc = loc
 	var/direction = get_dir(old_loc, new_loc)
 	loc = new_loc
@@ -1366,7 +1371,7 @@
 /// Accepts the direction to move, if the push should be instant, and an optional parameter to fine tune the start delay
 /// Drift force determines how much acceleration should be applied. Controlled cap, if set, will ensure that if the object was moving slower than the cap before, it cannot accelerate past the cap from this move.
 /atom/movable/proc/newtonian_move(inertia_angle, instant = FALSE, start_delay = 0, drift_force = 1 NEWTONS, controlled_cap = null, force_loop = TRUE)
-	if(!isturf(loc) || Process_Spacemove(angle2dir(inertia_angle), continuous_move = TRUE))
+	if(QDELETED(src) || !isturf(loc) || Process_Spacemove(angle2dir(inertia_angle), continuous_move = TRUE))
 		return FALSE
 
 	if (drift_handler?.newtonian_impulse(inertia_angle, start_delay, drift_force, controlled_cap, force_loop))

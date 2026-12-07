@@ -42,9 +42,12 @@
 	update_appearance()
 
 	if(SSlibrary.initialized)
-		INVOKE_ASYNC(src, PROC_REF(load_shelf))
-	else
-		SSlibrary.shelves_to_load += src
+		return INITIALIZE_HINT_LATELOAD
+	SSlibrary.shelves_to_load += src
+
+/obj/structure/bookcase/LateInitialize()
+	// Mapped books initialize alongside the shelf on dynamically loaded levels.
+	INVOKE_ASYNC(src, PROC_REF(load_shelf))
 
 ///proc for doing things after a bookcase is randomly populated
 /obj/structure/bookcase/proc/after_random_load()

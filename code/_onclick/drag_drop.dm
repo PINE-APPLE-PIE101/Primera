@@ -10,6 +10,8 @@
 
 	if(!usr || !over)
 		return
+	if(mouse_event_side_button_key(params))
+		return
 
 	var/client/usrclient = GET_CLIENT(usr)
 	var/proximity_check = usrclient.check_drag_proximity(src, over, src_location, over_location, src_control, over_control, params)
@@ -122,6 +124,10 @@
 	return TRUE
 
 /client/MouseDown(datum/object, location, control, params)
+	var/side_key = mouse_event_side_button_key(params)
+	if(side_key)
+		mouse_side_button_down(side_key, params)
+		return
 	if(QDELETED(object)) //Yep, you can click on qdeleted things before they have time to nullspace. Fun.
 		return
 	SEND_SIGNAL(src, COMSIG_CLIENT_MOUSEDOWN, object, location, control, params)
@@ -136,6 +142,10 @@
 			sleep(delay)
 
 /client/MouseUp(object, location, control, params)
+	var/side_key = mouse_event_side_button_key(params)
+	if(side_key)
+		keyUp(side_key, 0, 0, 0, 0)
+		return
 	if(SEND_SIGNAL(src, COMSIG_CLIENT_MOUSEUP, object, location, control, params) & COMPONENT_CLIENT_MOUSEUP_INTERCEPT)
 		click_intercept_time = world.time
 	if(mouse_up_icon)
@@ -163,6 +173,8 @@
 	return TRUE
 
 /client/MouseDrag(src_object,atom/over_object,src_location,over_location,src_control,over_control,params)
+	if(mouse_event_side_button_key(params))
+		return
 	var/list/modifiers = params2list(params)
 	if (LAZYACCESS(modifiers, MIDDLE_CLICK))
 		if (src_object && src_location != over_location)
@@ -186,6 +198,8 @@
 /client/MouseDrop(atom/src_object, atom/over_object, atom/src_location, atom/over_location, src_control, over_control, params)
 	SHOULD_NOT_OVERRIDE(TRUE)
 
+	if(mouse_event_side_button_key(params))
+		return
 	if (IS_WEAKREF_OF(src_object, middle_drag_atom_ref))
 		middragtime = 0
 		middle_drag_atom_ref = null

@@ -405,10 +405,13 @@
  * * obj/machinery/atmospherics/reference - the machinery we are removing from the node connection
  */
 /obj/machinery/atmospherics/proc/disconnect(obj/machinery/atmospherics/reference)
+	var/index = nodes?.Find(reference)
+	if(!index)
+		return
 	if(istype(reference, /obj/machinery/atmospherics/pipe))
 		var/obj/machinery/atmospherics/pipe/P = reference
 		P.destroy_network()
-	nodes[nodes.Find(reference)] = null
+	nodes[index] = null
 	update_appearance()
 
 /obj/machinery/atmospherics/item_interaction(mob/living/user, obj/item/tool, list/modifiers)

@@ -1,0 +1,504 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/machinery/ship_engine/thruster/directional/west,
+/obj/machinery/atmospherics/components/tank/air/layer4{
+	dir = 1
+	},
+/turf/open/floor/iron/smooth_large,
+/area/shuttle/overmap_ship/cargo_s)
+"ab" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/turf_decal/stripes/line,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"ac" = (
+/turf/template_noop,
+/area/template_noop)
+"ad" = (
+/turf/closed/wall/mineral/titanium,
+/area/shuttle/overmap_ship/cargo_s)
+"ae" = (
+/obj/effect/turf_decal/box/white,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"af" = (
+/obj/structure/cable,
+/turf/closed/wall/mineral/titanium,
+/area/shuttle/overmap_ship/cargo_s)
+"ag" = (
+/turf/closed/wall/mineral/titanium,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"ai" = (
+/obj/structure/cable,
+/obj/machinery/power/port_gen/pacman/ship{
+	active = 1;
+	anchored = 1;
+	sheets = 40
+	},
+/obj/machinery/light/directional/south,
+/turf/open/floor/iron/smooth_large,
+/area/shuttle/overmap_ship/cargo_s)
+"aj" = (
+/obj/structure/cable,
+/obj/machinery/airalarm/directional/south,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"al" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/cargo_s)
+"am" = (
+/obj/machinery/holopad/ship,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"an" = (
+/obj/structure/chair/comfy/shuttle{
+	dir = 1
+	},
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"aq" = (
+/obj/effect/spawner/structure/window/reinforced/shuttle,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"ar" = (
+/obj/machinery/atmospherics/components/tank/air/layer2{
+	dir = 1;
+	name = "waste gas tank";
+	starting_pressure_percent = 0
+	},
+/turf/open/floor/iron/smooth_large,
+/area/shuttle/overmap_ship/cargo_s)
+"as" = (
+/obj/machinery/door/airlock/external{
+	air_tight = 1;
+	closeOtherId = "overmap_cargo_s_eva";
+	name = "Наружный шлюз"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/supply/general,
+/obj/effect/mapping_helpers/airlock/cyclelink_helper{
+	dir = 1
+	},
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"au" = (
+/obj/machinery/atmospherics/components/binary/pump/on/layer4{
+	dir = 1;
+	target_pressure = 506.625
+	},
+/obj/effect/turf_decal/stripes/line,
+/obj/machinery/airalarm/directional/west,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"av" = (
+/obj/effect/turf_decal/box/white,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"aw" = (
+/obj/item/storage/medkit/regular{
+	pixel_x = 3;
+	pixel_y = 4
+	},
+/obj/item/stack/sheet/mineral/plasma/five,
+/obj/item/stack/sheet/mineral/plasma/five,
+/obj/item/stack/cable_coil,
+/obj/item/storage/toolbox/mechanical,
+/obj/item/stack/sheet/iron/ten,
+/obj/item/clothing/mask/breath,
+/obj/item/clothing/mask/breath,
+/obj/item/tank/internals/emergency_oxygen,
+/obj/item/tank/internals/emergency_oxygen,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 4
+	},
+/obj/structure/closet/wall/cargo/directional/west,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"ax" = (
+/obj/effect/turf_decal/box/white,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"ay" = (
+/obj/effect/turf_decal/box/white,
+/obj/machinery/light/directional/east,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"az" = (
+/obj/docking_port/mobile/overmap_ship{
+	area_type = /area/shuttle/overmap_ship/cargo_s;
+	name = "Челнок";
+	spawn_sector_x = 1000;
+	ship_class = "small";
+	shuttle_id = "overmap_cargo_s";
+	initial_docking_site_id = "cyberiad_cargo_s_dock_2"
+	},
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 4
+	},
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/cargo_s)
+"aA" = (
+/obj/structure/cable,
+/obj/machinery/light/directional/south,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"aB" = (
+/obj/machinery/ship_engine/thruster/directional/west,
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"aC" = (
+/obj/machinery/ship_engine/thruster/directional/north,
+/obj/machinery/telecomms/allinone/ship,
+/turf/open/floor/iron/dark/textured_large,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"aD" = (
+/obj/effect/turf_decal/box/white,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"aF" = (
+/obj/machinery/computer/overmap_bluespace,
+/turf/open/floor/iron/dark/textured_large,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"aG" = (
+/obj/machinery/computer/overmap_navigation,
+/turf/open/floor/iron/dark/textured_large,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"aH" = (
+/obj/machinery/computer/overmap_transponder{
+	circuit = /obj/item/circuitboard/computer/overmap_transponder/nt/cargo_s
+	},
+/turf/open/floor/iron/dark/textured_large,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"aJ" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/stripes/line,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"aK" = (
+/obj/machinery/ship_engine/thruster/directional/north,
+/obj/machinery/computer/overmap_planet_survey,
+/turf/open/floor/iron/dark/textured_large,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"aL" = (
+/obj/effect/turf_decal/box/white,
+/obj/effect/spawner/random/trash/mess,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"aM" = (
+/obj/machinery/door/airlock/shuttle/glass{
+	dir = 1;
+	air_tight = 1;
+	name = "Рубка"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/supply/general,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"aN" = (
+/obj/machinery/door/airlock/external{
+	air_tight = 1;
+	closeOtherId = "overmap_cargo_s_eva";
+	name = "Внутренний шлюз"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/supply/general,
+/obj/effect/mapping_helpers/airlock/cyclelink_helper,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"aO" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/sign/warning/vacuum/directional/south,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/cargo_s)
+"aP" = (
+/obj/structure/extinguisher_cabinet/directional/east,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/cargo_s)
+"aQ" = (
+/obj/machinery/door/airlock/overmap_docking/ship{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/box,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/cargo_s)
+"aR" = (
+/obj/structure/cable,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/cargo_s)
+"aS" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/cargo_s)
+"aT" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/cargo_s)
+"aU" = (
+/obj/effect/turf_decal/box/white,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"aV" = (
+/obj/structure/sign/warning/docking,
+/turf/closed/wall/mineral/titanium,
+/area/shuttle/overmap_ship/cargo_s)
+"aW" = (
+/obj/effect/turf_decal/box/white,
+/obj/machinery/light/directional/west,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"aX" = (
+/obj/effect/turf_decal/box/white,
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/structure/cable,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"aZ" = (
+/obj/machinery/ship_engine/thruster/directional/east,
+/obj/machinery/atmospherics/components/unary/airlock_pump/unbolt_only{
+	dir = 1
+	},
+/obj/effect/turf_decal/stripes/box,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/cargo_s)
+"bd" = (
+/obj/machinery/ship_engine/thruster/directional/east,
+/obj/structure/chair/comfy/shuttle{
+	dir = 1
+	},
+/obj/machinery/power/apc/auto_name/directional/east{
+	req_access = list("cargo");
+	start_charge = 100
+	},
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"eh" = (
+/obj/structure/cable,
+/obj/machinery/overmap_bluespace_drive{
+	charges = 2
+	},
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"rY" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/cargo_s/bridge)
+"yI" = (
+/turf/closed/wall/mineral/titanium/nodiagonal,
+/area/shuttle/overmap_ship/cargo_s)
+"Jy" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/cargo_s)
+"RX" = (
+/obj/machinery/power/shuttle_engine/propulsion,
+/turf/open/floor/plating/airless,
+/area/shuttle/overmap_ship/cargo_s/exterior)
+"XV" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/cargo_s)
+
+(1,1,1) = {"
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+"}
+(2,1,1) = {"
+ac
+ag
+ag
+ag
+ag
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ac
+ac
+"}
+(3,1,1) = {"
+ac
+ag
+aC
+aB
+aw
+ad
+aX
+aW
+aU
+ax
+aL
+av
+au
+aa
+ad
+ac
+ac
+"}
+(4,1,1) = {"
+ac
+aq
+aF
+am
+rY
+aM
+al
+aR
+aR
+aR
+aR
+Jy
+aJ
+ai
+ad
+RX
+ac
+"}
+(5,1,1) = {"
+ac
+aq
+aG
+an
+aA
+af
+aD
+ax
+ax
+az
+ax
+ae
+ab
+ar
+ad
+RX
+ac
+"}
+(6,1,1) = {"
+ac
+aq
+aH
+an
+aj
+ad
+XV
+aS
+aS
+aS
+XV
+aO
+yI
+ad
+ad
+RX
+ac
+"}
+(7,1,1) = {"
+ac
+ag
+aK
+bd
+eh
+ad
+aL
+ax
+aU
+aT
+ay
+aP
+aN
+aZ
+as
+ac
+ac
+"}
+(8,1,1) = {"
+ac
+ag
+ag
+ag
+ag
+ad
+ad
+ad
+aV
+aQ
+ad
+ad
+ad
+ad
+ad
+ac
+ac
+"}
+(9,1,1) = {"
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+"}

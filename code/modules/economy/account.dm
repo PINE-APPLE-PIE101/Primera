@@ -161,13 +161,23 @@
  * Arguments:
  * * amount - the quantity of credits that will be written off if the value is negative, or added if it is positive.
  * * reason - the reason for the appearance or loss of money
+ * * operation_type - the category to show in the department ledger
+ * * actor - the officer or operator named in the department ledger
+ * * source - the source of funds, as displayed in the department ledger
+ * * recipient - the recipient, as displayed in the department ledger
+ * * id - the shared operation identifier in the department ledger
  */
-/datum/bank_account/proc/adjust_money(amount, reason)
+/datum/bank_account/proc/adjust_money(amount, reason, operation_type, actor, source, recipient, id)
 	if((amount < 0 && has_money(-amount)) || amount > 0)
 		var/debt_collected = 0
 		if(account_debt > 0 && amount > 0)
 			debt_collected = min(ceil(amount*DEBT_COLLECTION_COEFF), account_debt)
 		account_balance += amount - debt_collected
+		var/datum/bank_account/department/department = astype(src)
+		if(department)
+			var/list/entry = department.command_tablet_record(amount - debt_collected, reason, operation_type, actor, source, recipient, id)
+			if(debt_collected)
+				entry["posted_amount"] = amount
 		if(reason)
 			add_log_to_history(amount, reason)
 		if(debt_collected)
@@ -194,26 +204,33 @@
  * * datum/bank_account/from - The bank account that is sending the credits to this bank_account datum.
  * * amount - the quantity of credits that are being moved between bank_account datums.
  * * transfer_reason - override for adjust_money reason. Use if no default reason(Transfer to/from Name Surname).
+ * * operation_type - the category to show in the department ledger
+ * * actor - the officer named in the department ledger
+ * * id - the shared operation identifier in the department ledger
  */
-/datum/bank_account/proc/transfer_money(datum/bank_account/from, amount, transfer_reason)
-	if(from.has_money(amount))
-		var/reason_to = "Перевод: От [from.account_holder]"
-		var/reason_from = "Перевод: [account_holder]"
-
-		if(IS_DEPARTMENTAL_ACCOUNT(from))
-			reason_to = "Нанотрейзен: Зарплата"
-			reason_from = ""
-
-		if(transfer_reason)
-			reason_to = IS_DEPARTMENTAL_ACCOUNT(src) ? "" : transfer_reason
-			reason_from = transfer_reason
-
-		adjust_money(amount, reason_to)
-		from.adjust_money(-amount, reason_from)
-		SSblackbox.record_feedback("amount", "credits_transferred", amount)
-		log_econ("[amount][MONEY_NAME] were transferred from [from.account_holder]'s account to [src.account_holder]")
+/datum/bank_account/proc/transfer_money(datum/bank_account/from, amount, transfer_reason, operation_type, actor, id)
+	if(QDELETED(from) || !IS_FINITE(amount) || amount < 0 || !from.has_money(amount))
+		return FALSE
+	if(!amount)
 		return TRUE
-	return FALSE
+	var/reason_to = "Перевод: От [from.account_holder]"
+	var/reason_from = "Перевод: [account_holder]"
+	if(IS_DEPARTMENTAL_ACCOUNT(from) && !transfer_reason)
+		reason_to = "Нанотрейзен: Зарплата"
+		reason_from = "Зарплата: [account_holder]"
+		operation_type ||= "salary"
+	if(transfer_reason)
+		reason_to = transfer_reason
+		reason_from = transfer_reason
+		if(id && operation_type && !IS_DEPARTMENTAL_ACCOUNT(src))
+			reason_to = "[operation_type] №[id]. Отправитель — [from.account_holder]. [transfer_reason]"
+	operation_type ||= "transfer"
+	if(!from.adjust_money(-amount, reason_from, operation_type, actor, from.account_holder, account_holder, id))
+		return FALSE
+	adjust_money(amount, reason_to, operation_type, actor, from.account_holder, account_holder, id)
+	SSblackbox.record_feedback("amount", "credits_transferred", amount)
+	log_econ("[amount][MONEY_NAME] were transferred from [from.account_holder]'s account to [src.account_holder]")
+	return TRUE
 
 /**
  * This proc handles passive income gain for players, using their job's paycheck value.
@@ -236,10 +253,14 @@
 	if(amount_of_paychecks <= 0)
 		return FALSE
 
-	var/money_to_transfer = round(account_job.paycheck * payday_modifier * amount_of_paychecks)
-	if(amount_of_paychecks == 1)
-		money_to_transfer = clamp(money_to_transfer, 0, PAYCHECK_CREW) //We want to limit single, passive paychecks to regular crew income.
-	if(free)
+	var/money_to_transfer
+	if(account_job.externally_funded_paycheck)
+		money_to_transfer = account_job.paycheck * amount_of_paychecks
+	else
+		money_to_transfer = round(account_job.paycheck * payday_modifier * amount_of_paychecks)
+		if(amount_of_paychecks == 1)
+			money_to_transfer = clamp(money_to_transfer, 0, PAYCHECK_CREW)
+	if(free || account_job.externally_funded_paycheck)
 		adjust_money(money_to_transfer, "Нанотрейзен: Оплата смены")
 		SSblackbox.record_feedback("amount", "free_income", money_to_transfer)
 		SSeconomy.station_target += money_to_transfer
@@ -339,15 +360,71 @@
 	account_holder = "Guild Credit Agency"
 	var/department_id = "REPLACE_ME"
 	add_to_accounts = FALSE
+	/// Credits held for approved department purchases, included in the balance but unavailable to other debits.
+	var/command_tablet_reserved = 0
+	/// Uncapped ledger of this round's department operations.
+	var/list/command_tablet_history = list()
 
 /datum/bank_account/department/New(dep_id, budget, player_account = FALSE)
 	department_id = dep_id
 	account_balance = budget
 	account_holder = SSeconomy.department_accounts[dep_id]
 	SSeconomy.departmental_accounts += src
+	command_tablet_record(budget, "Стартовое начисление", "opening", source = "Нанотрейзен", recipient = account_holder)
 
-/datum/bank_account/department/adjust_money(amount, reason)
+/datum/bank_account/department/has_money(amount)
+	return account_balance - command_tablet_reserved >= amount
+
+/// Hold credits without altering the balance.
+/datum/bank_account/department/proc/command_tablet_reserve(amount)
+	if(!IS_FINITE(amount) || amount <= 0 || amount != round(amount) || !has_money(amount))
+		return FALSE
+	command_tablet_reserved += amount
+	return TRUE
+
+/// Make unused reserved credits available again.
+/datum/bank_account/department/proc/command_tablet_release(amount)
+	if(!IS_FINITE(amount) || amount <= 0 || amount != round(amount) || amount > command_tablet_reserved)
+		return FALSE
+	command_tablet_reserved -= amount
+	return TRUE
+
+/// Settle a purchase using its reserved credits instead of the available balance.
+/datum/bank_account/department/proc/command_tablet_charge_reserved(amount, reason)
+	if(account_balance < amount || !command_tablet_release(amount))
+		return FALSE
+	if(adjust_money(-amount, reason, "purchase", source = account_holder))
+		return TRUE
+	command_tablet_reserved += amount
+	return FALSE
+
+/// Append an operation to this department's round ledger and return the new entry.
+/datum/bank_account/department/proc/command_tablet_record(amount, reason, operation_type, actor, source, recipient, id)
+	var/list/entry = list(
+		"time" = operation_type == "opening" ? "00:00" : round_timestamp("hh:mm"),
+		"type" = operation_type || (amount < 0 ? "expense" : "income"),
+		"amount" = amount,
+		"reason" = reason || (amount < 0 ? "Списание" : "Поступление"),
+		"balance" = account_balance,
+		"account" = department_id,
+		"id" = id,
+		"actor" = actor,
+		"from" = source || (amount < 0 ? account_holder : null),
+		"to" = recipient || (amount > 0 ? account_holder : null),
+	)
+	command_tablet_history += list(entry)
+	return entry
+
+/datum/bank_account/department/vv_edit_var(var_name, var_value)
+	var/old_balance = account_balance
 	. = ..()
+	if(. && var_name == NAMEOF(src, account_balance) && old_balance != account_balance)
+		command_tablet_record(account_balance - old_balance, "Изменение баланса администратором", "admin")
+
+/datum/bank_account/department/adjust_money(amount, reason, operation_type, actor, source, recipient, id)
+	. = ..()
+	if(!.)
+		return
 
 	SSblackbox.record_feedback("amount", "[department_id]_balance", account_balance, world.time) //Provides the cargo balance alongside a timestamp for comparison afterwards.
 	if(department_id != ACCOUNT_CAR)

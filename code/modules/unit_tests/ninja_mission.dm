@@ -1,76 +1,35 @@
-/// Loading the role mid-round must produce a docked, controllable ship, with a way back.
-/datum/unit_test/ninja_dojo_and_ombra/Run()
-	var/turf/spawn_point = get_ninja_spawn()
-	TEST_ASSERT(istype(get_area(spawn_point), /area/centcom/ninja_dojo), "No operative spawn in the dojo")
-	var/obj/docking_port/stationary/home_port = SSshuttle.getDock("ombra_home")
-	TEST_ASSERT_NOTNULL(home_port, "The dojo is missing its berth")
-	var/deadline = world.time + 30 SECONDS
-	UNTIL(istype(home_port.get_docked(), /obj/docking_port/mobile/ninja) || world.time >= deadline)
-	var/obj/docking_port/mobile/ninja/ship = SSshuttle.getShuttle("ombra")
-	TEST_ASSERT_NOTNULL(ship, "Loading the dojo did not load Ombra")
-	TEST_ASSERT_EQUAL(home_port.get_docked(), ship, "Ombra did not arrive at the dojo")
-	var/obj/machinery/computer/camera_advanced/shuttle_docker/ninja/nav = locate() in SSmachines.get_machines_by_type(/obj/machinery/computer/camera_advanced/shuttle_docker/ninja)
-	var/obj/machinery/computer/shuttle/ninja/control = locate() in SSmachines.get_machines_by_type(/obj/machinery/computer/shuttle/ninja)
-	TEST_ASSERT_NOTNULL(nav, "Missing navigation computer on Ombra")
-	TEST_ASSERT_NOTNULL(control, "Missing flight console on Ombra")
-	var/mob/living/carbon/human/pilot = allocate(/mob/living/carbon/human/consistent, get_turf(control))
-	var/obj/docking_port/stationary/ninja/away/approach = locate() in SSshuttle.stationary_docking_ports
-	TEST_ASSERT_NOTNULL(approach, "No southwest approach was registered")
-	TEST_ASSERT(approach.shuttle_id in splittext(control.possible_destinations, ";"), "The flight console cannot select the southwest approach")
-	TEST_ASSERT(approach.x < world.maxx / 2 && approach.y < world.maxy / 2 && is_station_level(approach.z), "The approach is not southwest of the station")
-	var/obj/structure/closet/crate/obstruction = allocate(__IMPLIED_TYPE__, get_turf(approach))
-	TEST_ASSERT(ship.canDock(approach) != SHUTTLE_CAN_DOCK, "Ombra would land on a crate at its approach")
-	qdel(obstruction)
-	TEST_ASSERT_EQUAL(SSshuttle.moveShuttle("ombra", approach.shuttle_id, FALSE), DOCKING_SUCCESS, "Ombra could not reach its southwest approach")
-	TEST_ASSERT_EQUAL(ship.get_docked(), approach, "Ombra did not reach the fixed berth")
-	TEST_ASSERT_EQUAL(pilot.z, approach.z, "The pilot did not arrive aboard the ship")
-	TEST_ASSERT_EQUAL(SSshuttle.moveShuttle("ombra", home_port.shuttle_id, FALSE), DOCKING_SUCCESS, "Ombra could not return from its fixed approach")
-	TEST_ASSERT(nav.CreateEye(), "Navigation computer could not resolve the hull")
-	nav.current_user = pilot
-	// Use a patch of open space, well outside the station and its docking ports.
-	// Ice Box has snow instead of open space; the round trip above exercises its mapped clearing.
-	if(SSmapping.is_planetary())
-		nav.current_user = null
-		QDEL_NULL(nav.eyeobj)
+/// Dynamic creates the body at a safe landing before it transfers a volunteer's mind.
+/datum/unit_test/ninja_phase_deployment/Run()
+	var/datum/dynamic_ruleset/midround/from_ghosts/space_ninja/ruleset = allocate(__IMPLIED_TYPE__)
+	var/mob/living/carbon/human/operative = ruleset.create_ruleset_body()
+	// Minimal Runtime Station contains only vacuum. A volunteer should keep their ghost.
+	if(!operative && SSmapping.current_map.map_name == "Minimal Runtime Station")
+		TEST_ASSERT(!ruleset.can_be_selected(), "Dynamic offered the ninja role without a safe arrival point.")
 		return
-	var/placed = FALSE
-	for(var/station_z in SSmapping.levels_by_trait(ZTRAIT_STATION))
-		for(var/approach_x in list(35, world.maxx - 35))
-			for(var/approach_y in list(35, world.maxy - 35))
-				var/list/footprint = ship.return_ordered_turfs(approach_x, approach_y, station_z, ship.dir)
-				var/clear = TRUE
-				for(var/turf/tile as anything in footprint)
-					if(!isspaceturf(tile) || (locate(/obj/structure) in tile) || (locate(/mob/living) in tile) || (locate(/obj/machinery) in tile))
-						clear = FALSE
-						break
-				if(!clear)
-					continue
-				nav.eyeobj.forceMove(locate(approach_x + nav.x_offset, approach_y + nav.y_offset, station_z))
-				if(nav.placeLandingSpot())
-					placed = TRUE
-					break
-			if(placed)
-				break
-		if(placed)
-			break
-	nav.current_user = null
-	QDEL_NULL(nav.eyeobj)
-	TEST_ASSERT(placed, "Ombra could not designate a clear landing zone at the station")
-	var/result = SSshuttle.moveShuttle("ombra", nav.my_port.shuttle_id, FALSE)
-	var/arrived = ship.get_docked() == nav.my_port && SSshuttle.get_containing_shuttle(control) == ship && is_station_level(pilot.z)
-	var/returned = SSshuttle.moveShuttle("ombra", home_port.shuttle_id, FALSE)
-	if(ship.get_docked() != nav.my_port)
-		qdel(nav.my_port, force = TRUE)
-		nav.my_port = null
-	TEST_ASSERT_EQUAL(result, DOCKING_SUCCESS, "Ombra failed its first departure")
-	TEST_ASSERT(arrived, "The hull, pilot and console did not arrive together")
-	TEST_ASSERT_EQUAL(returned, DOCKING_SUCCESS, "Ombra could not return to its berth")
-	TEST_ASSERT_EQUAL(ship.get_docked(), home_port, "Ombra returned to the wrong berth")
+	TEST_ASSERT_NOTNULL(operative, "Dynamic could not deploy a ninja on this station.")
+	allocated += operative
+	var/turf/landing = get_turf(operative)
+	TEST_ASSERT(landing && is_station_level(landing.z) && istype(get_area(landing), /area/station), "The ninja was created outside the station.")
+	TEST_ASSERT(locate(/obj/effect/temp_visual/dir_setting/ninja/phase) in landing, "The operative arrived without the phase-in effect.")
+	// Ignore the arriving ninja's own density, then check every other occupant.
+	TEST_ASSERT(is_safe_turf(landing, extended_safety_checks = TRUE, dense_atoms = TRUE, no_teleport = TRUE), "The ninja arrived on an unsafe floor.")
+	for(var/atom/movable/obstacle in landing)
+		TEST_ASSERT(obstacle == operative || !obstacle.density, "The ninja arrived inside [obstacle].")
+	operative.mind_initialize()
+	ruleset.selected_minds += operative.mind
+	ruleset.execute()
+	var/deadline = world.time + 30 SECONDS
+	UNTIL(operative.back || world.time >= deadline)
+	TEST_ASSERT(IS_SPACE_NINJA(operative), "Dynamic did not assign the ninja role.")
+	TEST_ASSERT(istype(operative.back, /obj/item/mod/control/pre_equipped/ninja), "The deployed operative did not receive their suit.")
+	TEST_ASSERT_EQUAL(get_turf(operative), landing, "Assigning the role moved the operative away from the station landing.")
 
 /// Only contracted scans and unique vampire donors advance the operative's objectives.
 /datum/unit_test/ninja_mission_scanners/Run()
-	var/mob/living/carbon/human/operator = spawn_space_ninja()
-	var/datum/antagonist/ninja/operative = IS_SPACE_NINJA(operator)
+	var/mob/living/carbon/human/operator = allocate(/mob/living/carbon/human/consistent)
+	operator.mind_initialize()
+	var/datum/antagonist/ninja/operative = allocate(/datum/antagonist/ninja)
+	operative.give_objectives = FALSE
 	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human/consistent)
 	patient.mind_initialize()
 	patient.mind.set_assigned_role(SSjob.get_job_type(/datum/job/chemist))
@@ -85,15 +44,37 @@
 	scan.set_scan_quota(9)
 	TEST_ASSERT(scan.target_amount == 3 && findtext(scan.explanation_text, "3 отчёта"), "A small crew did not receive the three-report minimum in its briefing.")
 	operative.objectives += scan
-	var/obj/machinery/ninja_mind_scanner/scanner = allocate(/obj/machinery/ninja_mind_scanner)
+	var/datum/objective/ninja_blood/blood_contract = allocate(/datum/objective/ninja_blood)
+	blood_contract.owner = operator.mind
+	blood_contract.target_amount = 2
+	operative.objectives += blood_contract
+	operator.mind.add_antag_datum(operative)
+	var/deadline = world.time + 30 SECONDS
+	UNTIL((locate(/obj/item/ninja_scanner_kit/blood) in operator.get_held_items()) || world.time >= deadline)
+	var/obj/machinery/ninja_mind_scanner/scanner = unpack_scanner(operator, /obj/item/ninja_scanner_kit/memory, EAST)
+	TEST_ASSERT(istype(scanner), "The operative could not deploy a memory scanner from their issued kit.")
+	var/obj/machinery/ninja_blood_scanner/analyser = unpack_scanner(operator, /obj/item/ninja_scanner_kit/blood, NORTH)
+	TEST_ASSERT(istype(analyser), "The operative could not deploy a blood analyser from their issued kit.")
+	var/obj/item/storage/box/syringes/supplies = (locate(/obj/item/storage/box/syringes) in operator.get_held_items()) || (locate(/obj/item/storage/box/syringes) in get_turf(operator))
+	TEST_ASSERT_NOTNULL(supplies, "The field lab arrived without its box of sampling syringes.")
+	var/empty_syringes = 0
+	for(var/obj/item/reagent_containers/syringe/vial in supplies)
+		if(!vial.reagents.total_volume)
+			empty_syringes++
+	TEST_ASSERT(empty_syringes >= 3, "The issued sampling box cannot hold a full three-donor batch.")
 	// Minimal Runtime Station is entirely space. Provide a breathable landing for this test.
 	var/turf/open/floor/test_landing
 	var/original_type
-	if(!length(GLOB.generic_maintenance_landmarks) && !get_safe_random_station_turf_equal_weight())
+	var/area/original_area
+	if(SSmapping.current_map.map_name == "Minimal Runtime Station")
 		var/turf/site = locate(35, 35, SSmapping.levels_by_trait(ZTRAIT_STATION)[1])
 		if(isspaceturf(site))
 			original_type = site.type
-			test_landing = site.ChangeTurf(/turf/open/floor/iron)
+			original_area = get_area(site)
+			var/area/station/maintenance/maintenance = new
+			allocated += maintenance
+			test_landing = site.ChangeTurf(/turf/open/floor/iron, flags = CHANGETURF_NO_AREA_CHANGE)
+			test_landing.change_area(original_area, maintenance)
 			test_landing.copy_air(SSair.parse_gas_string(OPENTURF_DEFAULT_ATMOS, /datum/gas_mixture/turf))
 			GLOB.generic_maintenance_landmarks += test_landing
 	var/old_usr = usr
@@ -115,15 +96,11 @@
 	if(test_landing)
 		patient.forceMove(run_loc_floor_bottom_left)
 		GLOB.generic_maintenance_landmarks -= test_landing
+		test_landing.change_area(get_area(test_landing), original_area)
 		test_landing.ChangeTurf(original_type)
 	TEST_ASSERT(scan.check_completion(), "A live informant was not credited after the scan")
 	TEST_ASSERT(returned, "The scanned informant was not returned to the station")
 
-	var/datum/objective/ninja_blood/blood_contract = allocate(/datum/objective/ninja_blood)
-	blood_contract.owner = operator.mind
-	blood_contract.target_amount = 2
-	operative.objectives += blood_contract
-	var/obj/machinery/ninja_blood_scanner/analyser = allocate(/obj/machinery/ninja_blood_scanner)
 	var/datum/tgui/blood_ui = allocate(/datum/tgui, operator, analyser, "NinjaBloodScan")
 	blood_ui.status = UI_INTERACTIVE
 	var/obj/item/reagent_containers/syringe/sample = load_sample(analyser, operator, patient)
@@ -229,7 +206,24 @@
 	TEST_ASSERT_EQUAL(ninja_role_type, /datum/dynamic_ruleset/roundstart/space_ninja, "The token menu did not offer the roundstart ninja role.")
 	var/datum/job/space_ninja/job = SSjob.get_job_type(/datum/job/space_ninja)
 	var/turf/landing = job.get_roundstart_spawn_point()
-	TEST_ASSERT(istype(get_area(landing), /area/centcom/ninja_dojo), "The roundstart job spawned outside the dojo.")
+	var/turf/open/floor/test_landing
+	var/area/original_area
+	var/original_type
+	if(!landing && SSmapping.current_map.map_name == "Minimal Runtime Station")
+		var/list/candidates = list(lobby)
+		TEST_ASSERT(!ruleset.can_be_selected() && !ruleset.prepare_execution(25, candidates), "Dynamic offered the roundstart role when the station was entirely vacuum.")
+		TEST_ASSERT(ruleset.log_data == "Reason: Ruleset cannot be selected." && (lobby in candidates) && !LAZYACCESS(SSjob.forced_occupations, lobby.mind), "Dynamic consumed a lobby candidate or reserved a job before finding a safe station turf.")
+		var/turf/site = locate(36, 36, SSmapping.levels_by_trait(ZTRAIT_STATION)[1])
+		original_type = site.type
+		original_area = get_area(site)
+		var/area/station/maintenance/maintenance = new
+		allocated += maintenance
+		test_landing = site.ChangeTurf(/turf/open/floor/iron, flags = CHANGETURF_NO_AREA_CHANGE)
+		test_landing.change_area(original_area, maintenance)
+		test_landing.copy_air(SSair.parse_gas_string(OPENTURF_DEFAULT_ATMOS, /datum/gas_mixture/turf))
+		GLOB.generic_maintenance_landmarks += test_landing
+		landing = job.get_roundstart_spawn_point()
+	TEST_ASSERT(is_safe_ninja_spawn(landing), "The roundstart job selected an unsafe tile outside the station or in vacuum.")
 	TEST_ASSERT_NOTNULL(landing, "The ninja job did not supply a roundstart location.")
 	TEST_ASSERT(ruleset.can_be_selected(), "Dynamic did not offer the role with a valid destination.")
 	// A token buyer may opt out of ordinary rolls and still request this role explicitly.
@@ -282,6 +276,22 @@
 	var/correct_location = get_turf(operative) == landing
 	TEST_ASSERT(operative.real_name != original_name && operative.mind.name == operative.real_name, "A ninja without a custom callsign retained their crew name.")
 	TEST_ASSERT_EQUAL(crew_bag.loc, landing, "Joining the clan failed to return the operative's previous equipment to the floor.")
+	if(test_landing)
+		operative.forceMove(run_loc_floor_bottom_left)
+		GLOB.generic_maintenance_landmarks -= test_landing
+		test_landing.change_area(get_area(test_landing), original_area)
+		test_landing.ChangeTurf(original_type)
 	TEST_ASSERT(correct_location, "Role assignment moved the ninja away from their roundstart deployment.")
 	TEST_ASSERT_EQUAL(operative.mind.assigned_role, job, "Role assignment replaced the reserved ninja job.")
 	TEST_ASSERT(istype(operative.w_uniform, /obj/item/clothing/under/syndicate/ninja) && istype(operative.back, /obj/item/mod/control/pre_equipped/ninja) && !operative.wear_id, "The operative is missing clan equipment or is still wearing a crew ID.")
+
+/datum/unit_test/ninja_mission_scanners/proc/unpack_scanner(mob/living/carbon/human/operator, kit_type, direction)
+	var/obj/item/ninja_scanner_kit/kit = locate(kit_type) in operator.get_held_items()
+	if(!kit)
+		return null
+	var/machine_type = kit.scanner_type
+	operator.setDir(direction)
+	kit.attack_self(operator)
+	var/deadline = world.time + 10 SECONDS
+	UNTIL(QDELETED(kit) || world.time >= deadline)
+	return locate(machine_type) in get_step(operator, direction)

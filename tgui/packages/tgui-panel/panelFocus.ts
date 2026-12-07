@@ -7,9 +7,13 @@
  * @license MIT
  */
 
-import { vecLength, vecSubtract } from 'tgui-core/vector';
 import { focusMap } from 'tgui/focus';
+import {
+  mouseButtonToByond,
+  setupMouseButtonPassthrough,
+} from 'tgui/mouseButtons';
 import { canStealFocus, globalEvents } from 'tgui-core/events';
+import { vecLength, vecSubtract } from 'tgui-core/vector';
 
 // Empyrically determined number for the smallest possible
 // text you can select with the mouse.
@@ -19,19 +23,25 @@ function deferredFocusMap(): void {
   setTimeout(focusMap);
 }
 
-export function setupPanelFocusHacks(): void {
+export function setupPanelFocusHacks(): () => void {
   let focusStolen = false;
   let clickStartPos: number[] | null = null;
 
-  window.addEventListener('focusin', (e) => {
+  const handleFocusIn = (e: FocusEvent) => {
     focusStolen = canStealFocus(e.target as HTMLElement);
-  });
+  };
 
-  window.addEventListener('mousedown', (e) => {
+  const handleMouseDown = (e: MouseEvent) => {
+    if (mouseButtonToByond(e.button)) {
+      return;
+    }
     clickStartPos = [e.screenX, e.screenY];
-  });
+  };
 
-  window.addEventListener('mouseup', (e) => {
+  const handleMouseUp = (e: MouseEvent) => {
+    if (mouseButtonToByond(e.button)) {
+      return;
+    }
     if (clickStartPos) {
       const clickEndPos = [e.screenX, e.screenY];
       const dist = vecLength(vecSubtract(clickEndPos, clickStartPos));
@@ -45,12 +55,27 @@ export function setupPanelFocusHacks(): void {
     if (!focusStolen) {
       deferredFocusMap();
     }
-  });
+  };
 
-  globalEvents.on('keydown', (key) => {
+  const handleKeyDown = (key: { isModifierKey: () => boolean }) => {
     if (key.isModifierKey()) {
       return;
     }
     deferredFocusMap();
-  });
+  };
+
+  window.addEventListener('focusin', handleFocusIn);
+  window.addEventListener('mousedown', handleMouseDown);
+  window.addEventListener('mouseup', handleMouseUp);
+  globalEvents.on('keydown', handleKeyDown);
+
+  const cleanupMouseButtons = setupMouseButtonPassthrough();
+
+  return () => {
+    window.removeEventListener('focusin', handleFocusIn);
+    window.removeEventListener('mousedown', handleMouseDown);
+    window.removeEventListener('mouseup', handleMouseUp);
+    globalEvents.off('keydown', handleKeyDown);
+    cleanupMouseButtons();
+  };
 }

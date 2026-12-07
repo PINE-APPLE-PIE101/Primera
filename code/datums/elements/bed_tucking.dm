@@ -23,7 +23,13 @@
 	if(!mapload)
 		return
 	var/turf/our_home = get_turf(target)
-	var/obj/structure/bed/eepy = locate(/obj/structure/bed) in our_home
+	var/obj/structure/bed/eepy
+	var/closest_offset = INFINITY
+	for(var/obj/structure/bed/bed in our_home)
+		var/offset = abs(target.pixel_y - bed.pixel_y)
+		if(offset < closest_offset)
+			eepy = bed
+			closest_offset = offset
 	if(isnull(eepy))
 		return
 	tuck(target, eepy)
@@ -55,11 +61,12 @@
 /datum/element/bed_tuckable/proc/tuck(obj/item/tucked, obj/structure/bed/target_bed)
 	tucked.dir = target_bed.dir & target_bed.left_headrest_dirs ? EAST : WEST
 	tucked.pixel_x = target_bed.dir & target_bed.left_headrest_dirs ? -x_offset : x_offset
-	tucked.pixel_y = y_offset
+	tucked.pixel_y = target_bed.pixel_y + y_offset
+	tucked.layer = max(initial(tucked.layer), target_bed.layer + 0.1)
+	RegisterSignal(tucked, COMSIG_ITEM_PICKUP, PROC_REF(untuck), override = TRUE) // Retucking replaces the previous bed offset.
 	if(starting_angle)
 		rotation_degree = target_bed.dir & target_bed.left_headrest_dirs ? starting_angle + 180 : starting_angle
 		tucked.transform = turn(tucked.transform, rotation_degree)
-		RegisterSignal(tucked, COMSIG_ITEM_PICKUP, PROC_REF(untuck))
 
 /**
  * If we rotate our object, then we need to un-rotate it when it's picked up
@@ -70,4 +77,7 @@
 	SIGNAL_HANDLER
 
 	tucked.transform = turn(tucked.transform, -rotation_degree)
+	tucked.pixel_y = initial(tucked.pixel_y)
+	tucked.pixel_x = initial(tucked.pixel_x)
+	tucked.layer = initial(tucked.layer)
 	UnregisterSignal(tucked, COMSIG_ITEM_PICKUP)

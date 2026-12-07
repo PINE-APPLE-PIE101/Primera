@@ -20,6 +20,16 @@
 		preference.is_valid(100)
 		preference.is_valid(list(1, 2, 3))
 
+/// Separately owned preferences and their mock client must release their cycle on disposal.
+/datum/unit_test/preferences_mock_client_cleanup/Run()
+	var/datum/client_interface/mock_client = allocate(/datum/client_interface)
+	var/datum/preferences/preferences = allocate(/datum/preferences, mock_client)
+	mock_client.prefs = preferences
+	qdel(mock_client)
+	TEST_ASSERT_NULL(mock_client.prefs, "A disposed mock client must release its preferences")
+	TEST_ASSERT_NULL(preferences.parent, "The preferences must release their disposed mock client")
+	TEST_ASSERT(!QDELETED(preferences), "The mock client must leave separately owned preferences for their owner to dispose")
+
 /// Requires all preferences to have a valid, unique savefile_identifier.
 /datum/unit_test/preferences_valid_savefile_key
 

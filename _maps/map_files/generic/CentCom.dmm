@@ -23719,6 +23719,41 @@
 	},
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/planetary_port)
+"aak" = (
+/obj/structure/tanya_material_conduit{
+	dir = 4
+	},
+/obj/machinery/tanya_relay/centcom,
+/turf/open/floor/iron,
+/area/centcom/central_command_areas/ferry)
+"aal" = (
+/obj/structure/tanya_material_conduit{
+	dir = 4
+	},
+/obj/machinery/tanya_fabricator,
+/turf/open/floor/iron,
+/area/centcom/central_command_areas/ferry)
+"aam" = (
+/obj/item/tanya_normandy_camera{
+	pixel_x = 8
+	},
+/obj/structure/table/wood/fancy/royalblack,
+/obj/item/clipboard,
+/obj/item/folder/blue,
+/obj/item/melee/chainofcommand,
+/obj/item/stamp/head/captain,
+/obj/machinery/newscaster{
+	pixel_y = 32
+	},
+/obj/item/stamp/centcom,
+/obj/item/stamp/granted,
+/obj/item/stamp/denied,
+/obj/item/lighter{
+	pixel_x = 12;
+	pixel_y = -3
+	},
+/turf/open/floor/wood,
+/area/centcom/central_command_areas/cabin/soo)
 
 (1,1,1) = {"
 aTJ
@@ -81481,7 +81516,7 @@ gXs
 gXs
 erV
 aDl
-vEA
+aam
 kzR
 prS
 aFH
@@ -83035,7 +83070,7 @@ aaa
 ahU
 amD
 amD
-amD
+aak
 amD
 aUp
 ayF
@@ -83292,7 +83327,7 @@ aIl
 ahU
 aIl
 amD
-amD
+aal
 amD
 axn
 ayF

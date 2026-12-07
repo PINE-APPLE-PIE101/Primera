@@ -1,0 +1,70 @@
+{
+	"version": 1,
+	"map_name": "Cyberiad Overmap",
+	"map_path": "map_files/CyberiadOvermap",
+	"map_file": "CyberiadOvermap.dmm",
+	"fluff_name": "ИСН Кибериада",
+	"welcome_sound_override": "modular_bandastation/aesthetics_sounds/sound/welcome_sounds/welcome_cyberiad.ogg",
+	"main_floor": 2,
+	"give_players_hooks": 1,
+	"shuttles": {
+		"cargo": null,
+		"ferry": "ferry_fancy",
+		"whiteship": "whiteship_delta",
+		"emergency": "emergency_delta"
+	},
+	"traits": [
+		{},
+		{
+			"Baseturf": "/turf/open/openspace"
+		}
+	],
+	"job_changes": {
+		"Captain": {
+			"no_charter": 1
+		},
+		"Cook": {
+			"additional_cqc_areas": [
+				"/area/station/service/bar",
+				"/area/station/commons/lounge",
+				"/area/station/service/kitchen"
+			]
+		},
+		"Nanotrasen Representative": {
+			"spawn_positions": 1
+		},
+		"Blueshield": {
+			"spawn_positions": 1
+		},
+		"Magistrate": {
+			"spawn_positions": 1
+		},
+		"Bridge Assistant": {
+			"standard_role": true,
+			"spawn_positions": 2,
+			"total_positions": 2
+		},
+		"Explorer": {
+			"total_positions": 3,
+			"spawn_positions": 3
+		}
+	},
+	"height_autosetup": true,
+	"overmap": {
+		"station_id": "cyberiad",
+		"nukeops": true,
+		"nukeops_slots": 10,
+		"ships": [
+			{
+				"template": "_maps/map_files/overmap_ships/pocketrocket.dmm"
+			},
+			{
+				"template": "_maps/map_files/overmap_ships/cargo_s.dmm"
+			}
+		]
+	},
+	"space_ruin_levels": 0,
+	"space_empty_levels": 0,
+	"wilderness_levels": 0,
+	"load_all_away_missions": false
+}

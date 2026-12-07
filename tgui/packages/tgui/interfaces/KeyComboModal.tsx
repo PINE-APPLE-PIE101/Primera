@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { useBackend } from 'tgui/backend';
+import {
+  capturedKeybindAtom,
+  store,
+  subscribeCapturedKeybind,
+} from 'tgui/events/store';
+import { focusWindow } from 'tgui/focus';
 import { Window } from 'tgui/layouts';
+import { setupMouseButtonCapture } from 'tgui/mouseButtons';
 import { Box, Button, Section, Stack } from 'tgui-core/components';
+import { globalEvents } from 'tgui-core/events';
 import { isEscape, KEY } from 'tgui-core/keys';
 import type { BooleanLike } from 'tgui-core/react';
 import { InputButtons } from './common/InputButtons';
@@ -15,7 +23,7 @@ type KeyInputData = {
   title: string;
 };
 
-function isStandardKey(event: React.KeyboardEvent<HTMLDivElement>): boolean {
+function isStandardKey(event: KeyboardEvent): boolean {
   return (
     event.key !== KEY.Alt &&
     event.key !== KEY.Control &&
@@ -40,9 +48,7 @@ const KEY_CODE_TO_BYOND: Record<string, string> = {
 
 const DOM_KEY_LOCATION_NUMPAD = 3;
 
-function formatKeyboardEvent(
-  event: React.KeyboardEvent<HTMLDivElement>,
-): string {
+function formatKeyboardEvent(event: KeyboardEvent): string {
   let text = '';
 
   if (event.altKey) {
@@ -74,46 +80,111 @@ export function KeyComboModal(props) {
   const { init_value, large_buttons, message = '', title, timeout } = data;
   const [input, setInput] = useState(init_value);
   const [binding, setBinding] = useState(true);
+  const bindingRef = useRef(binding);
+  bindingRef.current = binding;
+  const inputRef = useRef(input);
+  inputRef.current = input;
+  const initValueRef = useRef(init_value);
+  initValueRef.current = init_value;
   const focusRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    if (binding && focusRef.current) {
-      focusRef.current.focus();
-    }
-  }, [binding]);
-
-  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-    if (!binding) {
-      if (event.key === KEY.Enter) {
-        act('submit', { entry: input });
-      }
-      if (isEscape(event.key)) {
-        act('cancel');
-      }
-      return;
-    }
-
-    event.preventDefault();
-
-    if (isStandardKey(event)) {
-      setValue(formatKeyboardEvent(event));
-      setBinding(false);
-      return;
-    }
-
-    if (isEscape(event.key)) {
-      setValue(init_value);
-      setBinding(false);
-      return;
-    }
-  }
-
   function setValue(value: string) {
-    if (value === input) {
+    if (value === inputRef.current) {
       return;
     }
     setInput(value);
   }
+
+  useEffect(() => {
+    Byond.sendMessage('keybind/capturing', { capturing: binding });
+  }, [binding]);
+
+  useEffect(() => {
+    return () => {
+      Byond.sendMessage('keybind/capturing', { capturing: false });
+    };
+  }, []);
+
+  useEffect(() => {
+    const focusModal = () => {
+      if (bindingRef.current) {
+        focusRef.current?.focus();
+      }
+    };
+    const handleGeometryFinished = () => {
+      if (bindingRef.current) {
+        focusWindow();
+        focusModal();
+      }
+    };
+    globalEvents.on('window-geometry-finished', handleGeometryFinished);
+    globalEvents.on('window-focus', focusModal);
+    return () => {
+      globalEvents.off('window-geometry-finished', handleGeometryFinished);
+      globalEvents.off('window-focus', focusModal);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!binding) {
+      return;
+    }
+    focusRef.current?.focus();
+    const timer = setTimeout(() => {
+      if (bindingRef.current) {
+        focusRef.current?.focus();
+      }
+    }, 1);
+    return () => clearTimeout(timer);
+  }, [binding]);
+
+  const completeCapture = (value: string) => {
+    bindingRef.current = false;
+    setValue(value);
+    setBinding(false);
+  };
+
+  useEffect(() => {
+    const isCapturing = () => bindingRef.current;
+    const cleanupStore = subscribeCapturedKeybind(isCapturing, completeCapture);
+    const cleanupMouse = setupMouseButtonCapture(isCapturing, completeCapture);
+    return () => {
+      cleanupStore();
+      cleanupMouse();
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (!bindingRef.current) {
+        if (event.key === KEY.Enter) {
+          event.preventDefault();
+          act('submit', { entry: inputRef.current });
+        }
+        if (isEscape(event.key)) {
+          event.preventDefault();
+          act('cancel');
+        }
+        return;
+      }
+
+      event.preventDefault();
+
+      if (isStandardKey(event)) {
+        completeCapture(formatKeyboardEvent(event));
+        return;
+      }
+
+      if (isEscape(event.key)) {
+        completeCapture(initValueRef.current);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown, true);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown, true);
+    };
+  }, [act]);
 
   // Dynamically changes the window height based on the message.
   const windowHeight =
@@ -124,7 +195,7 @@ export function KeyComboModal(props) {
   return (
     <Window title={title} width={240} height={windowHeight}>
       {timeout && <Loader value={timeout} />}
-      <Window.Content onKeyDown={handleKeyDown}>
+      <Window.Content>
         <Section fill>
           <div ref={focusRef} tabIndex={-1} />
           <Stack fill vertical>
@@ -137,6 +208,8 @@ export function KeyComboModal(props) {
                 fluid
                 textAlign="center"
                 onClick={() => {
+                  store.set(capturedKeybindAtom, null);
+                  bindingRef.current = true;
                   setValue(init_value);
                   setBinding(true);
                 }}

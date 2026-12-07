@@ -10,7 +10,7 @@
 /// From /datum/surgery_operation/try_perform(), sent to the tool: (datum/surgery_operation/operation, atom/movable/operating_on, mob/living/surgeon)
 #define COMSIG_ITEM_USED_IN_SURGERY "item_used_in_surgery"
 
-/// From /obj/item/shockpaddles/do_help, after the defib do_after is complete, but before any effects are applied: (mob/living/defibber, obj/item/shockpaddles/source)
+/// Sent to the patient before defibrillation takes effect: (mob/living/defibber, obj/item/shockpaddles/source or null for a medical ability without paddles)
 #define COMSIG_DEFIBRILLATOR_PRE_HELP_ZAP "carbon_being_defibbed"
 	/// Return to stop default defib handling
 	#define COMPONENT_DEFIB_STOP (1<<0)

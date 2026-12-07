@@ -29,6 +29,8 @@
 	var/opened_at
 	/// Stops further updates when close() was called.
 	var/closing = FALSE
+	/// Whether this window is currently capturing side mouse button keybinds.
+	var/capturing_keybind = FALSE
 	/// The status/visibility of the UI.
 	var/status = UI_INTERACTIVE
 	/// Timed refreshing state
@@ -134,6 +136,7 @@
 	if(closing)
 		return
 	closing = TRUE
+	capturing_keybind = FALSE
 	// If we don't have window_id, open proc did not have the opportunity
 	// to finish, therefore it's safe to skip this whole block.
 	if(window)
@@ -376,6 +379,10 @@
 			LAZYINITLIST(src_object.tgui_shared_states)
 			src_object.tgui_shared_states[href_list["key"]] = href_list["value"]
 			SStgui.update_uis(src_object)
+		if("keybind/capturing")
+			if(status != UI_INTERACTIVE || !islist(payload))
+				return
+			capturing_keybind = !!payload["capturing"]
 		if(TGUI_MANAGED_BYONDUI_TYPE_RENDER)
 			var/byond_ui_id = payload[TGUI_MANAGED_BYONDUI_PAYLOAD_ID]
 			if(!byond_ui_id || LAZYLEN(open_byondui_elements) > TGUI_MANAGED_BYONDUI_LIMIT)

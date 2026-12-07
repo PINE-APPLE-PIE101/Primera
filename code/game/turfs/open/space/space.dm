@@ -81,6 +81,14 @@ GLOBAL_LIST_EMPTY(starlight)
 	//This is used to optimize the map loader
 	return
 
+/turf/open/space/basic/Click(location, control, params)
+	// Untouched vacuum has map coordinates but never passes the default Click initialization check.
+	// Throws and shots only aim at the spot, so they go through; nothing else acts on the uninitialized tile.
+	if(!(flags_1 & INITIALIZED_1) && (usr?.throw_mode || isgun(usr?.get_active_held_item())))
+		usr.ClickOn(src, params)
+		return
+	return ..()
+
 /turf/open/space/Destroy()
 	GLOB.starlight -= src
 	return ..()
@@ -228,6 +236,8 @@ GLOBAL_LIST_EMPTY(starlight)
 	icon = 'icons/turf/floors.dmi'
 	icon_state = MAP_SWITCH("pure_white", "invisible")
 	plane = TRANSPARENT_FLOOR_PLANE
+	/// The turf we subscribed to, even if the z-level links change before this tile is replaced.
+	var/turf/starlight_below
 
 /turf/open/space/openspace/Initialize(mapload) // handle plane and layer here so that they don't cover other obs/turfs in Dream Maker
 	. = ..()
@@ -243,10 +253,7 @@ GLOBAL_LIST_EMPTY(starlight)
 	ADD_TURF_TRANSPARENCY(src, INNATE_TRAIT)
 
 /turf/open/space/openspace/Destroy()
-	// Signals persist through destroy, GO HOME
-	var/turf/below = GET_TURF_BELOW(src)
-	if(below)
-		UnregisterSignal(below, COMSIG_TURF_CHANGE)
+	clear_starlight_subscription()
 	return ..()
 
 /turf/open/space/openspace/zAirIn()
@@ -283,8 +290,11 @@ GLOBAL_LIST_EMPTY(starlight)
 
 /turf/open/space/openspace/enable_starlight()
 	var/turf/below = GET_TURF_BELOW(src)
-	// Override = TRUE beacuse we could have our starlight updated many times without a failure, which'd trigger this
-	RegisterSignal(below, COMSIG_TURF_CHANGE, PROC_REF(on_below_change), override = TRUE)
+	if(below != starlight_below)
+		clear_starlight_subscription()
+		if(below)
+			RegisterSignal(below, COMSIG_TURF_CHANGE, PROC_REF(on_below_change))
+			starlight_below = below
 	if(!isspaceturf(below) || light_on)
 		return
 	set_light(l_on = TRUE, l_range = GLOB.starlight_range, l_power = GLOB.starlight_power, l_color = GLOB.starlight_color)
@@ -294,9 +304,15 @@ GLOBAL_LIST_EMPTY(starlight)
 	. = ..()
 	if(.)
 		return
-	// If we're here, the starlight is not to be
-	var/turf/below = GET_TURF_BELOW(src)
-	UnregisterSignal(below, COMSIG_TURF_CHANGE)
+	clear_starlight_subscription()
+
+/// Drop the actual registration before its turf listener changes type.
+/turf/open/space/openspace/proc/clear_starlight_subscription()
+	PRIVATE_PROC(TRUE)
+	if(!starlight_below)
+		return
+	UnregisterSignal(starlight_below, COMSIG_TURF_CHANGE)
+	starlight_below = null
 
 /turf/open/space/openspace/proc/on_below_change(turf/source, path, list/new_baseturfs, flags, list/post_change_callbacks)
 	SIGNAL_HANDLER

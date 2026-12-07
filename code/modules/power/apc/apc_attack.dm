@@ -146,7 +146,7 @@
 	if(!HAS_SILICON_ACCESS(user))
 		return TRUE
 	. = TRUE
-	if(isAI(user) || iscyborg(user))
+	if(isAI(user) || iscyborg(user) || istype(user, /mob/living/basic/tanya_operator))
 		if(aidisabled || user.has_status_effect(/datum/status_effect/firewalled))
 			. = FALSE
 		else if(istype(malfai) && !(malfai == user || (user in malfai.connected_robots)))

@@ -42,7 +42,14 @@
 	. += draw_color
 
 /datum/bodypart_overlay/simple/body_marking/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
-	return ..() && icon_state != SPRITE_ACCESSORY_NONE
+	if(!..() || icon_state == SPRITE_ACCESSORY_NONE)
+		return FALSE
+	// The space mesh outlines markings past the edges of a fitted expedition shell.
+	if(bodypart_owner.limb_id in list(SPECIES_VOX, SPECIES_RESOMI))
+		if(bodypart_owner.body_zone == BODY_ZONE_CHEST)
+			return !bodypart_owner.wearing_expedition_tail_cover()
+		return !bodypart_owner.wearing_expedition_helmet()
+	return TRUE
 
 /datum/bodypart_overlay/simple/body_marking/get_image(obj/item/bodypart/limb, layer_index, layer_real)
 	var/gender_string = (use_gender && limb.is_dimorphic) ? (limb.gender == MALE ? MALE : FEMALE + "_") : "" //we only got male and female sprites

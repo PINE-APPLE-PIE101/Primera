@@ -1,0 +1,251 @@
+{
+	"version": 1,
+	"scope": "Ship combat world sprites and sound effects.",
+	"assets": [
+		{
+			"path": "modular_bandastation/space_combat/icons/capital_artillery.dmi",
+			"sha256": "0362f78c9f1faaefb2d335c90e7c6bbdc3352cc32868f87bf9cab3cdc0140e6e",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"tgstation and BandaStation contributors (bluespace artillery chassis and receiver fittings)",
+				"StationTrauma / BandaStation contributors (kinetic shell and patrol muzzle trim)",
+				"BandaStation contributors (capital gun and loading equipment adaptation)"
+			],
+			"source": {
+				"path": "icons/obj/machines/cannon.dmi",
+				"sha256": "45ac07b9671b9411868b13c7b90f86a92e24927841516815fe7cbdd417810ff2",
+				"repository": "SpaceStation220/Primera"
+			},
+			"changes": "Adapted BSA castings and service panels for a contiguous five-tile gun, drawn with separate recoil cradle, jacket, chase and muzzle. The floor shell reworks modular_bandastation/space_combat/icons/patrol_heavy_ammunition.dmi (SHA256 a3f94caacd9c16868826cd8528ec7af2fdc488dde281e0eb0eebe85ef6f6a316). Includes synchronized barrel recoil and a recessed floor lift with paired sliding shutters. The fore and aft views use a new top-down sprite based on an ImageGen sketch, with separate fixed and recoiling layers. The forward lip in the south view adapts the directional barrel from modular_bandastation/space_combat/icons/patrol_heavy_gun.dmi (SHA256 2c82eecebe7b06ece4397fb14f3ba90580a2dbb98dde1bfd522f1a2a9794897f)."
+		},
+		{
+			"path": "modular_bandastation/space_combat/icons/capital_muzzle.dmi",
+			"sha256": "b2d9144c15b702f24a2033d43f81704ee8c72fab417e36622374e32b11a1a7fc",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"BandaStation contributors"
+			],
+			"source": null,
+			"changes": "Seven-frame capital artillery muzzle flash, adapted to the native pixel grid from an ImageGen sprite study. Ignition and expansion turn into broken gas lobes and drifting embers."
+		},
+		{
+			"path": "modular_bandastation/space_combat/icons/patrol_consoles.dmi",
+			"sha256": "9854ad912777338503551486cbc2bcec9cbc10c51642c3d7804ab88b6cbbe84b",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"tgstation and BandaStation contributors (computer chassis, keyboard and damaged monitor)",
+				"StationTrauma / BandaStation contributors (screen artwork and keyboard palette)"
+			],
+			"source": {
+				"path": "icons/obj/machines/computer.dmi",
+				"sha256": "03845daf2e8105b09c9d155d330d99e8b4d8e798033b9f036bbb5ce96a78b825",
+				"repository": "SpaceStation220/Primera"
+			},
+			"changes": "Three original four-direction pixel displays and mapper composites. Retains the native computer, broken monitor and keyboard geometry with a muted powered keyboard."
+		},
+		{
+			"path": "modular_bandastation/space_combat/icons/patrol_machines.dmi",
+			"sha256": "495a948d2a7e3f60187a4d8af0c5bff4b0b4121dafad0b3b01646eb1782b457e",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"StationTrauma / BandaStation contributors"
+			],
+			"source": null,
+			"changes": "Original native-grid pixel artwork for the directional kinetic mount, feed tray, field generator, distribution cabinet and capsule launch cradle."
+		},
+		{
+			"path": "modular_bandastation/space_combat/icons/patrol_pod.dmi",
+			"sha256": "bedd14b88beb6d8dae203c3f1f568c075a759fe8879ae8e4a924158502300a1d",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"StationTrauma / BandaStation contributors"
+			],
+			"source": null,
+			"changes": "Original 32x48 pixel artwork for the two-seat capsule, with recessed crash seats, a separate glazed pressure hatch and landing skids. Redrawn on the native pixel grid from a generated concept."
+		},
+		{
+			"path": "modular_bandastation/space_combat/icons/drop_pod_view.dmi",
+			"sha256": "a97aaacbccbffde9778ffce2381335f7128e3f478c1e7522b172e0fbff6bf64e",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"StationTrauma / BandaStation contributors"
+			],
+			"source": null,
+			"changes": "Passenger view of the patrol capsule's low roof, chamfered hatch glass, release handle and ochre shoulder stripes. Generated interior plate, matched to the exterior palette. Two 16-frame loops animate the star field, instruments and braking reflections."
+		},
+		{
+			"path": "modular_bandastation/space_combat/icons/patrol_ammunition.dmi",
+			"sha256": "106b31afe05e0ef9b0d5ee4707681be6f3a3ae6839558c6845cd6b4290c85277",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"StationTrauma / BandaStation contributors"
+			],
+			"source": null,
+			"changes": "Original 32x32 kinetic shell and feed cassette with three fill levels."
+		},
+		{
+			"path": "modular_bandastation/space_combat/icons/patrol_heavy_gun.dmi",
+			"sha256": "2c82eecebe7b06ece4397fb14f3ba90580a2dbb98dde1bfd522f1a2a9794897f",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"StationTrauma / BandaStation contributors"
+			],
+			"source": null,
+			"changes": "Original contiguous two-tile mount and compact eight-round loader, four directions."
+		},
+		{
+			"path": "modular_bandastation/space_combat/icons/patrol_tracers.dmi",
+			"sha256": "bea0a5b32b599a28729ca9777cfd8626d5d040eef852ee273fef30e6852935d8",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"StationTrauma / BandaStation contributors"
+			],
+			"source": null,
+			"changes": "Original light and heavy kinetic tracer silhouettes, oriented by the projectile engine."
+		},
+		{
+			"path": "modular_bandastation/space_combat/icons/patrol_heavy_ammunition.dmi",
+			"sha256": "a3f94caacd9c16868826cd8528ec7af2fdc488dde281e0eb0eebe85ef6f6a316",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"StationTrauma / BandaStation contributors"
+			],
+			"source": null,
+			"changes": "Original 32x32 heavy kinetic shell and amber-striped eight-round cassette in three fill states."
+		},
+		{
+			"path": "modular_bandastation/space_combat/icons/ship_energy_weapons.dmi",
+			"sha256": "bd2f063cb46c4624570b6e211eee7f11e483a41d7688848b99c7b17186d212a1",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"StationTrauma / BandaStation contributors"
+			],
+			"source": null,
+			"changes": "Original 32x32 pixel artwork for the directional laser, two-tile plasma cannon, loader and charge cassettes, including the firing animation of the focusing coils and the looping plasma bolt."
+		},
+		{
+			"path": "modular_bandastation/space_combat/icons/ship_plasma_muzzle.dmi",
+			"sha256": "87a8496813f26e8d398afdbd84494f4a49683d0c8175789f2bed1e5f90d1718a",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"StationTrauma / BandaStation contributors"
+			],
+			"source": null,
+			"changes": "Original four-frame pixel animation of the white-hot plasma discharge, expanding violet rings and fading filaments."
+		},
+		{
+			"path": "modular_bandastation/space_combat/sound/capital_autocannon.ogg",
+			"sha256": "254790d7ad9ed82bd42c24d4124743ed6af7ea4408b0a39bb251180b1283e0ad",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"grombila"
+			],
+			"source": null,
+			"changes": "Original capital artillery firing sound supplied as mono Ogg Vorbis at 48 kHz."
+		},
+		{
+			"path": "modular_bandastation/space_combat/sound/shield_hit1.ogg",
+			"sha256": "0a44e93b37bc6776b5a2a4313cb4b61706cf21402a32f56807d161d8135ee423",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"dj-34"
+			],
+			"source": {
+				"path": "Forcefield1.wav",
+				"sha256": "eb4697aac9f2efbf9aa5bee8d5cdfbd6e7230fb6dc212efb8b9cca5343271fbd"
+			},
+			"changes": "Audio provided to the project as 24-bit stereo WAV at 48 kHz. Encoded to stereo Ogg Vorbis without additional processing."
+		},
+		{
+			"path": "modular_bandastation/space_combat/sound/shield_hit2.ogg",
+			"sha256": "4fbe0d7a44889710901abdd827a1f199946a24cc5ed1eb6ccc003f16cc30f308",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"dj-34"
+			],
+			"source": {
+				"path": "Forcefield2.wav",
+				"sha256": "929c00820357859bfeeee8fa20fbc3bb5853ae122cef93e637fa8a01a2d5f79a"
+			},
+			"changes": "Audio provided to the project as 24-bit stereo WAV at 48 kHz. Encoded to stereo Ogg Vorbis without additional processing."
+		},
+		{
+			"path": "modular_bandastation/space_combat/sound/shield_hit3.ogg",
+			"sha256": "8106875fb256001667dcdb6f11bc0738ae5b76f0235dff225943916fd8a47d9a",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"dj-34"
+			],
+			"source": {
+				"path": "Forcefield3.wav",
+				"sha256": "112451d13b8078e6912883c352a9147a487141e47ac5d869e05020ea4ac678fc"
+			},
+			"changes": "Audio provided to the project as 24-bit stereo WAV at 48 kHz. Encoded to stereo Ogg Vorbis without additional processing."
+		},
+		{
+			"path": "modular_bandastation/space_combat/sound/shield_hit4.ogg",
+			"sha256": "5828df5b6f7ec48aad8a771c02d81e5d483831f356b48a72c0da7e3da2e81ee5",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"dj-34"
+			],
+			"source": {
+				"path": "Forcefield4.wav",
+				"sha256": "aecb4c441197bdef5e5657764ac64247d6f6e876914ac9f68fa41ac8d67ace46"
+			},
+			"changes": "Audio provided to the project as 24-bit stereo WAV at 48 kHz. Encoded to stereo Ogg Vorbis without additional processing."
+		},
+		{
+			"path": "modular_bandastation/space_combat/sound/shield_hit5.ogg",
+			"sha256": "ab54c3dc77cc909b684da28a3eedb8471fba23447282f2999d47175196fd7fc1",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"dj-34"
+			],
+			"source": {
+				"path": "Forcefield5.wav",
+				"sha256": "aa4f0667e7c717d56622783368f4ca34745ab7f603933431ed4d509b25f3fdab"
+			},
+			"changes": "Audio provided to the project as 24-bit stereo WAV at 48 kHz. Encoded to stereo Ogg Vorbis without additional processing."
+		},
+		{
+			"path": "modular_bandastation/space_combat/sound/shield_hit6.ogg",
+			"sha256": "829850f5c2da3effc0a01fbb43fcc94284a3e30c1ddbb60a299e73d70d02f4d7",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"dj-34"
+			],
+			"source": {
+				"path": "Forcefield6.wav",
+				"sha256": "07a95f333d843880665889593f58b7b9fd9e170ed2adf867f69475e1171e6924"
+			},
+			"changes": "Audio provided to the project as 24-bit stereo WAV at 48 kHz. Encoded to stereo Ogg Vorbis without additional processing."
+		},
+		{
+			"path": "modular_bandastation/space_combat/sound/shield_hit7.ogg",
+			"sha256": "9f3512a7810d3e64ebec5bee024ab21c1eba4a835340d3a9d021426e9f476f4d",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"dj-34"
+			],
+			"source": {
+				"path": "Forcefield7.wav",
+				"sha256": "bdb2b7128f25a6a6602aea94a06a38909b42fb0032e12aa7a6b2fb88f4ee565a"
+			},
+			"changes": "Audio provided to the project as 24-bit stereo WAV at 48 kHz. Encoded to stereo Ogg Vorbis without additional processing."
+		},
+		{
+			"path": "modular_bandastation/space_combat/sound/shield_failure.ogg",
+			"sha256": "51fad6e05c67da0add2a535d052c68c97f427d67f08ad3e49993b45de0a77979",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"dj-34"
+			],
+			"source": {
+				"path": "Forcefield Failure.wav",
+				"sha256": "a8f7389b33f664ac2abd0a5e2c237c7ae7a7081ce4c0e9b64bea74f85030042e"
+			},
+			"changes": "Audio provided to the project as 24-bit stereo WAV at 48 kHz. Encoded to stereo Ogg Vorbis without additional processing."
+		}
+	]
+}

@@ -1,9 +1,19 @@
 /obj/item
 	var/list/worn_icon_species
+	/// Species with a fitted sheet for the unsquashed digitigrade leg shape.
+	var/list/digitigrade_worn_icon_species
+
+/// Whether this item accommodates the wearer's digitigrade legs while equipped.
+/obj/item/proc/fits_digitigrade(mob/living/carbon/wearer)
+	return (supports_variations_flags & DIGITIGRADE_VARIATIONS) || !isnull(digitigrade_worn_icon_species?[wearer.dna?.species?.id])
 
 /// Returns a fitted sprite only when it contains the requested worn state.
-/obj/item/proc/get_species_worn_icon(species_id, state, slot_id = NONE)
+/obj/item/proc/get_species_worn_icon(species_id, state, slot_id = NONE, bodyshape = NONE)
 	state ||= get_worn_icon_state(slot_id)
+	if(bodyshape & BODYSHAPE_DIGITIGRADE)
+		var/digitigrade_icon = digitigrade_worn_icon_species?[species_id]
+		if(digitigrade_icon && icon_exists(digitigrade_icon, state))
+			return digitigrade_icon
 	var/species_icon = worn_icon_species?[species_id]
 	if(slot_id == ITEM_SLOT_SUITSTORE)
 		if(species_id != SPECIES_RESOMI)

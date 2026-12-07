@@ -8,6 +8,8 @@
 #define CHANGETURF_GENERATE_SHUTTLE_CEILING (1<<7) // Generate a shuttle ceiling on the above turf
 #define CHANGETURF_NO_AREA_CHANGE (1<<8) // Prevents turfs like space from autoadjusting their area
 #define CHANGETURF_INHERIT_MOUNTS (1<<9) //All objects attached to the turf don't fall off after transform
+/// The tile is being copied or restored during a shuttle move. Notify its observers independently.
+#define CHANGETURF_SHUTTLE_MOVE (1<<10)
 
 #define IS_OPAQUE_TURF(turf) (turf.directional_opacity == ALL_CARDINALS)
 

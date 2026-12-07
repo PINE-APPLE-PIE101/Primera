@@ -28,6 +28,7 @@
 #include "code/melee/centcom/legendary_sister_dome_visuals.dm"
 #include "code/melee/centcom/legendary_sister_sting.dm"
 #include "code/melee/centcom/legendary_sister_dawn_visuals.dm"
+#include "code/melee/centcom/legendary_sister_petals.dm"
 #include "code/melee/centcom/rapier.dm"
 
 // MARK: Crafting

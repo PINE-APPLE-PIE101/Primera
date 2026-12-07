@@ -1,0 +1,209 @@
+.CommandTablet {
+  .CommandTabletOps__balances {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0.75rem 2rem;
+  }
+
+  .CommandTabletOps__spendable {
+    margin-top: 0.25rem;
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.1;
+  }
+
+  .CommandTabletOps__balanceDetails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding-inline-start: 1.5rem;
+    border-inline-start: var(--border-thickness-tiny) solid var(--tablet-line);
+
+    dt {
+      color: var(--tablet-muted);
+    }
+
+    dd {
+      margin: 0.25rem 0 0;
+    }
+  }
+
+  .CommandTabletOps__paymentReview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.3rem 1rem;
+    align-items: baseline;
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--tablet-surface);
+    color: var(--tablet-muted);
+
+    strong,
+    > :last-child {
+      text-align: right;
+      color: var(--color-text);
+    }
+
+    strong {
+      font-size: 1.25rem;
+    }
+  }
+
+  .CommandTabletOps__paymentRoute {
+    grid-column: 1 / -1;
+    margin-bottom: 0.35rem;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .CommandTabletOps__decision.Button {
+    margin: 0;
+    padding: 0.65rem 0.5rem;
+    border-bottom: 1px solid var(--tablet-line);
+    border-radius: 0;
+    white-space: normal;
+
+    .Button__content {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.3rem 1rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .Button__content > :first-child {
+      font-weight: bold;
+    }
+
+    .Button__content > :last-child {
+      color: var(--tablet-muted);
+      font-weight: normal;
+    }
+  }
+
+  .CommandTabletOps__orderRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(8rem, 14rem) auto;
+    gap: 0.35rem 1rem;
+    align-items: center;
+    width: 100%;
+    padding: 0.7rem 0.6rem;
+    border: 0;
+    border-bottom: 1px solid var(--tablet-line);
+    color: var(--color-text);
+    background-color: transparent;
+    cursor: var(--cursor-pointer);
+    font: inherit;
+    line-height: 1.4;
+    text-align: left;
+    overflow-wrap: anywhere;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--tablet-raised);
+    }
+
+    &:focus-visible {
+      outline: 0.15rem solid var(--tablet-accent);
+      outline-offset: -0.15rem;
+    }
+  }
+
+  .CommandTabletOps__orderMeta {
+    display: block;
+    color: var(--tablet-muted);
+  }
+
+  .CommandTabletOps__orderInputs {
+    display: grid;
+    grid-template-columns: minmax(4rem, 1fr) 3.5rem auto auto;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .CommandTabletOps__editLine {
+    border: 0;
+    border-radius: var(--button-border-radius);
+    padding: 0.3rem 0.45rem;
+    background: var(--tablet-raised);
+    color: var(--color-text);
+    font: inherit;
+    cursor: var(--cursor-pointer);
+
+    &:enabled:hover { background: var(--tablet-line); }
+    &:focus-visible { outline: 0.15rem solid var(--tablet-accent); }
+    &:disabled { color: var(--tablet-muted); cursor: default; }
+  }
+
+  .CommandTabletOps__lineList {
+    margin-top: 0.75rem;
+    max-height: 17rem;
+    overflow-y: auto;
+  }
+
+  .CommandTabletOps__lineRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    width: 100%;
+    padding: 0.45rem 0.65rem;
+    border: 0;
+    border-bottom: var(--border-thickness-tiny) solid var(--tablet-line);
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  button.CommandTabletOps__lineRow {
+    cursor: var(--cursor-pointer);
+    &:hover, &[aria-pressed='true'] { background: var(--tablet-raised); }
+    &[aria-pressed='true'] { box-shadow: inset 0.2rem 0 var(--tablet-accent); }
+    &:focus-visible { outline: 0.15rem solid var(--tablet-accent); outline-offset: -0.15rem; }
+  }
+
+  .CommandTabletOps__pickup {
+    display: block;
+    margin-top: 0.35rem;
+
+    span {
+      display: block;
+    }
+  }
+
+  .CommandTabletOps__route {
+    display: grid;
+    grid-template-columns: minmax(0, auto) auto minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 0.65rem 0.8rem;
+    background: var(--tablet-raised);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 46rem) {
+    .CommandTabletOps__balances {
+      grid-template-columns: 1fr;
+    }
+
+    .CommandTabletOps__balanceDetails {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+
+    .CommandTabletOps__orderRow {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .CommandTabletOps__orderInfo {
+      grid-column: 1 / -1;
+    }
+  }
+}

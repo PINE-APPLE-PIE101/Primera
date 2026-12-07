@@ -1,24 +1,81 @@
+/turf
+	/// Area of the deck that generated the visible or buried ceiling at this coordinate.
+	var/datum/weakref/shuttle_ceiling_owner
+
+/turf/proc/has_shuttle_ceiling()
+	SHOULD_NOT_OVERRIDE(TRUE)
+	if(istype(src, /turf/open/floor/engine/hull/ceiling))
+		return TRUE
+	if(!islist(baseturfs))
+		return ispath(baseturfs, /turf/open/floor/engine/hull/ceiling)
+	for(var/base in baseturfs)
+		if(ispath(base, /turf/open/floor/engine/hull/ceiling))
+			return TRUE
+	return FALSE
+
+/turf/proc/current_shuttle_ceiling_owner()
+	SHOULD_NOT_OVERRIDE(TRUE)
+	return shuttle_ceiling_owner && has_shuttle_ceiling() ? shuttle_ceiling_owner : null
+
+/// A claim survives replacing a turf only while the generated layer remains in its stack.
+/turf/proc/restore_shuttle_ceiling_owner(datum/weakref/owner)
+	SHOULD_NOT_OVERRIDE(TRUE)
+	shuttle_ceiling_owner = owner && has_shuttle_ceiling() ? owner : null
+
+/// Called on the upper turf. A roof already in place belongs to whoever installed it.
+/turf/proc/add_shuttle_ceiling(area/owner, flags = NONE)
+	SHOULD_NOT_OVERRIDE(TRUE)
+	if(!owner || length(baseturfs) >= 10 || has_shuttle_ceiling())
+		return FALSE
+	shuttle_ceiling_owner = null
+	var/exception/insertion_failure
+	try
+		if(istype(src, /turf/open/openspace) || istype(src, /turf/open/space/openspace))
+			place_on_top(/turf/open/floor/engine/hull/ceiling, flags)
+		else
+			var/floor_index = max(level_to_find_baseturf(/turf/open/openspace) || 0, level_to_find_baseturf(/turf/open/space/openspace) || 0)
+			if(!floor_index)
+				return FALSE
+			// A scalar openspace base is already the complete stack; keep it beneath the roof.
+			var/list/layers = islist(baseturfs) ? baseturfs.Copy() : list(baseturfs)
+			layers.Insert(floor_index + 1, /turf/open/floor/engine/hull/ceiling)
+			baseturfs = baseturfs_string_list(layers, src)
+	catch(var/exception/failure)
+		insertion_failure = failure
+	var/installed = has_shuttle_ceiling()
+	if(installed)
+		shuttle_ceiling_owner = WEAKREF(owner)
+	if(insertion_failure)
+		throw insertion_failure
+	return installed
+
 /// Take off the top layer turf and replace it with the next baseturf down
 /turf/proc/ScrapeAway(amount=1, flags)
 	if(!amount)
 		return
+	if(!length(baseturfs) && baseturfs == type)
+		return src
+	var/list/exposed = scraped_layers(amount)
+	if(!exposed)
+		CRASH("The bottommost baseturf of a turf is a skipover [src]([type])")
+	return ChangeTurf(exposed[1], exposed[2], flags)
+
+/// Compute the visible turf type and remaining stack without modifying the tile.
+/turf/proc/scraped_layers(amount)
+	SHOULD_NOT_OVERRIDE(TRUE)
 	if(length(baseturfs))
 		var/list/new_baseturfs = baseturfs.Copy()
 		var/turf_type = new_baseturfs[max(1, new_baseturfs.len - amount + 1)]
 		while(ispath(turf_type, /turf/baseturf_skipover))
 			amount++
 			if(amount > new_baseturfs.len)
-				CRASH("The bottommost baseturf of a turf is a skipover [src]([type])")
+				return null
 			turf_type = new_baseturfs[max(1, new_baseturfs.len - amount + 1)]
 		new_baseturfs.len -= min(amount, new_baseturfs.len - 1) // No removing the very bottom
 		if(new_baseturfs.len == 1)
 			new_baseturfs = new_baseturfs[1]
-		return ChangeTurf(turf_type, new_baseturfs, flags)
-
-	if(baseturfs == type)
-		return src
-
-	return ChangeTurf(baseturfs, baseturfs, flags) // The bottom baseturf will never go away
+		return list(turf_type, new_baseturfs)
+	return list(baseturfs, baseturfs) // The bottom baseturf will never go away
 
 /// Places the given turf on the bottom of the turf stack.
 /turf/proc/place_on_bottom(turf/bottom_turf)
@@ -36,11 +93,15 @@
 		new_baseturfs.Add(type)
 	var/area/our_area = get_area(src)
 	flags = our_area.place_on_top_react(new_baseturfs, added_layer, flags)
+	// A shuttle area's reaction can add its own boundary to an otherwise fitting stack.
+	if(added_layer == /turf/open/floor/engine/hull/ceiling && length(new_baseturfs) > 10)
+		return src
 
 	return ChangeTurf(added_layer, new_baseturfs, flags)
 
 /// Places a turf on top - for map loading
 /turf/proc/load_on_top(turf/added_layer, flags)
+	var/datum/weakref/roof_owner = current_shuttle_ceiling_owner()
 	var/area/our_area = get_area(src)
 	flags = our_area.place_on_top_react(list(baseturfs), added_layer, flags)
 
@@ -64,11 +125,14 @@
 
 	// The old baseturfs are put underneath, and we sort out the unwanted ones
 	new_turf.baseturfs = baseturfs_string_list(old_baseturfs + (new_turf.baseturfs - GLOB.blacklisted_automated_baseturfs), new_turf)
+	if(roof_owner)
+		new_turf.restore_shuttle_ceiling_owner(roof_owner)
 	return new_turf
 
 // Copy an existing turf and put it on top
 // Returns the new turf
 /turf/proc/CopyOnTop(turf/copytarget, ignore_bottom = 1, depth = INFINITY, copy_air = FALSE, flags = null)
+	var/datum/weakref/roof_owner = current_shuttle_ceiling_owner()
 	var/list/new_baseturfs = list()
 	new_baseturfs += baseturfs
 	new_baseturfs += type
@@ -87,6 +151,8 @@
 
 	var/turf/new_turf = copytarget.copyTurf(src, copy_air, flags)
 	new_turf.baseturfs = baseturfs_string_list(new_baseturfs, new_turf)
+	if(roof_owner)
+		new_turf.restore_shuttle_ceiling_owner(roof_owner)
 	return new_turf
 
 /// Tries to find the given type in baseturfs.
@@ -134,9 +200,18 @@
 			baseturfs = baseturfs_string_list(new_baseturfs, src)
 	else if (baseturfs == needle_type)
 		baseturfs = replacement_type
+	if(shuttle_ceiling_owner)
+		restore_shuttle_ceiling_owner(shuttle_ceiling_owner)
 
 /// Removes all baseturfs that are found in the given typecache.
 /turf/proc/remove_baseturfs_from_typecache(list/typecache)
+	baseturfs = baseturfs_without(typecache)
+	if(shuttle_ceiling_owner)
+		restore_shuttle_ceiling_owner(shuttle_ceiling_owner)
+
+/// Return the remaining stack without mutating the turf or the shared baseturfs list.
+/turf/proc/baseturfs_without(list/typecache)
+	SHOULD_NOT_OVERRIDE(TRUE)
 	if (islist(baseturfs))
 		var/list/new_baseturfs
 
@@ -148,9 +223,10 @@
 			new_baseturfs -= baseturf
 
 		if (!isnull(new_baseturfs))
-			baseturfs = baseturfs_string_list(new_baseturfs, src)
+			return baseturfs_string_list(new_baseturfs, src)
 	else if (typecache[baseturfs])
-		baseturfs = /turf/baseturf_bottom
+		return /turf/baseturf_bottom
+	return baseturfs
 
 /// Returns the total number of baseturfs
 /turf/proc/count_baseturfs()

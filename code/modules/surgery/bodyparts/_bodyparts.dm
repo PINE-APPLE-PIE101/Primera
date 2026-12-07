@@ -454,9 +454,14 @@
 		check_list += "\t[surgery_check]"
 
 	for(var/obj/item/embedded_thing as anything in embedded_objects)
-		if(embedded_thing.get_embed().stealthy_embed)
+		var/datum/embedding/embed = embedded_thing.get_embed()
+		if(embed.stealthy_embed)
 			continue
-		var/harmless = embedded_thing.get_embed().is_harmless()
+		var/custom_text = embed.get_examine_text(examiner)
+		if(custom_text)
+			check_list += custom_text
+			continue
+		var/harmless = embed.is_harmless()
 		var/stuck_wordage = harmless ? "застрял" : "прилип"
 		var/embed_text = "\t<a href='byond://?src=[REF(examiner)];embedded_object=[REF(embedded_thing)];embedded_limb=[REF(src)]'>There is [icon2html(embedded_thing, examiner)] \a [embedded_thing] [stuck_wordage == "застрял" ? "в" : "к"] вашей [ru_plaintext_zone[DATIVE] || plaintext_zone]!</a>"
 		if (harmless)

@@ -41,6 +41,10 @@
 	/// (Note: This means you can't rip it out)
 	/// It will also hide its name (and downplay its severity) when referring to in messages.
 	var/stealthy_embed = FALSE
+	/// HUD warning used while this item remains visibly embedded.
+	var/embed_alert_type = /atom/movable/screen/alert/embeddedobject
+	/// Whether hemostats or wirecutters can pluck this object out.
+	var/can_be_plucked = TRUE
 
 	/// Thing that we're attached to
 	VAR_FINAL/obj/item/parent
@@ -93,6 +97,8 @@
 	brother.pain_stam_pct = pain_stam_pct
 	brother.immune_traits = immune_traits.Copy()
 	brother.stealthy_embed = stealthy_embed
+	brother.embed_alert_type = embed_alert_type
+	brother.can_be_plucked = can_be_plucked
 	return brother
 
 ///Someone inspected our embeddable item
@@ -225,13 +231,12 @@
 	parent.forceMove(owner)
 	RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(weapon_disappeared))
 	RegisterSignal(parent, COMSIG_MAGIC_RECALL, PROC_REF(magic_pull))
-	owner.visible_message(span_danger("[parent] [is_harmless() ? "sticks itself to" : "embeds itself in"] [owner]'s [owner_limb.plaintext_zone]!"),
-		span_userdanger("[parent] [is_harmless() ? "sticks itself to" : "embeds itself in"] your [owner_limb.plaintext_zone]!"))
+	announce_embed()
 
 	var/damage = parent.throwforce
 	if (!is_harmless(consider_stamina = TRUE))
 		if(!stealthy_embed)
-			owner.throw_alert(ALERT_EMBEDDED_OBJECT, /atom/movable/screen/alert/embeddedobject)
+			owner.update_embedded_object_alert()
 			owner.add_mood_event("embedded", /datum/mood_event/embedded)
 		if (!is_harmless())
 			playsound(owner,'sound/items/weapons/bladeslice.ogg', 40)
@@ -271,6 +276,32 @@
 /datum/embedding/proc/on_successful_embed(mob/living/carbon/victim, obj/item/bodypart/target_limb)
 	return
 
+/// Announces the impact to the victim and anyone watching.
+/datum/embedding/proc/announce_embed()
+	owner.visible_message(span_danger("[parent] [is_harmless() ? "sticks itself to" : "embeds itself in"] [owner]'s [owner_limb.plaintext_zone]!"),
+		span_userdanger("[parent] [is_harmless() ? "sticks itself to" : "embeds itself in"] your [owner_limb.plaintext_zone]!"))
+
+/// Overrides the standard embedded-item line when the victim or an onlooker examines the wound.
+/datum/embedding/proc/get_examine_text(mob/viewer)
+	return null
+
+/// Prefer a specific warning while its cause remains, then restore the ordinary embedded-object warning.
+/mob/living/carbon/proc/update_embedded_object_alert()
+	var/alert_type
+	for(var/obj/item/bodypart/limb as anything in get_bodyparts(include_stumps = TRUE))
+		for(var/obj/item/embedded as anything in limb.embedded_objects)
+			var/datum/embedding/embed = embedded.get_embed()
+			if(embed.stealthy_embed || embed.is_harmless(consider_stamina = TRUE))
+				continue
+			alert_type = embed.embed_alert_type
+			if(alert_type != /atom/movable/screen/alert/embeddedobject)
+				throw_alert(ALERT_EMBEDDED_OBJECT, alert_type)
+				return
+	if(alert_type)
+		throw_alert(ALERT_EMBEDDED_OBJECT, alert_type)
+	else
+		clear_alert(ALERT_EMBEDDED_OBJECT)
+
 /// Registers signals that our owner should have
 /// Handles jostling, tweezing embedded items out and grenade chain reactions
 /datum/embedding/proc/set_owner(mob/living/carbon/victim, obj/item/bodypart/target_limb)
@@ -290,8 +321,8 @@
 		owner_limb._unembed_object(parent)
 	if (owner)
 		UnregisterSignal(owner, list(COMSIG_MOVABLE_MOVED, COMSIG_ATOM_ITEM_INTERACTION, COMSIG_ATOM_EX_ACT))
+		owner.update_embedded_object_alert()
 		if (!owner.has_embedded_objects())
-			owner.clear_alert(ALERT_EMBEDDED_OBJECT)
 			owner.clear_mood_event("embedded")
 	UnregisterSignal(parent, list(COMSIG_MOVABLE_MOVED, COMSIG_MAGIC_RECALL))
 	SEND_SIGNAL(parent, COMSIG_ITEM_UNEMBEDDED, owner, owner_limb)
@@ -420,11 +451,14 @@
 /datum/embedding/proc/on_item_interaction(mob/living/carbon/victim, mob/user, obj/item/tool)
 	SIGNAL_HANDLER
 
-	if (user.zone_selected != owner_limb.body_zone || (tool.tool_behaviour != TOOL_HEMOSTAT && tool.tool_behaviour != TOOL_WIRECUTTER))
+	if (!can_be_plucked || user.zone_selected != owner_limb.body_zone || (tool.tool_behaviour != TOOL_HEMOSTAT && tool.tool_behaviour != TOOL_WIRECUTTER))
 		return
 
-	if (parent != LAZYACCESS(owner_limb.embedded_objects, 1)) // Don't pluck everything at the same time
-		return
+	for(var/obj/item/embedded as anything in owner_limb.embedded_objects)
+		if(embedded == parent)
+			break
+		if(embedded.get_embed().can_be_plucked) // Only the first item the tool can grip.
+			return
 
 	// Ensure that we can actually
 	if (!owner.try_inject(user, owner_limb.body_zone, INJECT_CHECK_IGNORE_SPECIES | INJECT_TRY_SHOW_ERROR_MESSAGE))

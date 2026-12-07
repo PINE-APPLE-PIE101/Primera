@@ -142,11 +142,15 @@
 #define POSITIVE_ANSWER 1
 #define NEGATIVE_ANSWER 2
 
+/// Start overmap recruitment immediately; legacy maps retain the ransom exchange.
 /datum/dynamic_ruleset/midround/pirates/proc/send_pirate_threat(list/pirate_selection)
 	var/datum/pirate_gang/chosen_gang = pick_n_take(pirate_selection)
 	///If there was nothing to pull from our requested list, stop here.
 	if(!chosen_gang)
 		message_admins("Error attempting to run the space pirate event, as the given pirate gangs list was empty.")
+		return
+	if(SSmapping.current_map?.overmap)
+		spawn_pirates(null, chosen_gang)
 		return
 	//set payoff
 	var/payoff = 0
@@ -178,12 +182,18 @@
 		else
 			priority_announce(chosen_gang.response_not_enough, sender_override = chosen_gang.ship_name, color_override = chosen_gang.announcement_color)
 
+/// Recruit pirates, then use the map's ship spawning path.
 /datum/dynamic_ruleset/midround/pirates/proc/spawn_pirates(datum/comm_message/threat, datum/pirate_gang/chosen_gang)
 	if(chosen_gang.paid_off)
 		return
 
-	var/list/candidates = SSpolling.poll_ghost_candidates("Do you wish to be considered for a [span_notice("pirate crew of [chosen_gang.name]?")]", check_jobban = ROLE_TRAITOR, alert_pic = /obj/item/claymore/cutlass, role_name_text = "pirate crew")
+	var/list/candidates = SSpolling.poll_ghost_candidates("Do you wish to be considered for a [span_notice("pirate crew of [chosen_gang.name]?")]", check_jobban = list(ROLE_TRAITOR, ROLE_SPACE_PIRATE, ROLE_SYNDICATE), alert_pic = /obj/item/claymore/cutlass, role_name_text = "pirate crew")
 	shuffle_inplace(candidates)
+	if(SSmapping.current_map?.overmap)
+		var/datum/pirate_crew_selection/selection = new(candidates)
+		selection.recruit_crew()
+		qdel(selection)
+		return
 
 	var/template_key = "pirate_[chosen_gang.ship_template_id]"
 	var/datum/map_template/shuttle/pirate/ship = SSmapping.shuttle_templates[template_key]
@@ -665,12 +675,22 @@
 	min_pop = 30
 	max_antag_cap = 1
 	repeatable = FALSE
-	ruleset_lazy_templates = list(LAZY_TEMPLATE_KEY_NINJA_DOJO)
 	signup_atom_appearance = /obj/item/energy_katana
+	ruleset_lazy_templates = list(LAZY_TEMPLATE_KEY_NINJA_DOJO)
+
+/datum/dynamic_ruleset/midround/from_ghosts/space_ninja/can_be_selected()
+	return ..() && !isnull(get_ninja_spawn())
+
+/datum/dynamic_ruleset/midround/from_ghosts/space_ninja/create_ruleset_body()
+	var/turf/destination = get_ninja_spawn()
+	if(destination)
+		new /obj/effect/temp_visual/dir_setting/ninja/phase(destination, SOUTH)
+		return new /mob/living/carbon/human(destination)
 
 /datum/dynamic_ruleset/midround/from_ghosts/space_ninja/assign_role(datum/mind/candidate)
 	var/mob/living/carbon/human/new_ninja = candidate.current
-	new_ninja.forceMove(get_ninja_spawn())
+	if(!istype(new_ninja))
+		return
 	randomize_human_normie(new_ninja)
 	candidate.add_antag_datum(/datum/antagonist/ninja)
 

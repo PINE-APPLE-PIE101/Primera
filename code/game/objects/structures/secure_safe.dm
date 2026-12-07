@@ -187,7 +187,10 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/secure_safe, 32)
 
 /obj/structure/secure_safe/caps_spare/Initialize(mapload)
 	. = ..()
-	atom_storage.set_holdable(/obj/item/card/id)
+	if(GLOB.command_tablets.enabled() && is_station_level(z))
+		atom_storage.set_holdable(list(/obj/item/card/id, /obj/item/paper/command_tablet_acting_code))
+	else
+		atom_storage.set_holdable(/obj/item/card/id)
 	AddComponent(/datum/component/lockable_storage, \
 		lock_code = SSid_access.spare_id_safe_code, \
 		can_hack_open = FALSE, \
@@ -195,6 +198,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/secure_safe, 32)
 
 /obj/structure/secure_safe/caps_spare/PopulateContents()
 	new /obj/item/card/id/advanced/gold/captains_spare(src)
+	GLOB.command_tablets.stock_acting_code(src)
 
 /obj/structure/secure_safe/caps_spare/rust_heretic_act()
 	take_damage(damage_amount = 100, damage_type = BRUTE, damage_flag = MELEE, armour_penetration = 100)

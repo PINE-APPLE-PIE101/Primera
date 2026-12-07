@@ -18,6 +18,11 @@
 	TEST_ASSERT(locate(/obj/item/energy_katana/spider_clan) in operative.get_all_contents(), "The starting outfit lost its katana.")
 	var/datum/tgui/ui = allocate(/datum/tgui, operative, suit, "SpiderOS")
 	ui.status = UI_INTERACTIVE
+	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human/consistent)
+	var/datum/tgui/other_ui = allocate(/datum/tgui, other, suit, "SpiderOS")
+	other_ui.status = UI_INTERACTIVE
+	TEST_ASSERT(!suit.ui_act("choose_program", list("name" = "Дымовая завеса"), other_ui), "A bystander could spend an operative's program choice.")
+	TEST_ASSERT(!suit.ui_act("set_skin", list("skin" = "ninja_classic_blue_new_f"), other_ui), "A bystander could change the operative's suit appearance.")
 	TEST_ASSERT(!suit.ui_act("choose_program", list("name" = "unknown"), ui), "SpiderOS accepted an unknown program.")
 	TEST_ASSERT(suit.ui_act("choose_program", list("name" = "Дымовая завеса"), ui), "The operative could not select smoke in the issued suit.")
 	TEST_ASSERT(!suit.ui_act("choose_program", list("name" = "Сюрикены"), ui), "The same row could be spent twice.")
@@ -34,7 +39,6 @@
 	suit.quick_activation()
 	TEST_ASSERT(suit.active, "The configured suit would not activate.")
 	TEST_ASSERT(!suit.ui_act("choose_program", list("name" = "Невидимость"), ui), "The suit accepted an upgrade while sealed.")
-	var/mob/living/carbon/human/other = allocate(/mob/living/carbon/human/consistent)
 	var/obj/item/radio/headset/spider_clan/headset = operative.get_item_by_slot(ITEM_SLOT_EAR_RIGHT)
 	TEST_ASSERT(istype(headset), "The operative did not receive a clan headset.")
 	TEST_ASSERT(headset.can_receive(FREQ_SPIDER_CLAN, RADIO_NO_Z_LEVEL_RESTRICTION), "The clan key cannot receive its own frequency.")
@@ -44,9 +48,6 @@
 	operative.put_in_hands(sample)
 	headset.item_interaction(operative, sample)
 	TEST_ASSERT(headset.channels[RADIO_CHANNEL_SECURITY], "Scanning a crew headset did not grant its channel.")
-	var/datum/tgui/other_ui = allocate(/datum/tgui, other, suit, "SpiderOS")
-	other_ui.status = UI_INTERACTIVE
-	TEST_ASSERT(!suit.ui_act("move_ombra", list("destination" = "ombra_home"), other_ui), "A bystander could command the operative's shuttle.")
 	var/obj/item/mod/control/pre_equipped/ninja/replacement = allocate(__IMPLIED_TYPE__)
 	replacement.restore_programs(contract)
 	TEST_ASSERT(locate(/obj/item/mod/module/spider_clan/smoke) in replacement.modules, "The replacement suit lost the chosen program.")

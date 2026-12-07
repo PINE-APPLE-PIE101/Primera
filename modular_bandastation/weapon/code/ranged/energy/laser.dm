@@ -3,6 +3,7 @@
 	desc = "Дорогостоящий экспериментальный лазерный пистолет X-02. Данная модель использует перезаряжаемые аккумуляторы, однако лишена возможности прямой подзарядки."
 	icon = 'modular_bandastation/weapon/icons/ranged/energy.dmi'
 	icon_state = "hoslaser"
+	show_bolt_icon = TRUE
 	w_class = WEIGHT_CLASS_NORMAL
 	inhand_icon_state = "hoslaserkill4"
 	accepted_magazine_type = /obj/item/ammo_box/magazine/recharge/small

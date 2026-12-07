@@ -330,6 +330,7 @@
 	accepted_magazine_type = /obj/item/ammo_box/magazine/recharge
 	empty_indicator = TRUE
 	bolt_type = BOLT_TYPE_OPEN
+	show_bolt_icon = FALSE
 	fire_delay = 2 DECISECONDS
 	can_suppress = FALSE
 	burst_size = 0

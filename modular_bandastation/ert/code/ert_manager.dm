@@ -240,6 +240,7 @@ ADMIN_VERB(ert_manager, R_ADMIN, "ERT Manager", "Manage ERT reqests.", ADMIN_CAT
 		var/list/team_code = list("Amber" = "ЭМБЕР", "Red" = "РЭД", "Gamma" = "ГАММА", "Inquisition" = "ГАММА")
 		var/announcement = "Внимание, [station_name()]. Мы направляем [team_adj[ert_type] || "специальный"] отряд быстрого реагирования кода «[team_code[ert_type] || "ХЗ"]». Ожидайте."
 		priority_announce(announcement, "ОБР в пути")
+		schedule_ert_docking_unlock()
 
 	return TRUE
 

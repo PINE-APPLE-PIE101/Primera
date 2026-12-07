@@ -130,7 +130,7 @@ ADMIN_VERB(create_or_modify_area, R_DEBUG, "Create Or Modify Area", "Create of m
 
 //returns TRUE to let the dragdrop code know we are trapping this event
 //returns FALSE if we don't plan to trap the event
-/datum/admins/proc/cmd_ghost_drag(mob/dead/observer/frommob, mob/tomob)
+/datum/admins/proc/cmd_ghost_drag(mob/dead/observer/frommob, atom/target)
 
 	//this is the exact two check rights checks required to edit a ckey with vv.
 	if (!check_rights(R_VAREDIT,0) || !check_rights(R_SPAWN|R_DEBUG,0))
@@ -138,6 +138,22 @@ ADMIN_VERB(create_or_modify_area, R_DEBUG, "Create Or Modify Area", "Create of m
 
 	if (!frommob.ckey)
 		return FALSE
+
+	var/obj/machinery/tanya_relay/relay
+	var/mob/tomob
+	if(istype(target, /obj/machinery/tanya_relay))
+		relay = target
+		tomob = relay.operator
+	else if(ismob(target))
+		tomob = target
+		if(istype(tomob, /mob/living/basic/tanya_operator))
+			var/mob/living/basic/tanya_operator/operator = tomob
+			relay = operator.tanya_ref?.resolve()
+	if(QDELETED(tomob))
+		return FALSE
+	if(relay && !relay.available_to_occupy())
+		to_chat(usr, span_warning("Реле занято или недоступно."))
+		return TRUE
 
 	var/question = ""
 	if (tomob.ckey)
@@ -148,7 +164,9 @@ ADMIN_VERB(create_or_modify_area, R_DEBUG, "Create Or Modify Area", "Create of m
 	if (ask != "Yes")
 		return TRUE
 
-	if (!frommob || !tomob) //make sure the mobs don't go away while we waited for a response
+	if(QDELETED(frommob) || QDELETED(tomob))
+		return TRUE
+	if(relay && (!frommob.client || !check_rights(R_VAREDIT, 0) || !check_rights(R_SPAWN|R_DEBUG, 0) || !relay.available_to_occupy()))
 		return TRUE
 
 	// Disassociates observer mind from the body mind

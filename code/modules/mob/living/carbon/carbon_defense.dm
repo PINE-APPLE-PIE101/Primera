@@ -462,8 +462,13 @@
 				embeds = TRUE
 				// this way, we only visibly try to examine ourselves if we have something embedded, otherwise we'll still hug ourselves :)
 				visible_message(span_notice("[capitalize(declent_ru(NOMINATIVE))] осматривает себя."), \
-					span_notice("Вы проверяете себя на наличие осколков."), visible_message_flags = ALWAYS_SHOW_SELF_MESSAGE)
-			var/harmless = weapon.get_embed().is_harmless()
+					span_notice("Вы осматриваете свои раны."), visible_message_flags = ALWAYS_SHOW_SELF_MESSAGE)
+			var/datum/embedding/embed = weapon.get_embed()
+			var/custom_text = embed.get_examine_text(src)
+			if(custom_text)
+				to_chat(src, custom_text)
+				continue
+			var/harmless = embed.is_harmless()
 			var/stuck_wordage = harmless ? "застревает у вас на" : "впивается у вас в"
 			var/embed_text = "\t <a href='byond://?src=[REF(src)];embedded_object=[REF(weapon)];embedded_limb=[REF(limb)]'> [icon2html(weapon, src)] [capitalize(weapon.declent_ru(NOMINATIVE))] [stuck_wordage] [limb.declent_ru(PREPOSITIONAL)]!</a>"
 			if (harmless)

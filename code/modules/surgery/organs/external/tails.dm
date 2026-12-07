@@ -150,6 +150,8 @@
 	return "[wagging ? "wagging_" : ""][sprite_datum.icon_state]" //add the wagging tag if we be wagging
 
 /datum/bodypart_overlay/mutant/tail/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	if(bodypart_owner.wearing_expedition_tail_cover())
+		return FALSE
 	if(!(bodypart_owner.owner?.obscured_slots & HIDEJUMPSUIT))
 		return ..()
 	if(!mesh_in_suits)
@@ -279,7 +281,7 @@
 	return "[get_shape_key()]_[source_tail?.wagging ? "wagging_" : ""][sprite_datum.icon_state]"
 
 /datum/bodypart_overlay/mutant/tail_detail/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
-	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEJUMPSUIT) && get_shape_key()
+	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEJUMPSUIT) && !bodypart_owner.wearing_expedition_tail_cover() && get_shape_key()
 
 /datum/bodypart_overlay/mutant/tail_detail/get_overlay(obj/item/bodypart/limb, layer_index, layer_real)
 	if(!icon_exists(sprite_datum.icon, build_icon_state(layer_index, limb)))

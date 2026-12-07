@@ -58,7 +58,11 @@
 		return FALSE
 
 	var/list/modifiers = params2list(params)
+	var/side_button = LAZYACCESS(modifiers, BUTTON)
+	if(side_button == BUTTON4 || side_button == BUTTON5)
+		return FALSE
 	if(LAZYACCESS(modifiers, ALT_CLICK))
+		closeToolTip(usr)
 		linked_action?.begin_creating_bind(src, usr)
 		return TRUE
 	if(LAZYACCESS(modifiers, SHIFT_CLICK))
@@ -106,7 +110,7 @@
 	return ..()
 
 /atom/movable/screen/movable/action_button/proc/update_tooltip(mob/user)
-	if(user?.client?.tooltips?.last_target != src)
+	if(!user?.client?.tooltips?.is_open || user.client.tooltips.last_target != src)
 		return
 	updateToolTip(user, title = name, content = desc)
 
@@ -174,13 +178,24 @@
 		return
 	user.client.prefs.action_buttons_screen_locs -= "[name]_[id]"
 
+/// Shortens long side mouse button names for display on an action button.
+/proc/format_action_keybind_label(key)
+	if(!key)
+		return key
+	if(findtextEx(key, MOUSE_SIDE_BUTTON_BACK))
+		return replacetextEx(key, MOUSE_SIDE_BUTTON_BACK, "M4")
+	if(findtextEx(key, MOUSE_SIDE_BUTTON_FORWARD))
+		return replacetextEx(key, MOUSE_SIDE_BUTTON_FORWARD, "M5")
+	return key
+
 /atom/movable/screen/movable/action_button/proc/update_keybind_maptext(key)
 	cut_overlay(keybind_maptext)
 	if(!key)
 		return
+	var/display_key = format_action_keybind_label(key)
 	keybind_maptext = new
-	keybind_maptext.maptext = MAPTEXT("<span style='text-align: right'>[key]</span>")
-	keybind_maptext.transform = keybind_maptext.transform.Translate(-4, length(key) > 1 ? -6 : 2) //with modifiers, its placed lower so cooldown is visible
+	keybind_maptext.maptext = MAPTEXT("<span style='text-align: right'>[display_key]</span>")
+	keybind_maptext.transform = keybind_maptext.transform.Translate(-4, length(display_key) > 1 ? -6 : 2) //with modifiers, its placed lower so cooldown is visible
 	add_overlay(keybind_maptext)
 
 /**

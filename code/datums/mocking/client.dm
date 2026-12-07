@@ -69,6 +69,9 @@
 	if(persistent_client?.client == src)
 		persistent_client.set_client(null)
 	persistent_client = null
+	if(prefs?.parent == src)
+		prefs.parent = null
+	prefs = null
 	return ..()
 
 /datum/client_interface/proc/IsByondMember()

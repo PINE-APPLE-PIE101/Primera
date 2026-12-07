@@ -92,8 +92,10 @@
 	highlight("#0f0")
 #endif
 
+/** Rejected templates may delete a mobile port before it reaches registration. */
 /obj/docking_port/mobile/Destroy(force)
-	unregister()
+	if(registered)
+		unregister()
 	destination = null
 	previous = null
 	for(var/obj/machinery/power/shuttle_engine/engine as anything in engine_list)
@@ -102,6 +104,8 @@
 		qdel(assigned_transit, force = TRUE)
 		assigned_transit = null
 	shuttle_areas = null
+	if(force)
+		underlying_areas_by_turf = list()
 	remove_ripples()
 	return ..()
 
@@ -371,7 +375,10 @@
 
 	for(var/i in 1 to old_turfs.len)
 		var/turf/oldT = old_turfs[i]
-		if(!oldT || !istype(oldT.loc, area_type))
+		if(!oldT)
+			continue
+		remove_departure_ceiling(get_step_multiz(oldT, UP), current_dock, shuttle_areas)
+		if(!istype(oldT.loc, area_type))
 			continue
 		oldT.change_area(oldT.loc, underlying_area)
 		oldT.empty(FALSE)
@@ -403,6 +410,8 @@
 	jumpToNullSpace()
 
 /obj/docking_port/mobile/proc/create_ripples(obj/docking_port/stationary/S1, animate_time)
+	if(QDELETED(S1))
+		return
 	var/list/turfs = ripple_area(S1)
 	for(var/t in turfs)
 		ripples += new /obj/effect/abstract/ripple(t, animate_time)

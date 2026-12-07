@@ -1,0 +1,2708 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"ae" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"ai" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/mule/mess)
+"ak" = (
+/obj/structure/table,
+/obj/machinery/button/door{
+	pixel_y = -5;
+	id = "mule_guns"
+	},
+/obj/item/radio/intercom/mule{
+	pixel_y = 5
+	},
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 1
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/bridge)
+"ar" = (
+/obj/machinery/light/directional/east,
+/obj/structure/sign/poster/contraband/random/directional/east,
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"aL" = (
+/obj/structure/rack,
+/obj/effect/spawner/random/maintenance/four,
+/obj/effect/turf_decal/bot,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"aR" = (
+/obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
+/obj/machinery/door/poddoor/preopen{
+	id = "mule_bridge"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/holding)
+"aS" = (
+/obj/structure/closet/wall/emergency/directional/north,
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/ship_engine/thruster/directional/northeast,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"aX" = (
+/obj/effect/turf_decal/stripes/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/obj/structure/closet/wall/fire/directional/north,
+/obj/machinery/ship_engine/thruster/directional/northwest,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"bq" = (
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"bE" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/bridge)
+"bZ" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 4
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/bridge)
+"cD" = (
+/obj/structure/rack,
+/obj/item/storage/toolbox/mechanical{
+	pixel_y = 4
+	},
+/obj/item/flashlight{
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/obj/item/storage/box/lights/bulbs,
+/obj/item/stack/sheet/mineral/plasma{
+	amount = 10
+	},
+/obj/item/multitool,
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"cF" = (
+/obj/effect/turf_decal/bot,
+/obj/structure/lattice/catwalk,
+/obj/structure/closet/radiation,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"cL" = (
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/armory)
+"cU" = (
+/obj/structure/cable,
+/obj/machinery/firealarm/directional/east,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"di" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4,
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 4
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/armory)
+"dP" = (
+/obj/effect/spawner/random/trash/bin,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/obj/structure/sign/poster/contraband/random/directional/east,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"ed" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/mule/barracks)
+"eh" = (
+/obj/machinery/door/airlock/highsecurity{
+	dir = 1;
+	name = "Оружейная";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"en" = (
+/obj/machinery/door/airlock{
+	name = "Коридор";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"eo" = (
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/structure/barricade/sandbags,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/cargo)
+"eA" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/landmark/away_mission/mule_engineer,
+/obj/structure/cable,
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"fe" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden,
+/obj/structure/sign/warning/radiation/directional/east,
+/obj/machinery/computer/monitor{
+	dir = 1
+	},
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"gj" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"gl" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/mule/engineering)
+"gp" = (
+/obj/effect/turf_decal/stripes/full,
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	pipe_color = "#00FFFF";
+	color = "#00FFFF";
+	dir = 9
+	},
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/mule/reactor)
+"gu" = (
+/obj/structure/table/reinforced,
+/obj/item/crowbar,
+/obj/item/wrench,
+/obj/item/flashlight,
+/obj/item/clothing/head/utility/welding{
+	pixel_y = 7
+	},
+/obj/structure/window/reinforced/plasma/spawner/directional/south,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden,
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"gy" = (
+/obj/effect/turf_decal/stripes/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/corner{
+	dir = 1
+	},
+/obj/machinery/button/door/directional/west{
+	id = "mule_cargo"
+	},
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"gG" = (
+/obj/machinery/airalarm/directional/east,
+/obj/effect/mapping_helpers/airalarm/all_access,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"gJ" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"gN" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"gS" = (
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 5
+	},
+/obj/item/ammo_casing,
+/obj/item/ammo_casing{
+	pixel_y = -3;
+	pixel_x = -7;
+	dir = 5
+	},
+/obj/item/ammo_casing{
+	pixel_y = -9;
+	pixel_x = 3
+	},
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/cargo)
+"he" = (
+/obj/machinery/door/airlock{
+	name = "Кают-компания";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/mess)
+"hp" = (
+/obj/effect/turf_decal/delivery/red,
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"hu" = (
+/obj/structure/bed{
+	pixel_x = 1
+	},
+/obj/item/bedsheet/pirate,
+/obj/structure/bed{
+	pixel_x = 1;
+	pixel_y = 11
+	},
+/obj/item/bedsheet/pirate/upper,
+/obj/machinery/light/directional/west,
+/turf/open/floor/mineral/plastitanium/pod/dark,
+/area/shuttle/overmap_ship/mule/barracks)
+"hH" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"hK" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/item/storage/backpack/duffelbag/syndie/x4{
+	pixel_y = 8
+	},
+/obj/item/grenade/smokebomb{
+	pixel_x = -5
+	},
+/obj/item/grenade/smokebomb{
+	pixel_x = 5
+	},
+/obj/structure/rack,
+/obj/machinery/light/directional/west,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/armory)
+"hM" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 8
+	},
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/reactor)
+"id" = (
+/obj/effect/turf_decal/tile/red/half/contrasted,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/power/apc/auto_name/directional/south,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"ii" = (
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/structure/barricade/sandbags,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/cargo)
+"ip" = (
+/obj/structure/bed{
+	pixel_x = 1
+	},
+/obj/item/bedsheet/pirate,
+/obj/structure/bed{
+	pixel_x = 1;
+	pixel_y = 11
+	},
+/obj/item/bedsheet/pirate/upper,
+/turf/open/floor/mineral/plastitanium/pod/dark,
+/area/shuttle/overmap_ship/mule/barracks)
+"iq" = (
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/structure/table/wood,
+/obj/machinery/microwave,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"iu" = (
+/obj/item/gun/energy/laser/soul{
+	pixel_x = -3;
+	pixel_y = 6
+	},
+/obj/item/gun/energy/laser/soul{
+	pixel_y = 3
+	},
+/obj/structure/table,
+/obj/machinery/recharger,
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/bridge)
+"iB" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible/layer2,
+/obj/structure/cable,
+/obj/machinery/power/smes/engineering,
+/obj/machinery/light/small/directional/north,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/reactor)
+"iI" = (
+/obj/item/storage/toolbox/electrical{
+	pixel_x = -2;
+	pixel_y = 5
+	},
+/obj/item/storage/toolbox/mechanical,
+/obj/structure/table/reinforced,
+/obj/item/multitool,
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"iN" = (
+/obj/structure/rack,
+/obj/effect/spawner/random/medical/medkit_rare{
+	pixel_x = -3;
+	pixel_y = -3
+	},
+/obj/effect/spawner/random/medical/medkit_rare,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"iQ" = (
+/obj/effect/turf_decal/stripes/corner,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"iV" = (
+/obj/structure/closet/wall/security/directional/east{
+	dir = 1;
+	pixel_y = 34;
+	pixel_x = 0
+	},
+/obj/effect/spawner/random/maintenance/three,
+/obj/effect/spawner/random/contraband/armory,
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/armory)
+"iW" = (
+/obj/structure/sign/poster/contraband/random/directional/south,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"jp" = (
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"jr" = (
+/obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
+/obj/machinery/door/poddoor/preopen{
+	id = "mule_bridge"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/bridge)
+"js" = (
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"jO" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"jU" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 4
+	},
+/obj/machinery/light/directional/south,
+/obj/machinery/firealarm/directional/south,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/bridge)
+"kg" = (
+/obj/structure/tank_dispenser/oxygen,
+/obj/effect/turf_decal/bot_red,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"kv" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/structure/table,
+/obj/item/storage/box/lethalshot,
+/obj/item/gun/ballistic/shotgun/automatic/combat{
+	pixel_x = -2;
+	pixel_y = 2
+	},
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/armory)
+"ky" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"kA" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/junction/layer2{
+	dir = 4;
+	pipe_color = "#00FFFF";
+	color = "#00FFFF"
+	},
+/obj/effect/spawner/structure/window/reinforced/plasma,
+/obj/machinery/door/poddoor/shutters/radiation/preopen{
+	id = "raven_core_shutters"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/reactor)
+"kL" = (
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/structure/chair/stool/directional/east{
+	dir = 8
+	},
+/obj/machinery/power/apc/auto_name/directional/south,
+/obj/structure/cable,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"kM" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/effect/turf_decal/caution/stand_clear{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"kO" = (
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 1
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/cargo)
+"kQ" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 8
+	},
+/obj/machinery/airalarm/directional/south,
+/obj/effect/mapping_helpers/airalarm/all_access,
+/obj/structure/barricade/sandbags,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"kS" = (
+/obj/item/restraints/handcuffs{
+	pixel_x = 4;
+	pixel_y = -3
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/holding)
+"li" = (
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/machinery/airalarm/directional/east,
+/obj/effect/mapping_helpers/airalarm/all_access,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"lt" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/bridge)
+"lN" = (
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/machinery/vending/boozeomat,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"mh" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 4
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"mn" = (
+/obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/armory)
+"my" = (
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"mO" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"mW" = (
+/obj/effect/spawner/structure/window/reinforced/plasma,
+/obj/machinery/door/poddoor/shutters/radiation/preopen{
+	id = "raven_core_shutters"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/reactor)
+"nn" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 1
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/armory)
+"np" = (
+/obj/structure/chair/comfy/shuttle/tactical{
+	dir = 1
+	},
+/obj/effect/landmark/away_mission/mule_captain,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"ns" = (
+/obj/machinery/door/window/left/directional/east,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/effect/decal/cleanable/blood/old,
+/mob/living/basic/bot/medbot/nukie/mule{
+	name = "Mortimer";
+	faction = list("pirate");
+	desc = "A lowly medibot serving as the Silverscales' live-in manservant/butler/coat rack. They recently discovered it can heal people as well."
+	},
+/obj/machinery/light/directional/west,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"nu" = (
+/obj/structure/sign/poster/contraband/random/directional/north,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"ol" = (
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/holding)
+"oA" = (
+/obj/item/target/syndicate,
+/obj/effect/mapping_helpers/wall_dent,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"oY" = (
+/obj/effect/turf_decal/stripes/full,
+/obj/machinery/atmospherics/components/binary/overmap_fusion_core/plasma/turbine,
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	pipe_color = "#00FFFF";
+	color = "#00FFFF";
+	dir = 8
+	},
+/obj/structure/cable/layer1,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/mule/reactor)
+"pd" = (
+/obj/effect/turf_decal/bot,
+/obj/effect/spawner/random/vending/snackvend,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"py" = (
+/obj/structure/rack,
+/obj/effect/spawner/random/maintenance/four,
+/obj/effect/spawner/random/contraband,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"pH" = (
+/obj/machinery/door/airlock/overmap_docking/ship{
+	dir = 8;
+	name = "Левый стыковочный шлюз";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/structure/fans/tiny,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"pI" = (
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/mule/bridge)
+"pT" = (
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/structure/chair/stool/directional/east{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"qe" = (
+/obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/bridge)
+"qh" = (
+/obj/structure/table/optable,
+/obj/structure/window/reinforced/spawner/directional/east,
+/obj/item/storage/medkit/o2{
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/obj/item/storage/medkit/regular,
+/obj/item/storage/medkit/fire{
+	pixel_x = -3;
+	pixel_y = -3
+	},
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"qG" = (
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/structure/table/wood,
+/obj/item/reagent_containers/cup/glass/bottle/gin{
+	pixel_x = -10;
+	pixel_y = 15
+	},
+/obj/item/reagent_containers/cup/glass/bottle/hcider{
+	pixel_x = -6;
+	pixel_y = 8
+	},
+/obj/item/reagent_containers/cup/glass/shaker{
+	pixel_x = 1;
+	pixel_y = 13
+	},
+/obj/item/reagent_containers/cup/glass/bottle/wine{
+	pixel_x = 3;
+	pixel_y = 5
+	},
+/obj/item/reagent_containers/cup/glass/bottle/tequila{
+	pixel_x = 10;
+	pixel_y = 10
+	},
+/obj/item/reagent_containers/cup/glass/bottle/rum{
+	pixel_x = -11;
+	pixel_y = 4
+	},
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"qZ" = (
+/obj/structure/chair/comfy/shuttle{
+	dir = 1
+	},
+/obj/effect/landmark/away_mission/mule_pilot,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"rq" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/airalarm/directional/south,
+/obj/effect/mapping_helpers/airalarm/all_access,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/armory)
+"rt" = (
+/obj/machinery/door/airlock/engineering{
+	name = "Машинное отделение";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/structure/lattice/catwalk,
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"rF" = (
+/obj/machinery/suit_storage_unit/pirate{
+	helmet_type = /obj/item/clothing/head/helmet/space/pirate/tophat;
+	suit_type = /obj/item/clothing/suit/space/pirate/silverscale
+	},
+/obj/effect/turf_decal/bot_red,
+/obj/machinery/light/directional/west,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"rJ" = (
+/obj/machinery/door/airlock/engineering{
+	name = "Машинное отделение";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/engineering)
+"rN" = (
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"rO" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/mule/eva)
+"rR" = (
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/eva)
+"rW" = (
+/turf/template_noop,
+/area/template_noop)
+"sk" = (
+/obj/structure/cable,
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"sl" = (
+/obj/effect/turf_decal/tile/red/anticorner/contrasted,
+/obj/effect/turf_decal/stripes/line{
+	dir = 9
+	},
+/obj/structure/rack,
+/obj/item/gun/ballistic/rifle/boltaction/mosin{
+	pixel_x = -7;
+	pixel_y = 6
+	},
+/obj/item/ammo_box/speedloader/strilka310,
+/obj/item/ammo_box/speedloader/strilka310,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/cargo)
+"sv" = (
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/reactor)
+"sz" = (
+/obj/machinery/door/airlock/engineering{
+	name = "Машинное отделение";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/engineering)
+"sB" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"sM" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{
+	dir = 4;
+	pipe_color = "#00FFFF";
+	color = "#00FFFF"
+	},
+/obj/machinery/ship_engine/thruster/directional/east,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/mule/reactor)
+"sQ" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"sR" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/mule/armory)
+"sU" = (
+/obj/item/mop,
+/obj/item/reagent_containers/cup/bucket,
+/obj/structure/cable,
+/obj/structure/lattice/catwalk,
+/obj/machinery/ship_engine/thruster/directional/west,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"tP" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 1
+	},
+/obj/machinery/airalarm/directional/south,
+/obj/effect/mapping_helpers/airalarm/all_access,
+/obj/effect/landmark/away_mission/mule_crew,
+/obj/structure/closet/wall/emergency/directional/east,
+/obj/item/binoculars{
+	pixel_x = -1;
+	pixel_y = 1
+	},
+/turf/open/floor/mineral/plastitanium/pod/dark,
+/area/shuttle/overmap_ship/mule/barracks)
+"tU" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"tW" = (
+/obj/effect/turf_decal/stripes/box,
+/obj/machinery/ship_engine/thruster/directional/east,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/mule/armory)
+"tX" = (
+/obj/structure/rack,
+/obj/effect/spawner/random/maintenance/four,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"uq" = (
+/obj/effect/turf_decal/bot_white,
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 1
+	},
+/obj/machinery/computer/overmap_bluespace,
+/obj/machinery/light/directional/north,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"uz" = (
+/obj/structure/cable/layer1,
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{
+	pipe_color = "#00FFFF";
+	color = "#00FFFF";
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/purple/visible,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/mule/reactor)
+"uC" = (
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 6
+	},
+/obj/effect/spawner/random/structure/crate,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/cargo)
+"uI" = (
+/obj/structure/table,
+/obj/machinery/button/door{
+	pixel_y = -5;
+	id = "mule_bridge"
+	},
+/obj/item/radio/intercom/mule{
+	pixel_y = 5
+	},
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 4
+	},
+/obj/machinery/overmap_cruise_controller/directional/north{
+	pixel_y = 29
+	},
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"uM" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 10
+	},
+/obj/machinery/loot_locator,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"vc" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 5
+	},
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	pipe_color = "#00FFFF";
+	color = "#00FFFF";
+	dir = 10
+	},
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/mule/reactor)
+"vy" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"vN" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/landmark/away_mission/mule_crew,
+/turf/open/floor/mineral/plastitanium/pod/dark,
+/area/shuttle/overmap_ship/mule/barracks)
+"wo" = (
+/obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/storage)
+"wS" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{
+	pipe_color = "#00FFFF";
+	color = "#00FFFF"
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/purple/visible,
+/obj/structure/cable/layer1,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/mule/reactor)
+"wU" = (
+/obj/effect/decal/remains/human,
+/obj/machinery/light/small/directional/east,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/holding)
+"xr" = (
+/obj/effect/turf_decal/stripes/box,
+/obj/machinery/overmap_drop_launcher,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/mule/armory)
+"xs" = (
+/obj/machinery/computer/overmap_drop_pod_console{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/bridge)
+"xv" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/door/airlock/engineering{
+	name = "Машинное отделение";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/structure/cable,
+/obj/structure/lattice/catwalk,
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"xU" = (
+/obj/machinery/power/apc/auto_name/directional/south,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/armory)
+"yy" = (
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"yM" = (
+/obj/structure/table,
+/obj/item/melee/energy/sword/pirate{
+	pixel_x = -1;
+	pixel_y = 6
+	},
+/obj/item/melee/energy/sword/pirate{
+	pixel_x = 6;
+	pixel_y = 6
+	},
+/obj/item/melee/energy/sword/pirate{
+	pixel_x = 13;
+	pixel_y = 6
+	},
+/obj/item/gun/energy/laser/musket{
+	pixel_y = 7
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/armory)
+"yR" = (
+/obj/structure/rack,
+/obj/effect/spawner/random/maintenance/four,
+/obj/machinery/button/door/directional/west{
+	id = "mule_storage"
+	},
+/obj/machinery/firealarm/directional/south,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"yZ" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"zn" = (
+/obj/effect/turf_decal/bot,
+/obj/effect/spawner/structure/flipped_table{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"zI" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 8
+	},
+/obj/machinery/firealarm/directional/south,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"zS" = (
+/obj/machinery/power/apc/auto_name/directional/east,
+/obj/structure/cable,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"Ae" = (
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/structure/cable,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"Ag" = (
+/obj/machinery/power/shuttle_engine/large/standard,
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/mule/exterior)
+"Au" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"AC" = (
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"AO" = (
+/obj/machinery/door/poddoor/shutters{
+	dir = 8;
+	id = "mule_storage";
+	name = "Warehouse Shutters"
+	},
+/obj/effect/turf_decal/delivery,
+/obj/machinery/door/firedoor,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"AT" = (
+/obj/structure/cable,
+/obj/structure/sign/warning/radiation/directional/east,
+/obj/machinery/computer/overmap_fusion_monitor,
+/obj/machinery/light/small/directional/north,
+/obj/structure/lattice/catwalk,
+/obj/structure/extinguisher_cabinet/directional/north,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"Bg" = (
+/obj/effect/turf_decal/stripes/line,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/cargo)
+"Bj" = (
+/obj/machinery/door/airlock{
+	name = "Мостик";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/bridge)
+"Bl" = (
+/obj/machinery/atmospherics/components/unary/ship_engine_heater,
+/obj/structure/window/reinforced/plasma/spawner/directional/north,
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/mule/exterior)
+"Bv" = (
+/obj/effect/turf_decal/stripes/box,
+/obj/machinery/overmap_drop_launcher,
+/obj/machinery/firealarm/directional/east,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/mule/armory)
+"BJ" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/item/gun/energy/laser{
+	pixel_x = -3;
+	pixel_y = 6
+	},
+/obj/item/gun/energy/laser{
+	pixel_y = 3
+	},
+/obj/structure/rack,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/armory)
+"Ca" = (
+/obj/structure/table/reinforced,
+/obj/item/stack/sheet/plastitaniumglass{
+	amount = 20;
+	pixel_y = 4;
+	pixel_x = -4
+	},
+/obj/item/stack/sheet/glass{
+	amount = 20;
+	pixel_y = 4
+	},
+/obj/item/stack/sheet/iron/fifty{
+	pixel_y = 4;
+	pixel_x = 4
+	},
+/obj/structure/window/reinforced/plasma/spawner/directional/south,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden,
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"Cn" = (
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/structure/table/wood,
+/obj/item/pizzabox,
+/obj/item/pizzabox{
+	pixel_y = 3
+	},
+/obj/item/pizzabox{
+	pixel_y = 6
+	},
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"CR" = (
+/obj/structure/rack,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/effect/turf_decal/bot_red,
+/obj/item/restraints/handcuffs/cable/zipties{
+	pixel_x = -7;
+	pixel_y = 4
+	},
+/obj/item/restraints/handcuffs/cable/zipties{
+	pixel_x = 5;
+	pixel_y = -3
+	},
+/obj/item/restraints/handcuffs/cable/zipties{
+	pixel_x = -2
+	},
+/obj/item/storage/box/handcuffs,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/armory)
+"Dk" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden,
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/engineering)
+"Dp" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 9
+	},
+/obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{
+	dir = 1;
+	pipe_color = "#00FFFF";
+	color = "#00FFFF"
+	},
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/mule/reactor)
+"Dy" = (
+/obj/effect/turf_decal/tile/red/half/contrasted,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/airalarm/directional/south,
+/obj/effect/mapping_helpers/airalarm/all_access,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"DU" = (
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/effect/landmark/away_mission/mule_crew,
+/obj/structure/closet/wall/emergency/directional/east,
+/obj/item/binoculars{
+	pixel_x = -1;
+	pixel_y = 1
+	},
+/turf/open/floor/mineral/plastitanium/pod/dark,
+/area/shuttle/overmap_ship/mule/barracks)
+"DV" = (
+/obj/machinery/button/door/directional/east{
+	id = "mule_storage"
+	},
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"Eo" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/machinery/light/small/directional/north,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"EA" = (
+/obj/machinery/portable_atmospherics/canister/nitrogen,
+/obj/machinery/atmospherics/components/unary/portables_connector/layer2{
+	dir = 1;
+	pipe_color = "#00FFFF";
+	color = "#00FFFF"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/reactor)
+"EJ" = (
+/obj/machinery/overmap_combat_power,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/bridge)
+"ER" = (
+/obj/structure/window/reinforced/spawner/directional/east,
+/obj/structure/table,
+/obj/item/storage/medkit/brute{
+	pixel_y = 7
+	},
+/obj/item/scalpel{
+	pixel_y = 8
+	},
+/obj/item/circular_saw,
+/obj/item/cautery,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"Fm" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"Fr" = (
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"FC" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"FT" = (
+/obj/machinery/door/airlock/external{
+	dir = 8;
+	name = "Наружный шлюз";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/effect/mapping_helpers/airlock/cyclelink_helper{
+	dir = 8
+	},
+/obj/structure/fans/tiny,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"FU" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{
+	dir = 1;
+	pipe_color = "#00FFFF";
+	color = "#00FFFF"
+	},
+/obj/machinery/light/small/directional/north,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/mule/reactor)
+"Gj" = (
+/obj/structure/bed/maint,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/holding)
+"Go" = (
+/obj/effect/turf_decal/bot,
+/obj/structure/lattice/catwalk,
+/obj/machinery/light/small/directional/north,
+/obj/machinery/atmospherics/components/tank/air/layer2{
+	starting_pressure_percent = 0;
+	name = "waste gas tank"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"GG" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/effect/turf_decal/caution/stand_clear{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"GN" = (
+/obj/effect/turf_decal/stripes/box,
+/obj/machinery/ship_engine/thruster/directional/east,
+/obj/machinery/overmap_drop_launcher,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/mule/armory)
+"Hc" = (
+/obj/machinery/power/shuttle_engine/propulsion/standard,
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/mule/exterior)
+"Hi" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"HF" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 4
+	},
+/obj/machinery/ship_engine/thruster/directional/west,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"HO" = (
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/structure/table/wood,
+/obj/machinery/chem_dispenser/drinks{
+	pixel_y = 7
+	},
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"HW" = (
+/obj/machinery/door/airlock{
+	name = "Жилой отсек";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/barracks)
+"Ia" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/machinery/computer/piratepad_control{
+	dir = 8
+	},
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"Ic" = (
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/spawner/random/structure/crate,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/cargo)
+"IA" = (
+/obj/machinery/computer/overmap_weapon_console{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/bridge)
+"IJ" = (
+/obj/machinery/holopad/ship,
+/obj/effect/turf_decal/tile/red/fourcorners,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"IY" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"Jn" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"JA" = (
+/obj/item/target/syndicate,
+/obj/effect/mapping_helpers/wall_dent{
+	pixel_y = -23
+	},
+/obj/effect/mapping_helpers/wall_dent{
+	pixel_y = -22;
+	pixel_x = 4
+	},
+/obj/effect/mapping_helpers/wall_dent{
+	pixel_y = -30;
+	pixel_x = -3
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"JF" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/cable,
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"JY" = (
+/obj/machinery/atmospherics/components/tank/air/layer4,
+/obj/effect/turf_decal/bot,
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"Kx" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/machinery/piratepad,
+/obj/machinery/light/directional/east,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"KH" = (
+/obj/machinery/atmospherics/components/binary/pump/on/cyan/visible/layer2{
+	dir = 1
+	},
+/obj/structure/cable/layer1,
+/obj/machinery/power/terminal{
+	dir = 1;
+	cable_layer = 1
+	},
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/reactor)
+"KU" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"Lc" = (
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/engineering)
+"Ls" = (
+/obj/machinery/door/poddoor/shutters{
+	dir = 8;
+	id = "mule_storage";
+	name = "Warehouse Shutters"
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/turf_decal/delivery,
+/obj/machinery/door/firedoor,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"Lx" = (
+/obj/machinery/atmospherics/components/unary/thermomachine/freezer/on/layer2{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/reactor)
+"Lz" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/lattice/catwalk,
+/obj/machinery/portable_atmospherics/canister/plasma{
+	filled = 1
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"LJ" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/docking_port/mobile/overmap_ship/mule{
+	combat_power_managed = 1
+	},
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"LY" = (
+/obj/effect/gibspawner/human/bodypartless,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/holding)
+"Mn" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"MS" = (
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 10
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/cargo)
+"Nd" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/obj/effect/turf_decal/stripes/line,
+/obj/effect/turf_decal/caution/stand_clear,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"Nq" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/mule/holding)
+"Oh" = (
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/mule/exterior)
+"Om" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible/layer2,
+/obj/machinery/atmospherics/components/unary/portables_connector{
+	pipe_color = "#800080";
+	color = "#800080"
+	},
+/obj/machinery/portable_atmospherics/canister/plasma{
+	filled = 1
+	},
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/reactor)
+"Ou" = (
+/obj/effect/turf_decal/tile/red/fourcorners,
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/obj/item/ammo_casing{
+	pixel_y = 3;
+	pixel_x = 12
+	},
+/obj/item/ammo_casing{
+	pixel_y = 5
+	},
+/obj/item/ammo_casing{
+	pixel_y = -3;
+	pixel_x = -7;
+	dir = 5
+	},
+/obj/item/ammo_casing{
+	pixel_y = -3;
+	pixel_x = 5
+	},
+/obj/item/ammo_casing{
+	pixel_y = -9;
+	pixel_x = 3
+	},
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/cargo)
+"Ow" = (
+/obj/machinery/suit_storage_unit/pirate{
+	helmet_type = /obj/item/clothing/head/helmet/space/pirate/tophat;
+	suit_type = /obj/item/clothing/suit/space/pirate/silverscale
+	},
+/obj/effect/turf_decal/bot_red,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"Ox" = (
+/obj/structure/rack,
+/obj/item/tank/jetpack/carbondioxide,
+/obj/item/tank/jetpack/carbondioxide{
+	pixel_y = 6
+	},
+/obj/machinery/light/directional/north,
+/obj/effect/turf_decal/bot_red,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"OL" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 1
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"OW" = (
+/obj/machinery/door/airlock{
+	name = "Грузовой отсек";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"Pa" = (
+/obj/machinery/door/poddoor{
+	id = "mule_cargo"
+	},
+/obj/structure/fans/tiny,
+/obj/effect/turf_decal/delivery,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"Pd" = (
+/obj/effect/turf_decal/stripes/corner{
+	dir = 4
+	},
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 1
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"Pv" = (
+/obj/machinery/door/poddoor{
+	id = "mule_guns"
+	},
+/obj/structure/lattice/catwalk,
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/mule/exterior)
+"PC" = (
+/obj/structure/table/reinforced,
+/obj/machinery/cell_charger,
+/obj/item/stock_parts/power_store/cell/high,
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"PF" = (
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/cargo)
+"PI" = (
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"PJ" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"PM" = (
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/bridge)
+"PN" = (
+/obj/effect/turf_decal/tile/red/half/contrasted,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/cargo)
+"PZ" = (
+/obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/mess)
+"Qe" = (
+/obj/machinery/light/directional/east,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/obj/machinery/airalarm/directional/north,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/airalarm/all_access,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"Qg" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/mule/passage)
+"Qs" = (
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"QF" = (
+/obj/machinery/atmospherics/components/unary/ship_engine_heater,
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/mule/engineering)
+"QR" = (
+/obj/structure/rack,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/item/grenade/c4{
+	pixel_x = 9
+	},
+/obj/item/grenade/c4,
+/obj/item/grenade/c4{
+	pixel_x = -8
+	},
+/obj/effect/turf_decal/bot_red,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/armory)
+"QY" = (
+/obj/machinery/door/airlock{
+	name = "Склад";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"Rb" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden,
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/reactor)
+"Rq" = (
+/obj/machinery/atmospherics/components/binary/pump/on/layer4{
+	target_pressure = 506.625
+	},
+/obj/structure/cable,
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"Rz" = (
+/obj/effect/turf_decal/stripes/full,
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	pipe_color = "#00FFFF";
+	color = "#00FFFF";
+	dir = 5
+	},
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/mule/reactor)
+"RC" = (
+/obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/eva)
+"RT" = (
+/obj/structure/cable/layer1,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/purple/visible,
+/obj/machinery/door/airlock/highsecurity{
+	dir = 1;
+	name = "Реакторная";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/machinery/door/poddoor/shutters/radiation/preopen{
+	id = "raven_core_shutters"
+	},
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/reactor)
+"Sc" = (
+/obj/structure/cable,
+/obj/machinery/light/directional/east,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/obj/machinery/power/apc/auto_name/directional/east,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"Sd" = (
+/obj/effect/turf_decal/bot_white,
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 1
+	},
+/obj/machinery/computer/overmap_navigation,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"Sp" = (
+/obj/structure/closet/secure_closet/freezer{
+	locked = 0;
+	name = "fridge"
+	},
+/obj/item/storage/box/donkpockets{
+	pixel_x = 2;
+	pixel_y = 3
+	},
+/obj/item/storage/box/donkpockets,
+/obj/item/storage/fancy/donut_box,
+/obj/item/food/cookie,
+/obj/item/food/cookie{
+	pixel_x = -6;
+	pixel_y = -6
+	},
+/obj/item/food/chocolatebar,
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/machinery/light/directional/south,
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"SI" = (
+/obj/structure/rack,
+/obj/effect/spawner/random/maintenance/two,
+/obj/effect/turf_decal/bot,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"SK" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/armory)
+"SS" = (
+/obj/structure/lattice/catwalk,
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/mule/exterior)
+"Te" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/lattice/catwalk,
+/obj/machinery/cryopod/away_mission{
+	dir = 1
+	},
+/obj/machinery/computer/cryopod/directional/south,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"Tf" = (
+/obj/structure/rack,
+/obj/effect/spawner/random/maintenance/four,
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/structure/cable,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"TD" = (
+/obj/structure/sign/poster/contraband/random/directional/east,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"TF" = (
+/obj/item/storage/bag/money/vault,
+/obj/item/stack/sheet/mineral/gold{
+	amount = 3;
+	pixel_x = -2;
+	pixel_y = 2
+	},
+/obj/item/stack/sheet/mineral/silver{
+	amount = 8;
+	pixel_x = 2;
+	pixel_y = -1
+	},
+/obj/structure/rack,
+/obj/machinery/light/directional/north,
+/obj/structure/cable,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"TG" = (
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/storage)
+"TM" = (
+/obj/structure/cable,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"Uk" = (
+/obj/machinery/computer/overmap_combat_power_console{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/bridge)
+"Un" = (
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"Uq" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"Uv" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/mule/reactor)
+"UF" = (
+/obj/effect/turf_decal/bot_white,
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 1
+	},
+/obj/machinery/computer/overmap_engine_console,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"UJ" = (
+/obj/machinery/telecomms/allinone/ship,
+/obj/machinery/light/small/directional/north,
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"Vq" = (
+/obj/machinery/door/airlock{
+	name = "Мостик";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/bridge)
+"VE" = (
+/obj/structure/closet/wall/security/directional/east{
+	dir = 1;
+	pixel_y = 34;
+	pixel_x = 0
+	},
+/obj/effect/spawner/random/maintenance/three,
+/obj/effect/spawner/random/contraband/armory,
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 4
+	},
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/armory)
+"VK" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"Wt" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"WC" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/obj/machinery/firealarm/directional/east,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"WF" = (
+/obj/effect/turf_decal/bot,
+/obj/structure/reagent_dispensers/watertank,
+/obj/structure/lattice/catwalk,
+/obj/machinery/light/small/directional/north,
+/obj/machinery/power/apc/auto_name/directional/west,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"WG" = (
+/obj/machinery/overmap_autocannon/laser/mule{
+	dir = 1
+	},
+/obj/effect/turf_decal/stripes/red/box,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/mule/exterior)
+"Xi" = (
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/landmark/away_mission/mule_crew,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/storage)
+"Xy" = (
+/obj/machinery/door/airlock/external{
+	dir = 8;
+	name = "Внутренний шлюз";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/effect/mapping_helpers/airlock/cyclelink_helper{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"XV" = (
+/obj/machinery/door/airlock{
+	name = "Шлюзовой отсек";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"Yc" = (
+/obj/structure/table/wood,
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/machinery/chem_dispenser/drinks/beer{
+	pixel_y = 7
+	},
+/turf/open/floor/iron,
+/area/shuttle/overmap_ship/mule/mess)
+"Yf" = (
+/obj/structure/closet/firecloset/full,
+/obj/effect/turf_decal/bot,
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"Yk" = (
+/obj/machinery/door/airlock/public/glass{
+	name = "Камера содержания";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/machinery/door/poddoor/preopen{
+	id = "mule_bridge"
+	},
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/holding)
+"Ys" = (
+/obj/machinery/door/airlock/overmap_docking/ship{
+	dir = 4;
+	name = "Правый стыковочный шлюз";
+	req_access = list("syndicate");
+	req_one_access = list()
+	},
+/obj/structure/fans/tiny,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/eva)
+"Yv" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/mule/storage)
+"Yx" = (
+/obj/structure/chair/comfy/shuttle{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/effect/landmark/away_mission/mule_gunner,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/bridge)
+"Zn" = (
+/obj/effect/turf_decal/bot_white,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 1
+	},
+/obj/machinery/computer/overmap_transponder/mule,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/mule/bridge)
+"Zv" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/cargo)
+"ZA" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible/layer2,
+/obj/structure/cable/layer1,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/purple/visible,
+/obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/reactor)
+"ZD" = (
+/obj/structure/cable,
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/mule/engineering)
+"ZF" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden,
+/obj/structure/lattice/catwalk,
+/obj/machinery/overmap_bluespace_drive{
+	charges = 2
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/mule/engineering)
+"ZJ" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/mule/bridge)
+"ZO" = (
+/obj/machinery/button/door/directional/east{
+	id = "mule_storage";
+	pixel_y = 5
+	},
+/obj/machinery/button/door/directional/east{
+	id = "permashut4";
+	name = "Cell Lockdown Button";
+	pixel_y = -6;
+	req_access = list("brig")
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/mineral/plastitanium/pod/light,
+/area/shuttle/overmap_ship/mule/passage)
+"ZU" = (
+/obj/effect/turf_decal/tile/red/fourcorners,
+/obj/structure/barricade/sandbags,
+/turf/open/floor/mineral/plastitanium,
+/area/shuttle/overmap_ship/mule/cargo)
+
+(1,1,1) = {"
+jr
+jr
+jr
+PM
+PM
+rW
+rW
+rW
+PF
+PF
+pH
+PF
+Pa
+Pa
+Pa
+Pa
+Pa
+Pa
+gl
+Lc
+Lc
+Lc
+Lc
+Lc
+rW
+"}
+(2,1,1) = {"
+jr
+Zn
+Un
+HF
+PM
+PM
+qe
+PM
+PM
+aX
+sQ
+gy
+GG
+jO
+IY
+Hi
+sQ
+kM
+gl
+WF
+sU
+iI
+Dk
+Bl
+Hc
+"}
+(3,1,1) = {"
+jr
+Sd
+np
+Dy
+ZJ
+ak
+IA
+Uk
+ZJ
+nu
+SI
+pd
+Qs
+sl
+eo
+Ic
+MS
+oA
+gl
+JY
+Rq
+Te
+Dk
+Bl
+Hc
+"}
+(4,1,1) = {"
+jr
+uq
+IJ
+tU
+Vq
+bE
+Yx
+jU
+ZJ
+KU
+zn
+aL
+mh
+Ou
+ZU
+PN
+Bg
+iW
+gl
+cF
+JF
+Lz
+Dk
+Bl
+Hc
+"}
+(5,1,1) = {"
+jr
+UF
+qZ
+id
+ZJ
+EJ
+bZ
+lt
+Vq
+gN
+gj
+VK
+ae
+gS
+ii
+kO
+uC
+JA
+gl
+Yf
+JF
+PC
+Dk
+Lc
+rW
+"}
+(6,1,1) = {"
+PM
+uI
+TD
+zI
+ZJ
+iu
+bE
+xs
+ZJ
+Ia
+Kx
+uM
+gN
+Zv
+cU
+Sc
+gG
+dP
+gl
+Go
+Fm
+cD
+Dk
+rW
+rW
+"}
+(7,1,1) = {"
+PM
+ZJ
+ZJ
+Bj
+pI
+ai
+en
+ed
+ed
+ed
+ed
+ed
+en
+OW
+Qg
+Qg
+Qg
+Qg
+gl
+gl
+xv
+gl
+Dk
+rW
+rW
+"}
+(8,1,1) = {"
+rW
+PZ
+Cn
+AC
+qG
+ai
+Mn
+ed
+ip
+hu
+ip
+ed
+FC
+vy
+Qg
+qh
+ns
+ER
+gl
+UJ
+Fm
+ZF
+Dk
+Oh
+Ag
+"}
+(9,1,1) = {"
+rW
+PZ
+pT
+yy
+kL
+ai
+Eo
+ed
+DU
+vN
+tP
+ed
+hH
+Mn
+hH
+FC
+hH
+FC
+rJ
+Fm
+eA
+gu
+QF
+Oh
+Oh
+"}
+(10,1,1) = {"
+rW
+PZ
+lN
+my
+rN
+he
+FC
+ed
+ed
+HW
+ed
+ed
+LJ
+js
+jp
+ky
+jp
+ZO
+sz
+sk
+bq
+Ca
+QF
+Oh
+Ag
+"}
+(11,1,1) = {"
+rW
+PZ
+Yc
+Fr
+Sp
+ai
+hH
+FC
+sB
+Mn
+Jn
+FC
+Jn
+gJ
+Nq
+aR
+Yk
+Nq
+Nq
+AT
+bq
+fe
+Dk
+Oh
+Oh
+"}
+(12,1,1) = {"
+rW
+PZ
+HO
+li
+iq
+ai
+Qe
+zS
+jp
+hH
+DV
+ar
+WC
+Jn
+aR
+LY
+kS
+ol
+Nq
+ZD
+rt
+gl
+Dk
+rW
+rW
+"}
+(13,1,1) = {"
+Pv
+sR
+cL
+sR
+sR
+sR
+Yv
+Yv
+AO
+Ls
+Yv
+Yv
+rO
+XV
+Nq
+Gj
+wU
+Gj
+Nq
+iB
+KH
+EA
+Rb
+rW
+rW
+"}
+(14,1,1) = {"
+Pv
+WG
+cL
+BJ
+hK
+kv
+Yv
+Tf
+Xi
+PJ
+yR
+Yv
+kg
+Uq
+Nq
+Nq
+Nq
+Nq
+Nq
+Om
+ZA
+Lx
+Rb
+rW
+rW
+"}
+(15,1,1) = {"
+Pv
+SS
+cL
+VE
+di
+rq
+Yv
+TF
+mO
+Au
+tX
+Yv
+Ox
+Uq
+Ow
+rF
+Ow
+Ow
+Uv
+kA
+RT
+mW
+Rb
+sv
+rW
+"}
+(16,1,1) = {"
+Pv
+WG
+mn
+CR
+yM
+nn
+eh
+Au
+Wt
+Wt
+OL
+QY
+TM
+Uq
+iQ
+yZ
+Pd
+PI
+Uv
+Dp
+uz
+Rz
+hM
+Bl
+Hc
+"}
+(17,1,1) = {"
+Pv
+SS
+cL
+iV
+SK
+xU
+Yv
+iN
+py
+py
+py
+Yv
+Ae
+kQ
+rO
+Xy
+rO
+RC
+sv
+FU
+wS
+oY
+Rb
+Bl
+Hc
+"}
+(18,1,1) = {"
+Pv
+WG
+cL
+GN
+Bv
+xr
+TG
+TG
+wo
+wo
+TG
+TG
+aS
+hp
+rO
+Nd
+rR
+rW
+sv
+vc
+sM
+gp
+Rb
+Bl
+Hc
+"}
+(19,1,1) = {"
+Pv
+cL
+cL
+cL
+cL
+cL
+TG
+rW
+rW
+rW
+rW
+rR
+rR
+Ys
+rR
+FT
+rR
+rW
+sv
+sv
+sv
+sv
+sv
+sv
+rW
+"}

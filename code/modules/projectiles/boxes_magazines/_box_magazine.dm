@@ -217,8 +217,8 @@
 	if(!can_load(user))
 		return
 
-	if(istype(tool, /obj/item/ammo_box))
-		var/obj/item/ammo_box/other_box = tool
+	var/obj/item/ammo_box/other_box = tool
+	if(istype(other_box))
 		for(var/obj/item/ammo_casing/casing in other_box.ammo_list())
 			var/did_load = give_round(casing, replace_spent)
 			if(did_load)

@@ -319,6 +319,10 @@
 		/datum/job/blueshield = /obj/item/organ/cyberimp/arm/toolkit/flash,
 		/datum/job/magistrate = /obj/item/organ/cyberimp/arm/toolkit/paperwork,
 		/datum/job/explorer = /obj/item/organ/cyberimp/arm/toolkit/toolset,
+		/datum/job/explorer/leader = /obj/item/organ/cyberimp/arm/toolkit/paperwork,
+		/datum/job/explorer/pilot = /obj/item/organ/cyberimp/chest/thrusters,
+		/datum/job/explorer/medic = /obj/item/organ/cyberimp/eyes/hud/medical,
+		/datum/job/explorer/engineer = /obj/item/organ/cyberimp/arm/toolkit/toolset,
 		/datum/job/spacepod_technician = /obj/item/organ/cyberimp/arm/toolkit/toolset,
 		// BANDASTATION ADD - END
 	)

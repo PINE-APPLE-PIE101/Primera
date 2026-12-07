@@ -82,7 +82,9 @@
 /datum/tgui_input_keycombo/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
+		user.client?.reset_held_keys()
 		ui = new(user, src, "KeyComboModal")
+		ui.capturing_keybind = TRUE
 		ui.open()
 
 /datum/tgui_input_keycombo/ui_close(mob/user)

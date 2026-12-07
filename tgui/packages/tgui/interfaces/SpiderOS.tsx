@@ -26,13 +26,6 @@ type Data = {
   can_configure: BooleanLike;
   skin: string;
   preview_icon: string;
-  shuttle?: {
-    docked_location: string;
-    timer_str: string;
-    authorization_required: BooleanLike;
-    locked: BooleanLike;
-    locations: { id: string; name: string }[];
-  };
 };
 
 const skinOptions = [
@@ -136,15 +129,15 @@ const Programs = () => {
 };
 
 export const SpiderOS = () => {
-  const { act, data } = useBackend<Data>();
-  const { selected_programs, shuttle } = data;
+  const { data } = useBackend<Data>();
+  const { selected_programs } = data;
   const [tab, setTab] = useState('Подготовка');
   return (
     <Window width={640} height={540} title="SpiderOS" theme="hackerman">
       <Window.Content scrollable>
         {selected_programs && (
           <Tabs>
-            {['Подготовка', 'Костюм', 'Омбра'].map((name) => (
+            {['Подготовка', 'Костюм'].map((name) => (
               <Tabs.Tab
                 key={name}
                 selected={tab === name}
@@ -161,32 +154,6 @@ export const SpiderOS = () => {
             <Programs />
             <Appearance />
           </>
-        )}
-        {selected_programs && tab === 'Омбра' && (
-          <Section title="Управление шаттлом">
-            {shuttle ? (
-              <>
-                <Box mb={1}>
-                  {shuttle.docked_location} · {shuttle.timer_str}
-                </Box>
-                {shuttle.locations.map(({ id, name }) => (
-                  <Button.Confirm
-                    key={id}
-                    icon="shuttle-space"
-                    disabled={
-                      !!shuttle.locked || !!shuttle.authorization_required
-                    }
-                    confirmContent="Отправить шаттл?"
-                    onClick={() => act('move_ombra', { destination: id })}
-                  >
-                    {name}
-                  </Button.Confirm>
-                ))}
-              </>
-            ) : (
-              <NoticeBox>Нет связи с бортовой консолью.</NoticeBox>
-            )}
-          </Section>
         )}
       </Window.Content>
     </Window>

@@ -212,16 +212,29 @@
         text: "",
         theme: "",
         padding: 2,
+        updateId: 0,
+        cancelledId: 0,
         init: function (tileSize, control) {
           tooltip.tileSize = parseInt(tileSize);
           tooltip.control = control;
         },
+        cancel: function (cancelId) {
+          var parsed = parseInt(cancelId);
+          if (!isNaN(parsed)) {
+            tooltip.cancelledId = Math.max(tooltip.cancelledId, parsed);
+          }
+        },
         hide: function () {
+          tooltip.cancelledId = Math.max(tooltip.cancelledId, tooltip.updateId);
           window.location =
             "byond://winset?id=" + tooltip.control + ";is-visible=false";
         },
         updateCallback: function (map) {
-          if (typeof map === "undefined" || !map) {
+          if (
+            typeof map === "undefined" ||
+            !map ||
+            (tooltip.cancelledId >= tooltip.updateId && tooltip.updateId > 0)
+          ) {
             return false;
           }
 
@@ -382,6 +395,10 @@
             posY = posY - docHeight - realIconSizeY - tooltip.padding;
           }
 
+          if (tooltip.cancelledId >= tooltip.updateId && tooltip.updateId > 0) {
+            return false;
+          }
+
           //Actually size, move and show the tooltip box
           window.location =
             "byond://winset?id=" +
@@ -400,7 +417,11 @@
             tooltip.hide();
           });
         },
-        update: function (params, client_vw, clien_vh, text, theme, special) {
+        update: function (params, client_vw, clien_vh, text, theme, special, reqId) {
+          var parsedReqId = parseInt(reqId);
+          if (!isNaN(parsedReqId)) {
+            tooltip.updateId = parsedReqId;
+          }
           //Assign our global object
           tooltip.params = $.parseJSON(params);
           tooltip.client_view_w = parseInt(client_vw);

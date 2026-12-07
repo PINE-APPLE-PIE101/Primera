@@ -54,6 +54,14 @@
 		stack_trace("[name] template failed to initialize correctly!")
 		return
 
+	var/list/deferred_machines = list()
+	// A runtime within atom initialization must not bypass SSatoms' cleanup or strand deferred machines.
+	initialize_template_contents(bounds, deferred_machines)
+	if(length(deferred_machines))
+		SSair.finish_template_machines(deferred_machines, !QDELETED(src))
+
+/datum/map_template/proc/initialize_template_contents(list/bounds, list/deferred_machines)
+	PRIVATE_PROC(TRUE)
 	var/list/obj/machinery/atmospherics/atmos_machines = list()
 	var/list/obj/structure/cable/cables = list()
 	var/list/atom/movable/movables = list()
@@ -74,6 +82,8 @@
 			if(istype(movable_in_turf, /obj/docking_port/mobile))
 				continue // mobile docking ports need to be initialized after their template has finished loading, to ensure that their bounds are setup
 			movables += movable_in_turf
+			if(istype(movable_in_turf, /obj/machinery) && SSair.defer_template_machine(movable_in_turf))
+				deferred_machines += movable_in_turf
 			if(istype(movable_in_turf, /obj/structure/cable))
 				cables += movable_in_turf
 				continue
@@ -132,6 +142,16 @@
 
 	return level
 
+/// Detach the existing footprint and border from air processing before a yielding bulk turf replacement.
+/datum/map_template/proc/clear_atmos_for_load(turf/origin)
+	var/list/to_rebuild = SSair.adjacent_rebuild
+	for(var/turf/border_turf as anything in CORNER_BLOCK_OFFSET(origin, width + 2, height + 2, -1, -1))
+		SSair.remove_from_active(border_turf)
+		to_rebuild -= border_turf
+		for(var/turf/sub_turf as anything in border_turf.atmos_adjacent_turfs)
+			sub_turf.atmos_adjacent_turfs?.Remove(border_turf)
+		border_turf.atmos_adjacent_turfs?.Cut()
+
 /datum/map_template/proc/load(turf/T, centered = FALSE)
 	if(centered)
 		T = locate(T.x - round(width/2) , T.y - round(height/2) , T.z)
@@ -142,15 +162,7 @@
 	if((T.y+height) - 1 > world.maxy)
 		return
 
-	// Cache for sonic speed
-	var/list/to_rebuild = SSair.adjacent_rebuild
-	// iterate over turfs in the border and clear them from active atmos processing
-	for(var/turf/border_turf as anything in CORNER_BLOCK_OFFSET(T, width + 2, height + 2, -1, -1))
-		SSair.remove_from_active(border_turf)
-		to_rebuild -= border_turf
-		for(var/turf/sub_turf as anything in border_turf.atmos_adjacent_turfs)
-			sub_turf.atmos_adjacent_turfs?.Remove(border_turf)
-		border_turf.atmos_adjacent_turfs?.Cut()
+	clear_atmos_for_load(T)
 
 	// Accept cached maps, but don't save them automatically - we don't want
 	// ruins clogging up memory for the whole round.

@@ -1,0 +1,59 @@
+{
+  "config": {
+    "interface": {
+      "name": "PirateCrew"
+    },
+    "title": "Роли экипажа «Мула»",
+    "window": {
+      "size": [
+        540,
+        530
+      ]
+    }
+  },
+  "data": {
+    "seconds_left": 30,
+    "ranking": [
+      "/datum/job/away_mission/mule/captain",
+      "/datum/job/away_mission/mule/pilot",
+      "/datum/job/away_mission/mule/engineer",
+      "/datum/job/away_mission/mule/gunner",
+      "/datum/job/away_mission/mule/crew"
+    ]
+  },
+  "static_data": {
+    "jobs": [
+      {
+        "id": "/datum/job/away_mission/mule/captain",
+        "title": "Капитан «Мула»",
+        "description": "Командует судном и выбирает курс.",
+        "slots": 1
+      },
+      {
+        "id": "/datum/job/away_mission/mule/pilot",
+        "title": "Пилот «Мула»",
+        "description": "Пилотирует судно и выполняет стыковку.",
+        "slots": 1
+      },
+      {
+        "id": "/datum/job/away_mission/mule/engineer",
+        "title": "Бортинженер «Мула»",
+        "description": "Обслуживает энергосеть, двигатели и атмосферу.",
+        "slots": 1
+      },
+      {
+        "id": "/datum/job/away_mission/mule/gunner",
+        "title": "Оператор вооружения «Мула»",
+        "description": "Управляет корабельным вооружением.",
+        "slots": 1
+      },
+      {
+        "id": "/datum/job/away_mission/mule/crew",
+        "title": "Член экипажа «Мула»",
+        "description": "Выполняет поручения капитана и участвует в абордаже.",
+        "slots": 4
+      }
+    ]
+  },
+  "shared": {}
+}

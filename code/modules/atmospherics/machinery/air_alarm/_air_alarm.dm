@@ -59,6 +59,8 @@
 
 	/// Used for air alarm helper called tlv_cold_room to adjust alarm thresholds for cold room.
 	var/tlv_cold_room = FALSE
+	/// Mapping helper disables the lower temperature thresholds only.
+	var/tlv_ignore_cold = FALSE
 	/// Used for air alarm helper called tlv_kitchen to adjust temperature thresholds for kitchen.
 	var/tlv_kitchen = FALSE
 	/// Used for air alarm helper called tlv_no_ckecks to remove alarm thresholds.

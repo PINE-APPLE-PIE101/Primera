@@ -99,6 +99,8 @@ SUBSYSTEM_DEF(shuttle)
 
 	/// All of the possible supply packs that can be purchased by cargo.
 	var/list/supply_packs = list()
+	/// All registered packs, including local offers sold exclusively through trade hubs.
+	var/list/trade_hub_supply_packs = list()
 
 	/// Queued supplies to be purchased for the chef.
 	var/list/chef_groceries = list()
@@ -185,7 +187,9 @@ SUBSYSTEM_DEF(shuttle)
 		else if(pack.access_view)
 			pack.desc += " Requires [SSid_access.get_access_desc(pack.access_view)] access to purchase."
 
-		supply_packs[pack.id] = pack
+		trade_hub_supply_packs[pack.id] = pack
+		if(!(pack.order_flags & ORDER_TRADE_HUB_ONLY))
+			supply_packs[pack.id] = pack
 
 	setup_shuttles(stationary_docking_ports)
 	has_purchase_shuttle_access = init_has_purchase_shuttle_access()
@@ -196,7 +200,7 @@ SUBSYSTEM_DEF(shuttle)
 		log_mapping("No /obj/docking_port/mobile/emergency placed on the map!")
 	if(!backup_shuttle)
 		log_mapping("No /obj/docking_port/mobile/emergency/backup placed on the map!")
-	if(!supply)
+	if(!supply && SSmapping.current_map.cargo_shuttle_enabled())
 		log_mapping("No /obj/docking_port/mobile/supply placed on the map!")
 	return SS_INIT_SUCCESS
 
@@ -584,6 +588,8 @@ SUBSYSTEM_DEF(shuttle)
 		if(!istype(d) || QDELETED(d))
 			trade_blockade -= d
 	supply_blocked = trade_blockade.len
+	if(!supply)
+		return
 
 	if(supply_blocked && (supply.mode == SHUTTLE_IGNITING))
 		supply.mode = SHUTTLE_STRANDED
@@ -780,6 +786,8 @@ SUBSYSTEM_DEF(shuttle)
 
 /datum/controller/subsystem/shuttle/Recover()
 	initialized = SSshuttle.initialized
+	supply_packs = SSshuttle.supply_packs
+	trade_hub_supply_packs = SSshuttle.trade_hub_supply_packs
 	if (istype(SSshuttle.mobile_docking_ports))
 		mobile_docking_ports = SSshuttle.mobile_docking_ports
 	if (istype(SSshuttle.stationary_docking_ports))
@@ -1056,9 +1064,22 @@ SUBSYSTEM_DEF(shuttle)
 		ui = new(user, src, "ShuttleManipulator")
 		ui.open()
 
+/datum/controller/subsystem/shuttle/ui_static_data(mob/user)
+	. = ..()
+	var/list/overmap_ships = list()
+	var/list/overmap_choices = SSovermap.ship_template_choices()
+	for(var/label in overmap_choices)
+		overmap_ships += label
+	.["overmap_ships"] = overmap_ships
+
 /datum/controller/subsystem/shuttle/ui_data(mob/user)
 	var/list/data = list()
 	data["tabs"] = list("Status", "Templates", "Modification")
+	var/list/overmap_ships = list()
+	var/list/overmap_choices = SSovermap.ship_template_choices()
+	for(var/label in overmap_choices)
+		overmap_ships += label
+	data["overmap_ships"] = overmap_ships
 
 	// Templates panel
 	data["templates"] = list()
@@ -1131,6 +1152,35 @@ SUBSYSTEM_DEF(shuttle)
 	var/datum/map_template/shuttle/S = SSmapping.shuttle_templates[shuttle_id]
 
 	switch(action)
+		if("load_overmap_ship")
+			var/client/administrator = ui.user.client
+			if(!check_rights_for(administrator, R_ADMIN) || !istext(params["template"]))
+				return FALSE
+			var/list/choices = SSovermap.ship_template_choices()
+			var/map_path = choices[params["template"]]
+			if(!map_path)
+				return FALSE
+			if(!SSovermap.are_sectors_ready())
+				to_chat(administrator, span_warning("Овермапа этого раунда ещё не готова или не инициализирована."))
+				return FALSE
+			if(SSovermap.is_loading_ship())
+				to_chat(administrator, span_warning("Другой корабль уже загружается."))
+				return FALSE
+			var/admin_name = key_name(administrator)
+			var/admin_notice = key_name_admin(administrator)
+			var/obj/docking_port/mobile/overmap_ship/ship
+			var/datum/callback/authorized = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(check_rights_for), administrator, R_ADMIN)
+			try
+				ship = SSovermap.load_ship_template(map_path, validate_ship = authorized, admin_spawn = TRUE)
+			catch(var/exception/failure)
+				log_mapping("Shuttle manipulator overmap load failed for [map_path]: [failure] at [failure.file]:[failure.line]")
+			if(QDELETED(ship))
+				to_chat(administrator, span_warning("Не удалось загрузить корабль овермапы. Проверьте журнал загрузки карт."))
+				return FALSE
+			log_admin("[admin_name] loaded or reused [ship] ([ship.shuttle_id]) with the shuttle manipulator.")
+			message_admins("[admin_notice] loaded or reused [ship] ([ship.shuttle_id]) with the shuttle manipulator.")
+			to_chat(administrator, span_notice("[ship.name] доступен во вкладке Status."))
+			return TRUE
 		if("select_template")
 			if(S)
 				existing_shuttle = getShuttle(S.port_id)

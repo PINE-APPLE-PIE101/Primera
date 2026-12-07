@@ -2,6 +2,9 @@
 // Shuttle signals. this file is empty because shuttle code is ancient, feel free to
 // add more signals where its appropriate to have them
 
+/// Tile attachments are independent of the hull and each other during native shuttle movement.
+#define SEND_SHUTTLE_SIGNAL(target, sigtype, arguments...) (!target._listen_lookup?[sigtype] ? NONE : target.send_shuttle_signal(sigtype, list(target, ##arguments)))
+
 /// Called when the shuttle tries to move. Do not return anything to continue with default behaviour (always allow) : ()
 #define COMSIG_SHUTTLE_SHOULD_MOVE "shuttle_should_move"
 	/// Return this when the shuttle move should be blocked.

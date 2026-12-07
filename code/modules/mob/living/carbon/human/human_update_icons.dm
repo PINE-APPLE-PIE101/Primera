@@ -179,6 +179,11 @@ There are several things that need to be remembered:
 /mob/living/carbon/human/update_worn_gloves()
 	remove_overlay(GLOVES_LAYER)
 	hud_used?.update_inventory_slot(ITEM_SLOT_GLOVES)
+	// A moth's inner gauntlets are drawn on the chest's front layer.
+	if(dna?.species?.id == SPECIES_MOTH)
+		var/obj/item/bodypart/chest/chest = get_bodypart(BODY_ZONE_CHEST)
+		if(istype(chest, /obj/item/bodypart/chest/moth) && chest.get_cache_key() != icon_render_keys[BODY_ZONE_CHEST])
+			update_body_parts()
 
 	//Bloody hands begin
 	if(isnull(gloves))
@@ -212,6 +217,20 @@ There are several things that need to be remembered:
 	// AI EDIT END
 	// BANDASTATION EDIT END - Species clothing icons
 
+	var/missing_side
+	var/mask_file = 'icons/effects/effects.dmi'
+	if(dna?.species?.id == SPECIES_MOTH && istype(gloves, /obj/item/clothing/gloves/mod) && icon_exists(species_icon, "missingl"))
+		// The chest hands wear their own gauntlets and count toward num_hands.
+		mask_file = species_icon
+		var/obj/item/bodypart/left_arm = get_bodypart(BODY_ZONE_L_ARM)
+		var/obj/item/bodypart/right_arm = get_bodypart(BODY_ZONE_R_ARM)
+		if(!left_arm && !right_arm)
+			return
+		if(!left_arm || !right_arm)
+			missing_side = left_arm ? "r" : "l"
+	else if(num_hands < default_num_hands)
+		missing_side = has_left_hand(check_disabled = FALSE) ? "r" : "l"
+
 	// AI EDIT START - Pass the actual equipment slot to worn rendering
 	var/mutable_appearance/gloves_overlay = gloves.build_worn_icon(default_layer = GLOVES_LAYER, default_icon_file = icon_file, override_file = species_icon, bodyshape = bodyshape, slot_id = ITEM_SLOT_GLOVES) // BANDASTATION EDIT - Species clothing icons
 	// AI EDIT END
@@ -222,18 +241,15 @@ There are several things that need to be remembered:
 		feature_y_offset = max(my_hand.worn_glove_offset?.get_offset()["y"], feature_y_offset)
 
 	gloves_overlay.pixel_z += feature_y_offset
-	apply_height(gloves_overlay, LOWER_BODY)
+	apply_height(gloves_overlay, HAS_TRAIT(worn_item, TRAIT_WORN_FULL_BODY_HEIGHT) ? ENTIRE_BODY : LOWER_BODY)
 
-	// We dont have any >2 hands human species (and likely wont ever), so theres no point in splitting this because:
-	// It will only run if the left hand OR the right hand is missing, and it wont run if both are missing because you cant wear gloves with no arms
-	// (unless admins mess with this then its their fault)
-	if(num_hands < default_num_hands)
+	if(missing_side)
 		var/static/atom/movable/alpha_filter_target
 		if(isnull(alpha_filter_target))
 			alpha_filter_target = new(null)
-		alpha_filter_target.icon = 'icons/effects/effects.dmi'
-		alpha_filter_target.icon_state = "missing[!has_left_hand(check_disabled = FALSE) ? "l" : "r"]"
-		alpha_filter_target.render_target = "*MissGlove [REF(src)] [!has_left_hand(check_disabled = FALSE) ? "L" : "R"]"
+		alpha_filter_target.icon = mask_file
+		alpha_filter_target.icon_state = "missing[missing_side]"
+		alpha_filter_target.render_target = "*MissGlove [REF(src)] [uppertext(missing_side)]"
 		gloves_overlay.add_overlay(alpha_filter_target)
 		gloves_overlay.filters += filter(type="alpha", render_source=alpha_filter_target.render_target, y=feature_y_offset, flags=MASK_INVERSE)
 
@@ -345,7 +361,7 @@ There are several things that need to be remembered:
 
 		// BANDASTATION EDIT START - Species clothing icons
 		// AI EDIT START - Match the fitted sprite to the slot-specific worn state
-		var/species_icon = shoes.get_species_worn_icon(dna?.species?.id, shoes.get_worn_icon_state(ITEM_SLOT_FEET), ITEM_SLOT_FEET)
+		var/species_icon = shoes.get_species_worn_icon(dna?.species?.id, shoes.get_worn_icon_state(ITEM_SLOT_FEET), ITEM_SLOT_FEET, bodyshape)
 		// AI EDIT END
 		// BANDASTATION EDIT END - Species clothing icons
 
@@ -359,7 +375,8 @@ There are several things that need to be remembered:
 			feature_y_offset = max(my_leg?.worn_foot_offset?.get_offset()["y"], feature_y_offset)
 
 		shoes_overlay.pixel_z += feature_y_offset
-		// apply_height(shoes_overlay, NO_MODIFY) // Shoes are rooted
+		if(HAS_TRAIT(worn_item, TRAIT_WORN_FULL_BODY_HEIGHT))
+			apply_height(shoes_overlay, ENTIRE_BODY)
 		overlays_standing[SHOES_LAYER] = shoes_overlay
 
 	apply_overlay(SHOES_LAYER)
@@ -504,7 +521,7 @@ There are several things that need to be remembered:
 		apply_height(suit_overlay, ENTIRE_BODY, worn_clothing = TRUE)
 		var/obj/item/bodypart/chest/my_chest = get_bodypart(BODY_ZONE_CHEST)
 		my_chest?.worn_suit_offset?.apply_offset(suit_overlay)
-		overlays_standing[SUIT_LAYER] = suit_overlay
+		overlays_standing[SUIT_LAYER] = get_expedition_suit_overlays(my_chest, icon_file, suit_overlay)
 
 	apply_overlay(SUIT_LAYER)
 
@@ -990,6 +1007,7 @@ generate/load female uniform sprites matching all previously decided variables
 /mob/living/carbon/human/proc/apply_height_filter(image/appearance, render_height)
 	PRIVATE_PROC(TRUE)
 
+	// The cut masks use green 1, the same distance from neutral 128 as green 255, to shift whole pixels.
 	var/static/icon/cut_torso_mask = icon('icons/effects/cut.dmi', "Cut1")
 	var/static/icon/cut_legs_mask = icon('icons/effects/cut.dmi', "Cut2")
 	var/static/icon/lenghten_torso_mask = icon('icons/effects/cut.dmi', "Cut3")

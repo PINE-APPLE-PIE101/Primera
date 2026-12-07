@@ -1,0 +1,2122 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/machinery/door/airlock/highsecurity{
+	dir = 4;
+	name = "Кают-компания";
+	req_access = list("cent_specops");
+	req_one_access = list()
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/mess)
+"ab" = (
+/obj/machinery/ship_engine/thruster/directional/west,
+/obj/structure/window/reinforced/plasma/spawner/directional/south,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"ac" = (
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/directional/north{
+	start_charge = 100;
+	req_access = list()
+	},
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"ad" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/structure/chair/comfy/shuttle/tactical,
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"ae" = (
+/obj/machinery/power/terminal{
+	dir = 4;
+	cable_layer = 1
+	},
+/obj/structure/cable/layer1,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"af" = (
+/obj/machinery/power/smes/engineering,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"ag" = (
+/obj/effect/spawner/structure/window/reinforced/plasma,
+/obj/machinery/door/poddoor/shutters/radiation/preopen{
+	id = "raven_core_shutters"
+	},
+/obj/machinery/atmospherics/pipe/heat_exchanging/junction/layer2{
+	dir = 8;
+	color = "#00FFFF"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"ah" = (
+/obj/machinery/power/terminal{
+	dir = 4;
+	cable_layer = 1
+	},
+/obj/structure/cable/layer1,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"ai" = (
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"aj" = (
+/obj/machinery/sleeper/syndie/fullupgrade/nt,
+/turf/open/floor/iron/white/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"ak" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/dark_red/full,
+/obj/machinery/telecomms/allinone/ship,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"al" = (
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/dark_red/full,
+/obj/machinery/computer/overmap_drop_pod_console,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"am" = (
+/obj/structure/closet/secure_closet{
+	name = "Патрульное снаряжение";
+	icon_state = "armory";
+	req_access = list("nt_patrol_armory")
+	},
+/obj/item/clothing/suit/armor/vest/marine/security,
+/obj/item/clothing/head/helmet/marine/security,
+/obj/effect/spawner/random/armory/barrier_grenades/six,
+/obj/item/clothing/suit/armor/riot,
+/obj/item/clothing/head/helmet/toggleable/riot,
+/obj/item/shield/riot,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/directional/south,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/armory)
+"an" = (
+/obj/structure/bed,
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 8
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/barracks)
+"ao" = (
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 1
+	},
+/obj/structure/rack/gunrack,
+/obj/effect/spawner/armory_spawn/red_armory,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/armory)
+"ap" = (
+/obj/structure/closet/wall/security/directional/east{
+	dir = 1;
+	pixel_y = 34;
+	pixel_x = 0
+	},
+/obj/effect/turf_decal/tile/red/opposingcorners,
+/turf/open/floor/iron/dark/small,
+/area/shuttle/overmap_ship/nt_patrol/armory)
+"aq" = (
+/obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"ar" = (
+/obj/effect/turf_decal/tile/dark_blue/full,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"as" = (
+/obj/effect/landmark/away_mission/nt_patrol_pilot,
+/obj/structure/chair/comfy/shuttle{
+	dir = 1
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"at" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/light/directional/south,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 4
+	},
+/obj/structure/sign/warning/vacuum/directional/south,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/nt_patrol/eva)
+"au" = (
+/obj/structure/table/reinforced,
+/obj/item/binoculars,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"av" = (
+/obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"aw" = (
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"ax" = (
+/obj/machinery/atmospherics/components/unary/outlet_injector/on/layer2{
+	dir = 1
+	},
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"ay" = (
+/obj/effect/landmark/away_mission/nt_patrol_commander,
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/machinery/holopad/ship,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"az" = (
+/obj/effect/turf_decal/tile/dark_blue/full,
+/obj/machinery/computer/overmap_navigation,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"aA" = (
+/obj/effect/turf_decal/tile/dark_blue/full,
+/obj/machinery/computer/overmap_bluespace,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"aC" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
+/obj/structure/window/reinforced/plasma/spawner/directional/south,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"aD" = (
+/obj/effect/turf_decal/tile/brown/full,
+/obj/machinery/computer/overmap_engine_console,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"aE" = (
+/obj/structure/table/reinforced,
+/obj/machinery/fax{
+	name = "Факс патруля НТ";
+	fax_name = "Патруль НТ — мостик";
+	pixel_y = 11
+	},
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 4
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"aF" = (
+/obj/structure/window/reinforced/plasma/spawner/directional/north,
+/obj/machinery/overmap_autocannon_loader/compact,
+/obj/effect/turf_decal/stripes/box,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"aG" = (
+/obj/machinery/overmap_autocannon/heavy/plasma{
+	dir = 1
+	},
+/obj/structure/window/reinforced/plasma/spawner/directional/south,
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 4
+	},
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"aH" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/cable,
+/obj/structure/cable/layer1,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"aI" = (
+/obj/machinery/overmap_autocannon/heavy{
+	dir = 1
+	},
+/obj/structure/window/reinforced/plasma/spawner/directional/south,
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 8
+	},
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"aJ" = (
+/obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/mess)
+"aK" = (
+/obj/effect/spawner/structure/window/reinforced/plasma,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"aL" = (
+/obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/barracks)
+"aM" = (
+/obj/machinery/atmospherics/components/tank/air/layer4{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"aN" = (
+/obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/armory)
+"aO" = (
+/obj/effect/turf_decal/tile/red/opposingcorners,
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 8
+	},
+/turf/open/floor/iron/dark/small,
+/area/shuttle/overmap_ship/nt_patrol/armory)
+"aP" = (
+/obj/machinery/computer/overmap_weapon_console,
+/obj/structure/cable,
+/obj/effect/turf_decal/tile/dark_red/full,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"aQ" = (
+/obj/machinery/atmospherics/components/unary/ship_engine_heater,
+/obj/structure/window/reinforced/plasma/spawner/directional/north,
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"aR" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/machinery/door/firedoor,
+/obj/machinery/door/airlock/highsecurity{
+	dir = 1;
+	name = "Машинное отделение";
+	req_access = list("cent_specops");
+	req_one_access = list()
+	},
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"aS" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/cable/layer1,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/purple/visible,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"aT" = (
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 1
+	},
+/obj/structure/table/reinforced,
+/obj/machinery/recharger,
+/obj/item/storage/box/handcuffs{
+	pixel_y = 3;
+	pixel_x = 14
+	},
+/obj/item/holosign_creator/security{
+	pixel_x = 15;
+	pixel_y = 6
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/armory)
+"aU" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"aV" = (
+/obj/effect/turf_decal/tile/red/opposingcorners,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/cable,
+/obj/machinery/firealarm/directional/west,
+/turf/open/floor/iron/dark/small,
+/area/shuttle/overmap_ship/nt_patrol/armory)
+"aW" = (
+/obj/effect/spawner/structure/window/reinforced/plasma,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/door/poddoor/shutters/radiation/preopen{
+	id = "raven_core_shutters"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"aX" = (
+/obj/machinery/atmospherics/components/trinary/filter/flipped/on/layer2{
+	dir = 1;
+	filter_type = list(/datum/gas/oxygen,/datum/gas/nitrogen);
+	name = "air filter"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"aY" = (
+/turf/template_noop,
+/area/template_noop)
+"aZ" = (
+/obj/structure/cable,
+/obj/machinery/computer/monitor,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"bb" = (
+/obj/structure/window/reinforced/plasma/spawner/directional/south,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
+/obj/structure/window/reinforced/plasma/spawner/directional/west,
+/obj/machinery/door/poddoor/preopen{
+	id = "engine_windows";
+	name = "Engines Blast Door"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"bc" = (
+/obj/structure/closet/wall/emergency/directional/north,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"bd" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"be" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/door/airlock/highsecurity{
+	dir = 4;
+	name = "Казарма";
+	req_access = list("cent_specops");
+	req_one_access = list()
+	},
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/barracks)
+"bf" = (
+/obj/structure/cable,
+/obj/machinery/light/directional/north,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"bg" = (
+/obj/machinery/light/warm/directional/south,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/mess)
+"bh" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/turf_decal/stripes/corner{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"bi" = (
+/obj/machinery/atmospherics/components/unary/portables_connector/layer2{
+	pipe_color = "#00FFFF";
+	color = "#00FFFF"
+	},
+/obj/machinery/portable_atmospherics/canister/nitrogen,
+/obj/effect/turf_decal/stripes/box,
+/obj/structure/extinguisher_cabinet/directional/north,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"bj" = (
+/obj/effect/landmark/away_mission/nt_patrol_officer,
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/directional/south{
+	start_charge = 100;
+	req_access = list()
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/iron/dark/small,
+/area/shuttle/overmap_ship/nt_patrol/barracks)
+"bl" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/landmark/away_mission/nt_patrol_officer,
+/obj/machinery/firealarm/directional/west,
+/turf/open/floor/iron/dark/small,
+/area/shuttle/overmap_ship/nt_patrol/barracks)
+"bm" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	pipe_color = "#00FFFF";
+	color = "#00FFFF";
+	dir = 1
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 1
+	},
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"bn" = (
+/obj/machinery/light/cold/directional/east,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"bo" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	dir = 5;
+	pipe_color = "#00FFFF";
+	color = "#00FFFF"
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 10
+	},
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"bp" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
+/obj/effect/spawner/structure/window/reinforced/plasma,
+/obj/machinery/door/poddoor/shutters/radiation/preopen{
+	id = "raven_core_shutters"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"bq" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	pipe_color = "#00FFFF";
+	color = "#00FFFF";
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/line,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"br" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	pipe_color = "#00FFFF";
+	color = "#00FFFF";
+	dir = 1
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 1
+	},
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"bs" = (
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 1
+	},
+/obj/structure/table/reinforced,
+/obj/item/mod/control/pre_equipped/responsory,
+/obj/item/mod/control/pre_equipped/responsory{
+	pixel_y = 6
+	},
+/obj/machinery/light/directional/south,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/armory)
+"bt" = (
+/obj/effect/landmark/away_mission/nt_patrol_officer,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/mess)
+"bu" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	pipe_color = "#00FFFF";
+	color = "#00FFFF";
+	dir = 8
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"bv" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/obj/structure/cable/layer1,
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	pipe_color = "#00FFFF";
+	color = "#00FFFF";
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/purple/visible,
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"bw" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	pipe_color = "#00FFFF";
+	color = "#00FFFF";
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"bx" = (
+/obj/structure/bed,
+/obj/machinery/light/directional/north,
+/obj/machinery/ship_engine/thruster/directional/northeast,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/barracks)
+"by" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"bz" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"bA" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
+/obj/structure/window/reinforced/plasma/spawner/directional/south,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"bB" = (
+/obj/structure/cable/layer1,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"bC" = (
+/obj/effect/landmark/away_mission/nt_patrol_engineer,
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"bD" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/purple/visible,
+/obj/machinery/airalarm/directional/south,
+/obj/structure/cable,
+/obj/effect/mapping_helpers/airalarm/tlv_ignore_cold,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"bE" = (
+/obj/structure/sign/nanotrasen,
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/nt_patrol/barracks)
+"bF" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 8
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"bG" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	pipe_color = "#00FFFF";
+	color = "#00FFFF";
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/line,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"bH" = (
+/obj/machinery/door/airlock/highsecurity{
+	dir = 4;
+	name = "Медотсек";
+	req_access = list("cent_specops");
+	req_one_access = list()
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"bI" = (
+/obj/effect/turf_decal/stripes/full,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"bJ" = (
+/obj/structure/cable/layer1,
+/obj/machinery/atmospherics/components/binary/overmap_fusion_core/plasma/turbine,
+/obj/effect/turf_decal/stripes/full,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"bK" = (
+/obj/machinery/light/directional/east,
+/obj/effect/turf_decal/loading_area{
+	dir = 1
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"bL" = (
+/obj/structure/window/reinforced/plasma/spawner/directional/north,
+/obj/machinery/overmap_autocannon_loader/plasma,
+/obj/effect/turf_decal/stripes/box,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"bM" = (
+/obj/machinery/door/airlock/highsecurity{
+	dir = 4;
+	name = "Оружейная";
+	req_access = list("cent_specops")
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/armory)
+"bN" = (
+/obj/machinery/overmap_bluespace_drive{
+	charges = 2
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"bO" = (
+/obj/machinery/atmospherics/components/unary/thermomachine/freezer/on/layer2{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"bP" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 1
+	},
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/mess)
+"bQ" = (
+/obj/effect/turf_decal/tile/brown/full,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"bR" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 1
+	},
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/mess)
+"bS" = (
+/obj/structure/chair/comfy/shuttle{
+	dir = 8
+	},
+/obj/machinery/airalarm/directional/north{
+	req_access = list()
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/iron/dark/small,
+/area/shuttle/overmap_ship/nt_patrol/mess)
+"bT" = (
+/obj/effect/turf_decal/stripes/white/line,
+/obj/machinery/ship_engine/thruster/directional/northwest,
+/obj/machinery/vending/medical{
+	all_products_free = 1
+	},
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"bU" = (
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/iron/dark/small,
+/area/shuttle/overmap_ship/nt_patrol/mess)
+"bV" = (
+/obj/machinery/atmospherics/components/unary/ship_engine_heater,
+/obj/structure/window/reinforced/plasma/spawner/directional/east,
+/obj/structure/window/reinforced/plasma/spawner/directional/north,
+/obj/machinery/door/poddoor/preopen{
+	id = "engine_windows";
+	name = "Engines Blast Door"
+	},
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"bW" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"bX" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"bY" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"bZ" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 1
+	},
+/obj/structure/sign/departments/bar/directional/west,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"ca" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"cb" = (
+/obj/structure/chair/comfy/shuttle{
+	dir = 4
+	},
+/obj/machinery/firealarm/directional/north,
+/turf/open/floor/iron/dark/small,
+/area/shuttle/overmap_ship/nt_patrol/mess)
+"cc" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/turf_decal/tile/blue/opposingcorners,
+/turf/open/floor/iron/white/textured,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"cd" = (
+/obj/effect/turf_decal/stripes/white/line,
+/obj/structure/closet/wall/medical/directional/north,
+/obj/structure/table/reinforced,
+/obj/item/storage/medkit/regular,
+/obj/item/storage/medkit/brute{
+	pixel_y = 5
+	},
+/obj/item/reagent_containers/cup/bottle/morphine,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"ce" = (
+/obj/structure/sign/nanotrasen/directional/north,
+/obj/effect/turf_decal/tile/blue/half/contrasted{
+	dir = 8
+	},
+/obj/structure/sign/departments/medbay/directional/west,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"cf" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4,
+/obj/effect/turf_decal/stripes/white/line,
+/obj/machinery/stasis,
+/obj/machinery/airalarm/directional/north,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"cg" = (
+/obj/effect/turf_decal/tile/dark_blue/full,
+/obj/machinery/button/door{
+	id = "spaceproto_raven_escape_cockpit_windows";
+	name = "Cockpit Window Blast Doors";
+	pixel_x = -7;
+	req_one_access = list("command","explorer")
+	},
+/obj/structure/table/reinforced,
+/obj/item/assembly/signaler/anomaly/bluespace{
+	pixel_y = 7
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"ch" = (
+/obj/effect/spawner/structure/window/reinforced/plasma,
+/obj/machinery/door/poddoor/shutters/radiation/preopen{
+	id = "raven_core_shutters"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"ci" = (
+/obj/structure/cable/layer1,
+/obj/machinery/door/airlock/highsecurity{
+	dir = 1;
+	name = "Машинное отделение";
+	req_access = list("cent_specops");
+	req_one_access = list()
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/purple/visible,
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/door/poddoor/shutters/radiation/preopen{
+	id = "raven_core_shutters"
+	},
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"cj" = (
+/obj/effect/turf_decal/loading_area{
+	dir = 1
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"ck" = (
+/obj/machinery/photocopier/gratis/prebuilt,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"cl" = (
+/obj/structure/sign/nanotrasen,
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"cm" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
+/obj/effect/landmark/away_mission/nt_patrol_officer,
+/obj/machinery/airalarm/directional/east{
+	req_access = list()
+	},
+/turf/open/floor/iron/dark/small,
+/area/shuttle/overmap_ship/nt_patrol/barracks)
+"cn" = (
+/obj/effect/turf_decal/loading_area{
+	dir = 1
+	},
+/obj/machinery/light/directional/east,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"co" = (
+/obj/structure/sign/departments/security/directional/south,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"cp" = (
+/obj/machinery/atmospherics/components/tank/air/layer2{
+	dir = 8;
+	starting_pressure_percent = 0;
+	name = "waste gas tank"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cq" = (
+/obj/machinery/overmap_drop_launcher,
+/obj/effect/turf_decal/stripes/box,
+/turf/open/floor/iron/dark/small,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"cr" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	dir = 9;
+	color = "#00FFFF";
+	pipe_color = "#00FFFF"
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 6
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"cs" = (
+/obj/machinery/atmospherics/components/binary/pump/on/layer4{
+	dir = 8;
+	target_pressure = 506.625
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"ct" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
+/obj/effect/spawner/structure/window/reinforced/plasma,
+/obj/machinery/door/poddoor/shutters/radiation/preopen{
+	id = "raven_core_shutters"
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"cu" = (
+/obj/structure/window/reinforced/plasma/spawner/directional/south,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
+/obj/machinery/door/poddoor/preopen{
+	id = "engine_windows";
+	name = "Engines Blast Door"
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cv" = (
+/obj/machinery/light/directional/west,
+/obj/effect/turf_decal/tile/blue/half/contrasted{
+	dir = 8
+	},
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"cw" = (
+/obj/structure/rack/gunrack,
+/obj/effect/spawner/armory_spawn/red_armory,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 1
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/armory)
+"cx" = (
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4,
+/obj/effect/turf_decal/stripes/box,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/nt_patrol/eva)
+"cy" = (
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"cz" = (
+/obj/structure/window/reinforced/plasma/spawner/directional/south,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
+/obj/structure/window/reinforced/plasma/spawner/directional/east,
+/obj/machinery/door/poddoor/preopen{
+	id = "engine_windows";
+	name = "Engines Blast Door"
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cA" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cB" = (
+/obj/structure/table/reinforced,
+/obj/item/storage/toolbox/mechanical,
+/obj/item/stack/sheet/iron/fifty{
+	pixel_x = 8
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cC" = (
+/obj/machinery/atmospherics/pipe/smart/simple/cyan/visible/layer2,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cD" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cE" = (
+/obj/machinery/airalarm/directional/north{
+	req_access = list()
+	},
+/obj/effect/turf_decal/tile/red/opposingcorners,
+/turf/open/floor/iron/dark/small,
+/area/shuttle/overmap_ship/nt_patrol/armory)
+"cF" = (
+/obj/effect/turf_decal/tile/brown/full,
+/obj/machinery/computer/overmap_combat_power_console,
+/obj/structure/cable,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"cG" = (
+/obj/structure/window/reinforced/plasma/spawner/directional/north,
+/obj/machinery/atmospherics/components/unary/ship_engine_heater,
+/obj/structure/window/reinforced/plasma/spawner/directional/west,
+/obj/machinery/door/poddoor/preopen{
+	id = "engine_windows";
+	name = "Engines Blast Door"
+	},
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"cH" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/purple/visible,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cI" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{
+	dir = 6;
+	pipe_color = "#00FFFF";
+	color = "#00FFFF"
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 9
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/button/door/directional/north{
+	id = "raven_core_shutters";
+	name = "Core Shutters";
+	pixel_y = 39
+	},
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/effect/mapping_helpers/apc/full_charge,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"cJ" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/purple/visible,
+/obj/structure/cable,
+/obj/structure/sign/warning/cold_temp/directional/south,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cK" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/components/binary/pump/on/cyan/visible/layer2,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cL" = (
+/obj/machinery/computer/overmap_transponder/nt_patrol,
+/obj/effect/turf_decal/tile/brown/full,
+/obj/machinery/overmap_cruise_controller/directional/north{
+	pixel_y = 29
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"cM" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"cN" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/cable/layer1,
+/obj/machinery/power/apc/auto_name/directional/south,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/mapping_helpers/apc/full_charge,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cO" = (
+/obj/effect/turf_decal/tile/dark_blue/full,
+/obj/machinery/computer/overmap_fusion_monitor,
+/obj/structure/cable,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"cP" = (
+/obj/machinery/portable_atmospherics/canister/plasma,
+/obj/effect/turf_decal/stripes/box,
+/obj/machinery/atmospherics/components/unary/portables_connector/visible,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cQ" = (
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cR" = (
+/obj/machinery/light/directional/east,
+/obj/machinery/overmap_combat_power,
+/obj/effect/turf_decal/stripes/box,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cS" = (
+/obj/machinery/light/directional/west,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cT" = (
+/obj/structure/sign/nanotrasen/directional/north,
+/obj/structure/chair/comfy/shuttle/tactical,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"cU" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cV" = (
+/obj/effect/turf_decal/bot,
+/obj/machinery/light/directional/north,
+/obj/machinery/atmospherics/components/unary/thermomachine/heater/on/layer4,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cX" = (
+/obj/machinery/recharge_station,
+/obj/structure/extinguisher_cabinet/directional/west,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cY" = (
+/obj/structure/closet/wall/fire/directional/north,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"cZ" = (
+/obj/machinery/light/directional/north,
+/obj/machinery/button/door/directional/north{
+	id = "raven_core_shutters";
+	name = "Core Shutters";
+	pixel_x = 6
+	},
+/obj/machinery/button/door/directional/north{
+	id = "engine_windows";
+	name = "Engine Shuttlers";
+	pixel_x = -6
+	},
+/obj/machinery/portable_atmospherics/canister/plasma,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"da" = (
+/obj/machinery/computer/overmap_fusion_monitor,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"db" = (
+/obj/structure/table/reinforced,
+/obj/effect/spawner/surgery_tray/full/deployed,
+/turf/open/floor/iron/white/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"dd" = (
+/obj/structure/table/reinforced,
+/obj/item/paper_bin,
+/obj/item/pen,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"de" = (
+/obj/machinery/computer/operating,
+/turf/open/floor/iron/white/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"df" = (
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/directional/south,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"dg" = (
+/obj/structure/cable,
+/obj/effect/mapping_helpers/airlock/autoname,
+/obj/machinery/door/airlock/highsecurity{
+	dir = 4;
+	name = "Внутренний шлюз ВКД";
+	req_access = list("cent_specops");
+	req_one_access = list()
+	},
+/obj/effect/mapping_helpers/airlock/cyclelink_helper{
+	dir = 8
+	},
+/obj/machinery/door/firedoor,
+/obj/effect/turf_decal/stripes/box,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"dh" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/cable/layer1,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"di" = (
+/obj/structure/sign/nanotrasen,
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"dk" = (
+/obj/structure/closet/wall/emergency/directional/north,
+/obj/machinery/computer/monitor,
+/obj/structure/cable/layer1,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"dn" = (
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"dp" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{
+	dir = 1;
+	pipe_color = "#00FFFF";
+	color = "#00FFFF"
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 5
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/airalarm/directional/north,
+/obj/effect/mapping_helpers/airalarm/tlv_no_checks,
+/turf/open/floor/engine,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"ds" = (
+/obj/machinery/ship_engine/thruster/directional/west,
+/obj/structure/table,
+/obj/machinery/microwave,
+/turf/open/floor/iron/dark/small,
+/area/shuttle/overmap_ship/nt_patrol/mess)
+"du" = (
+/obj/machinery/ship_engine/thruster/directional/west,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 4
+	},
+/turf/open/floor/iron/white/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"dv" = (
+/obj/machinery/ship_engine/thruster/directional/east,
+/obj/structure/closet/wall/nanotrasen/directional/south,
+/obj/effect/turf_decal/tile/dark_red/full,
+/obj/structure/chair/comfy/shuttle{
+	dir = 1
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"dw" = (
+/obj/structure/table,
+/obj/machinery/coffeemaker,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/mess)
+"dx" = (
+/obj/machinery/ship_engine/thruster/directional/east,
+/obj/machinery/overmap_ship_shield,
+/obj/effect/turf_decal/stripes/box,
+/obj/structure/cable,
+/obj/structure/window/reinforced/plasma/spawner/directional/south,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"dy" = (
+/obj/machinery/ship_engine/thruster/directional/east,
+/obj/effect/turf_decal/tile/red/opposingcorners,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 1
+	},
+/obj/item/storage/box/beanbag,
+/obj/item/ammo_box/magazine/cm5,
+/obj/item/ammo_box/magazine/wt550m9,
+/obj/item/ammo_box/magazine/recharge,
+/obj/item/ammo_box/magazine/recharge,
+/obj/item/stack/overmap_autocannon_shell/plasma/full,
+/obj/item/stack/overmap_autocannon_shell/heavy{
+	amount = 8
+	},
+/obj/item/stack/overmap_autocannon_shell/heavy{
+	amount = 8
+	},
+/obj/structure/closet/crate/secure/weapon{
+	name = "Боезапас патрульного эсминца";
+	req_access = list("cent_specops")
+	},
+/obj/item/stack/overmap_autocannon_shell/heavy{
+	amount = 8
+	},
+/obj/item/stack/overmap_autocannon_shell/heavy{
+	amount = 8
+	},
+/obj/item/stack/overmap_autocannon_shell/heavy{
+	amount = 8
+	},
+/obj/item/stack/overmap_autocannon_shell/plasma/full,
+/turf/open/floor/iron/dark/small,
+/area/shuttle/overmap_ship/nt_patrol/armory)
+"dz" = (
+/obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/mess)
+"dA" = (
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/nt_patrol/barracks)
+"dC" = (
+/obj/structure/table/wood,
+/obj/item/storage/box/donkpockets,
+/turf/open/floor/iron/dark/small,
+/area/shuttle/overmap_ship/nt_patrol/mess)
+"dI" = (
+/obj/structure/cable,
+/obj/structure/extinguisher_cabinet/directional/north,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"dJ" = (
+/obj/machinery/airalarm/directional/north{
+	req_access = list()
+	},
+/obj/structure/cable,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"dK" = (
+/obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
+/obj/machinery/door/poddoor/preopen{
+	id = "spaceproto_raven_escape_cockpit_windows";
+	name = "Cockpit Blast Door"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"ev" = (
+/obj/structure/table/optable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/light/cold/no_nightlight/directional/north,
+/turf/open/floor/iron/white/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"fB" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/nt_patrol/engineering/reactor)
+"iG" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/effect/turf_decal/stripes/line,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"iM" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 4
+	},
+/obj/structure/closet/wall/medical/doctor/directional/south,
+/turf/open/floor/iron/white/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"iU" = (
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"jy" = (
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"jW" = (
+/obj/effect/turf_decal/tile/blue/opposingcorners,
+/turf/open/floor/iron/white/textured,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"kg" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"kP" = (
+/obj/structure/cable,
+/obj/machinery/firealarm/directional/north,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"mX" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/iron/white/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"nK" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/turf_decal/tile/blue/fourcorners,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"oi" = (
+/obj/effect/landmark/away_mission/nt_patrol_officer,
+/obj/machinery/light/cold/directional/south,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"oQ" = (
+/obj/machinery/door/airlock/highsecurity{
+	dir = 1;
+	name = "Мостик";
+	req_access = list("cent_specops");
+	req_one_access = list()
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"pW" = (
+/obj/machinery/door/airlock/highsecurity{
+	dir = 1;
+	name = "Операционная";
+	req_access = list("cent_specops");
+	req_one_access = list()
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/iron/white/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"rQ" = (
+/obj/machinery/light/directional/north,
+/obj/structure/closet/wall/emergency/directional/north,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"se" = (
+/obj/machinery/door/airlock/overmap_docking/ship{
+	dir = 8;
+	req_access = list("cent_specops");
+	req_one_access = list();
+	require_gangway_access = 1
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"ss" = (
+/obj/machinery/power/shuttle_engine/propulsion/standard,
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"sv" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
+/obj/machinery/computer/cryopod/directional/north,
+/obj/effect/turf_decal/stripes/white/line,
+/obj/structure/bed/medical/anchored,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"sV" = (
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/directional/south{
+	start_charge = 100;
+	req_access = list()
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/turf_decal/tile/blue/opposingcorners,
+/turf/open/floor/iron/white/textured,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"tJ" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"vF" = (
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"wh" = (
+/obj/effect/turf_decal/stripes/white/line,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"wF" = (
+/obj/structure/closet/wall/emergency/directional/south,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"wJ" = (
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"yi" = (
+/obj/machinery/overmap_autocannon/laser{
+	dir = 1
+	},
+/obj/effect/turf_decal/stripes/white/end{
+	dir = 1
+	},
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"yw" = (
+/obj/machinery/door/airlock/overmap_docking/ship{
+	dir = 4;
+	req_access = list("cent_specops");
+	req_one_access = list();
+	require_gangway_access = 1
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/airlock/autoname,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"yT" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"zL" = (
+/obj/structure/extinguisher_cabinet/directional/south,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"BI" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/nt_patrol/barracks)
+"BX" = (
+/obj/docking_port/mobile/overmap_ship{
+	name = "Патрульный эсминец НТ";
+	shuttle_id = "nt_patrol_destroyer";
+	combat_power_managed = 1;
+	area_type = /area/shuttle/overmap_ship/nt_patrol;
+	spawn_sector_x = 380;
+	spawn_sector_y = -120
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"Gd" = (
+/obj/effect/turf_decal/loading_area{
+	dir = 1
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"Hw" = (
+/obj/structure/overmap_autocannon_barrel{
+	dir = 1
+	},
+/obj/effect/turf_decal/stripes/white/end{
+	dir = 1
+	},
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"Jl" = (
+/obj/machinery/power/shuttle_engine/large/standard,
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"JR" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"Mb" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/nt_patrol/eva)
+"Mj" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"NZ" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"On" = (
+/obj/effect/turf_decal/stripes/line,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"OE" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/nt_patrol/armory)
+"OK" = (
+/obj/machinery/firealarm/directional/south,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"Pc" = (
+/obj/structure/overmap_autocannon_barrel/plasma{
+	dir = 1
+	},
+/obj/effect/turf_decal/stripes/white/end{
+	dir = 1
+	},
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"Pd" = (
+/obj/machinery/overmap_autocannon/laser{
+	dir = 1
+	},
+/turf/open/floor/engine/airless,
+/area/shuttle/overmap_ship/nt_patrol/exterior)
+"QN" = (
+/obj/structure/cable,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"Rr" = (
+/obj/structure/window/reinforced/plasma/spawner/directional/south,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,
+/obj/machinery/door/poddoor/preopen{
+	id = "engine_windows";
+	name = "Engines Blast Door"
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"SU" = (
+/obj/effect/turf_decal/tile/dark_blue/full,
+/obj/machinery/light/cold/directional/south,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"TA" = (
+/obj/structure/cable,
+/obj/machinery/light/directional/east,
+/obj/machinery/portable_atmospherics/canister/plasma,
+/turf/open/floor/plating,
+/area/shuttle/overmap_ship/nt_patrol/engineering)
+"Uc" = (
+/obj/machinery/cryopod/away_mission{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/blue/opposingcorners,
+/turf/open/floor/iron/white/textured,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"Vn" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 1
+	},
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"Xg" = (
+/obj/structure/chair/comfy/shuttle{
+	dir = 4
+	},
+/obj/machinery/light/cold/directional/west,
+/obj/effect/landmark/away_mission/nt_patrol_deputy,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+"XH" = (
+/obj/effect/landmark/away_mission/nt_patrol_medic,
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/light/cold/directional/south,
+/obj/effect/turf_decal/tile/blue/opposingcorners,
+/turf/open/floor/iron/white/textured,
+/area/shuttle/overmap_ship/nt_patrol/medbay)
+"XK" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/turf/open/floor/iron/dark,
+/area/shuttle/overmap_ship/nt_patrol/passage)
+"YO" = (
+/obj/effect/mapping_helpers/airlock/cyclelink_helper{
+	dir = 4
+	},
+/obj/machinery/door/airlock/external{
+	dir = 4;
+	req_access = list("cent_specops");
+	req_one_access = list()
+	},
+/obj/structure/fans/tiny,
+/obj/machinery/door/firedoor,
+/turf/open/floor/iron/dark/textured,
+/area/shuttle/overmap_ship/nt_patrol/eva)
+"Zg" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/overmap_ship/nt_patrol/mess)
+"ZZ" = (
+/obj/structure/chair/comfy/shuttle{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/brown/full,
+/turf/open/floor/iron/dark/smooth_large,
+/area/shuttle/overmap_ship/nt_patrol/bridge)
+
+(1,1,1) = {"
+aY
+aY
+aY
+aY
+aY
+aY
+aY
+dn
+aq
+aq
+di
+se
+Zg
+Zg
+aJ
+Mb
+Mb
+YO
+wJ
+wJ
+wJ
+wJ
+aw
+aY
+"}
+(2,1,1) = {"
+aY
+aY
+yi
+kg
+kg
+dn
+dn
+dn
+bT
+Uc
+kg
+bc
+Zg
+ds
+dw
+Mb
+cx
+at
+tJ
+cS
+ab
+tJ
+jy
+Jl
+"}
+(3,1,1) = {"
+aY
+aY
+aY
+aq
+aj
+du
+iM
+kg
+cd
+jW
+kg
+ac
+Zg
+cb
+bt
+tJ
+tJ
+dg
+tJ
+cY
+aC
+bV
+jy
+jy
+"}
+(4,1,1) = {"
+aY
+yT
+yT
+yT
+yT
+ev
+mX
+pW
+wh
+sV
+kg
+bf
+aJ
+dC
+bg
+tJ
+cX
+aH
+bB
+ah
+ae
+bb
+aQ
+ss
+"}
+(5,1,1) = {"
+Pc
+aG
+bL
+Gd
+yT
+de
+db
+kg
+cf
+XH
+kg
+dJ
+Zg
+bS
+bP
+tJ
+dk
+aH
+TA
+af
+af
+Rr
+aQ
+ss
+"}
+(6,1,1) = {"
+aY
+cl
+cg
+SU
+yT
+yT
+yT
+yT
+sv
+cc
+kg
+dI
+Zg
+bU
+bR
+tJ
+aZ
+cN
+fB
+fB
+fB
+bp
+aU
+aU
+"}
+(7,1,1) = {"
+aY
+dK
+aA
+ar
+ai
+Xg
+ck
+yT
+kg
+bH
+kg
+kP
+Zg
+aa
+dz
+tJ
+cZ
+dh
+fB
+cI
+bm
+bo
+fB
+aY
+"}
+(8,1,1) = {"
+aY
+dK
+az
+as
+au
+aE
+dd
+yT
+ce
+nK
+cv
+ca
+bZ
+bX
+On
+aK
+bz
+dh
+ch
+bu
+bI
+bq
+fB
+aU
+"}
+(9,1,1) = {"
+Pd
+dK
+cO
+cy
+ay
+Mj
+Mj
+oQ
+JR
+JR
+JR
+XK
+BX
+JR
+iG
+aR
+bd
+aS
+ci
+bv
+bJ
+bG
+aW
+ax
+"}
+(10,1,1) = {"
+aY
+dK
+cF
+QN
+QN
+bF
+ai
+yT
+cT
+NZ
+vF
+bW
+Vn
+bn
+On
+aK
+bC
+cH
+ch
+bw
+bI
+bG
+fB
+aU
+"}
+(11,1,1) = {"
+aY
+dK
+aD
+ZZ
+QN
+OK
+yT
+yT
+ad
+bh
+vF
+co
+OE
+OE
+OE
+tJ
+da
+bD
+fB
+dp
+br
+cr
+fB
+aY
+"}
+(12,1,1) = {"
+aY
+yT
+cL
+bQ
+QN
+df
+iU
+cq
+cj
+by
+vF
+cM
+bM
+aV
+am
+tJ
+cP
+cJ
+fB
+ag
+fB
+ct
+aU
+aU
+"}
+(13,1,1) = {"
+Hw
+aI
+aF
+bK
+ak
+zL
+iU
+cq
+cn
+by
+vF
+vF
+OE
+aO
+aT
+tJ
+bi
+cK
+cC
+cC
+bO
+cu
+aQ
+ss
+"}
+(14,1,1) = {"
+aY
+yT
+yT
+yT
+al
+oi
+yT
+BI
+BI
+be
+BI
+vF
+OE
+cE
+bs
+tJ
+cV
+cU
+aX
+cD
+cA
+cz
+aQ
+ss
+"}
+(15,1,1) = {"
+aY
+aY
+aY
+av
+aP
+dv
+yT
+cm
+bl
+bj
+BI
+rQ
+OE
+ap
+ao
+tJ
+bN
+cs
+bY
+cQ
+bA
+cG
+jy
+Jl
+"}
+(16,1,1) = {"
+aY
+aY
+yi
+yT
+yT
+yT
+iU
+BI
+bx
+an
+BI
+wF
+OE
+dy
+cw
+tJ
+cB
+aM
+cp
+cR
+dx
+tJ
+jy
+jy
+"}
+(17,1,1) = {"
+aY
+aY
+aY
+aY
+aY
+aY
+aY
+dA
+aL
+aL
+bE
+yw
+OE
+OE
+aN
+tJ
+tJ
+tJ
+tJ
+tJ
+wJ
+wJ
+aw
+aY
+"}

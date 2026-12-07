@@ -1,0 +1,410 @@
+.ShipWeapons {
+  --gun-bank: 402px;
+  --gun-gap: 8px;
+
+  &--offline {
+    justify-content: center;
+    align-items: center;
+  }
+
+  &.SpaceNavigation > header {
+    display: flex;
+    gap: 12px;
+
+    .SpaceNavigation__zoom-hardware {
+      flex-shrink: 0;
+    }
+  }
+
+  &__body,
+  &__instruments {
+    display: grid;
+    min-height: 0;
+    gap: var(--gun-gap);
+  }
+
+  &__body {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) var(--gun-bank);
+  }
+
+  &__instruments {
+    align-content: start;
+    grid-template-rows: repeat(2, max-content);
+  }
+
+  &__mounts .SpaceNavigation__screen-label span {
+    color: var(--nav-phosphor);
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  & &__contacts .SpaceNavigation__routes {
+    overflow: visible;
+
+    .Button {
+      padding: 4px 7px;
+    }
+  }
+
+  &__pages {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    letter-spacing: 0;
+
+    .Button {
+      padding: 3px 5px;
+    }
+  }
+
+  & &__presets .Button {
+    font-size: 11px;
+    padding: 5px 2px;
+  }
+
+  &__mount-list {
+    padding: 4px;
+  }
+
+  &__mount {
+    position: relative;
+    min-width: 0;
+  }
+
+  &__mount &__toggle {
+    display: block;
+    width: 100%;
+    padding: 3px 8px;
+    border: 0;
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid #34443d;
+    border-radius: 0;
+    background: transparent;
+    color: var(--nav-ink);
+    text-align: left;
+    white-space: normal;
+
+    &.Button--selected {
+      border-left-color: #91bcaa;
+      background: #172820;
+    }
+
+    &:hover {
+      background: #22352d;
+    }
+
+    .Button__content {
+      display: grid;
+      gap: 2px;
+      white-space: normal;
+      line-height: 1.2;
+    }
+  }
+
+  &__mount &__solo {
+    position: absolute;
+    top: 2px;
+    right: 5px;
+    padding: 2px 6px;
+    border: 1px solid #476258;
+    border-radius: 2px;
+    background: #17241f;
+    color: #c2d4c6;
+    font-size: 10px;
+    line-height: 1.2;
+
+    &:hover {
+      background: #2b4035;
+    }
+  }
+
+  &__mount .Button:focus-visible,
+  &__presets .Button:focus-visible {
+    outline-offset: -2px;
+  }
+
+  &__mount-name {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin-right: 46px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  &__mount-reading,
+  &__specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__mount-reading > span,
+  &__specs > span {
+    white-space: nowrap;
+  }
+
+  &__mount-reading > span:first-child {
+    margin-right: auto;
+    color: var(--nav-amber);
+    white-space: normal;
+
+    &[data-ready='true'] {
+      color: var(--nav-phosphor);
+    }
+  }
+
+  &__specs {
+    color: var(--nav-muted);
+    font-size: 10px;
+  }
+
+  .SpaceNavigation__chart:focus-visible {
+    outline: 2px solid var(--nav-amber);
+    outline-offset: -3px;
+  }
+
+  &__legend span {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    gap: 6px;
+  }
+
+  &__legend span:nth-child(2) {
+    color: var(--nav-muted);
+  }
+
+  &__sector-swatch,
+  &__shot-swatch {
+    flex-shrink: 0;
+    width: 10px;
+    height: 7px;
+  }
+
+  &__sector-swatch {
+    border: 1px solid var(--nav-amber);
+  }
+
+  &__shot-swatch {
+    height: 2px;
+    background: #ffbb82;
+  }
+
+  &__muzzle-flash {
+    animation: ship-weapon-muzzle 300ms ease-out forwards;
+  }
+
+  &__plasma-fronts {
+    animation: ship-plasma-fronts 300ms ease-out forwards;
+  }
+
+  &__command {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 56px 104px;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-top: var(--gun-gap);
+    padding: 6px 8px 9px;
+    overflow: visible;
+
+    .Button {
+      height: 48px;
+    }
+
+    .Button--disabled {
+      opacity: 0.62;
+    }
+  }
+
+  &__command &__fire-key {
+    width: 100%;
+    --key-face: #d9946c;
+    --key-edge: #f3c6a1;
+
+    &.Button--disabled {
+      --key-face: #aa9687;
+      --key-edge: #ccb7a7;
+    }
+  }
+
+  &__solution {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 14px;
+    min-height: 48px;
+    padding: 5px 9px;
+  }
+
+  &__target,
+  &__distance {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  &__target strong {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__distance {
+    text-align: right;
+  }
+
+  &__fire-status {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--nav-amber);
+    line-height: 1.25;
+  }
+
+  &__fire-status[data-ready='true'] {
+    color: var(--nav-phosphor);
+  }
+
+  @media (max-width: 850px) {
+    --gun-bank: minmax(272px, 43%);
+    --gun-gap: 7px;
+
+    .SpaceNavigation__nameplate strong {
+      font-size: 16px;
+      letter-spacing: 2px;
+    }
+  }
+
+  @media (max-width: 690px) {
+    &__command {
+      grid-template-columns: minmax(0, 1fr) 54px 76px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    &.SpaceNavigation > header {
+      flex-basis: 36px;
+      margin-bottom: 5px;
+      padding: 0 9px;
+
+      .SpaceNavigation__zoom-hardware,
+      .SpaceNavigation__zoom-knob {
+        height: 34px;
+      }
+
+      .SpaceNavigation__rotary {
+        top: 3px;
+        left: 18px;
+        width: 28px;
+        height: 28px;
+      }
+
+      .SpaceNavigation__rotary i {
+        left: 11px;
+        height: 8px;
+      }
+
+      .SpaceNavigation__zoom-knob input {
+        top: 0;
+        left: 15px;
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    .SpaceNavigation__screen-label {
+      height: 22px;
+    }
+
+    &__body {
+      grid-template-columns: minmax(0, 1fr) minmax(118px, 30%);
+      grid-template-rows: minmax(150px, 1fr) auto;
+    }
+
+    &__instruments {
+      display: contents;
+    }
+
+    &__contacts {
+      grid-column: 2;
+      grid-row: 1;
+
+      .SpaceNavigation__routes .Button__content {
+        display: grid;
+        gap: 3px;
+      }
+
+      .SpaceNavigation__routes .Button span:first-child {
+        white-space: normal;
+      }
+    }
+
+    &__mounts {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    &__mount-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px;
+    }
+
+    &__mount &__toggle {
+      height: 100%;
+      padding: 5px 6px;
+
+      .Button__content {
+        gap: 3px;
+      }
+    }
+
+    &__legend {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      padding: 5px;
+    }
+
+    &__legend span:last-child {
+      display: none;
+    }
+  }
+}
+
+@keyframes ship-weapon-muzzle {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ship-plasma-fronts {
+  from {
+    opacity: 1;
+    transform: scale(0.55);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ShipWeapons__muzzle-flash,
+  .ShipWeapons__plasma-fronts {
+    animation: none;
+  }
+}

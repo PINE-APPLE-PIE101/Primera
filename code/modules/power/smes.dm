@@ -26,6 +26,8 @@
 	var/input_level_max = 200 KILO WATTS
 	/// amount of charge available from input last tick
 	var/input_available = 0
+	/// Energy actually accepted by the cells during the last power interval.
+	var/input_used = 0
 
 	/// TRUE = attempting to output, FALSE = not attempting to output
 	var/output_attempt = TRUE
@@ -349,6 +351,7 @@
 	return clamp(round(5 * (total_charge() / total_capacity)), 0, 5)
 
 /obj/machinery/power/smes/process(seconds_per_tick)
+	input_used = 0
 	if(!is_operational)
 		return
 
@@ -392,9 +395,9 @@
 			inputting = TRUE
 
 			// increase the charge
-			var/load = adjust_charge(min(input_energy, input_available))
-			if(load)
-				terminal.add_load(load) // add the load to the terminal side network
+			input_used = adjust_charge(min(input_energy, input_available))
+			if(input_used)
+				terminal.add_load(input_used) // add the load to the terminal side network
 			else
 				inputting = FALSE
 	else

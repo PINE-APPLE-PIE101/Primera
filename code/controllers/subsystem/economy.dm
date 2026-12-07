@@ -4,15 +4,17 @@ SUBSYSTEM_DEF(economy)
 	runlevels = RUNLEVEL_GAME
 	///How many paychecks should players start out the round with?
 	var/roundstart_paychecks = 5
-	///How many credits does the in-game economy have in circulation at round start? Divided up by 6 of the 7 department budgets evenly, where cargo starts with nothing.
-	var/budget_pool = 35000
+	/// Round-start funds shared evenly by department budgets other than cargo.
+	var/budget_pool = 40000
 	var/list/department_accounts = list(ACCOUNT_CIV = ACCOUNT_CIV_NAME,
 										ACCOUNT_ENG = ACCOUNT_ENG_NAME,
 										ACCOUNT_SCI = ACCOUNT_SCI_NAME,
 										ACCOUNT_MED = ACCOUNT_MED_NAME,
 										ACCOUNT_SRV = ACCOUNT_SRV_NAME,
 										ACCOUNT_CAR = ACCOUNT_CAR_NAME,
-										ACCOUNT_SEC = ACCOUNT_SEC_NAME)
+										ACCOUNT_SEC = ACCOUNT_SEC_NAME,
+										ACCOUNT_EXP = ACCOUNT_EXP_NAME,
+										ACCOUNT_COM = ACCOUNT_COM_NAME)
 	var/list/departmental_accounts = list()
 
 	/// Departmental cash provided to science when a node is researched in specific configs.
@@ -69,7 +71,7 @@ SUBSYSTEM_DEF(economy)
 
 /datum/controller/subsystem/economy/Initialize()
 	//removes cargo from the split
-	var/budget_to_hand_out = round(budget_pool / department_accounts.len -1)
+	var/budget_to_hand_out = round(budget_pool / (length(department_accounts) - 1))
 	if(time2text(world.timeofday, "DDD") == SUNDAY)
 		mail_blocked = TRUE
 	for(var/dep_id in department_accounts)
@@ -149,10 +151,10 @@ SUBSYSTEM_DEF(economy)
 	// son sonic speed? cache? hot over in cold food why? (datum var accesses are slow, cache lists for sonic speed)
 	var/list/cached_processing = src.cached_processing
 	for(var/i in 1 to length(cached_processing))
-		var/datum/bank_account/dept_account = get_dep_account(cached_processing[i])
+		var/datum/bank_account/department/dept_account = get_dep_account(cached_processing[i])
 		if(!dept_account)
 			continue
-		dept_account.adjust_money(MAX_GRANT_DPT)
+		dept_account.adjust_money(MAX_GRANT_DPT, "Регулярный грант Нанотрейзен", "grant", source = "Нанотрейзен", recipient = dept_account.account_holder)
 		if(MC_TICK_CHECK)
 			cached_processing.Cut(1, i + 1)
 			return FALSE

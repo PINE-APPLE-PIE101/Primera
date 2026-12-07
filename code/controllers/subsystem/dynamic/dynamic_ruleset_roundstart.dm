@@ -60,7 +60,7 @@
 	ruleset_lazy_templates = list(LAZY_TEMPLATE_KEY_NINJA_DOJO)
 
 /datum/dynamic_ruleset/roundstart/space_ninja/can_be_selected()
-	return ..() && !(locate(/datum/dynamic_ruleset/roundstart/space_ninja) in SSdynamic.antag_token_rulesets)
+	return ..() && !(locate(/datum/dynamic_ruleset/roundstart/space_ninja) in SSdynamic.antag_token_rulesets) && !isnull(get_ninja_spawn())
 
 /datum/dynamic_ruleset/roundstart/space_ninja/prepare_for_role(datum/mind/candidate)
 	if(antag_token_ckey)
@@ -80,7 +80,8 @@
 	INVOKE_ASYNC(src, PROC_REF(execute))
 
 /datum/dynamic_ruleset/roundstart/space_ninja/assign_role(datum/mind/candidate)
-	candidate.add_antag_datum(/datum/antagonist/ninja)
+	if(candidate.add_antag_datum(/datum/antagonist/ninja))
+		new /obj/effect/temp_visual/dir_setting/ninja/phase(get_turf(candidate.current), candidate.current.dir)
 
 /datum/dynamic_ruleset/roundstart/malf_ai
 	name = "Malfunctioning AI"

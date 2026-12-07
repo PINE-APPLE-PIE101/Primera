@@ -4,13 +4,32 @@ All ShuttleMove procs go here
 
 /************************************Base procs************************************/
 
+/// Notify every attachment even if another listener fails after a turf has started moving.
+/atom/proc/send_shuttle_signal(signal, list/arguments)
+	var/listeners = _listen_lookup[signal]
+	if(!islist(listeners))
+		var/datum/listener = listeners
+		return invoke_shuttle_listener(listener, listener._signal_procs[src][signal], signal, arguments)
+	var/list/queued_calls = queue_signal_listeners(signal, listeners)
+	. = NONE
+	for(var/index in 1 to length(queued_calls) step 2)
+		. |= invoke_shuttle_listener(queued_calls[index], queued_calls[index + 1], signal, arguments)
+
+/atom/proc/invoke_shuttle_listener(datum/listener, handler, signal, list/arguments)
+	try
+		return NONE | call(listener, handler)(arglist(arguments))
+	catch(var/exception/failure)
+		var/turf/tile = isturf(src) ? src : arguments[2] // Area notifications pass the changed tile first.
+		log_world("Shuttle signal [signal] at [COORD(tile)] to [listener?.type] failed at [failure.file]:[failure.line]: [failure]\n[failure.desc]")
+	return NONE
+
 // Called on every turf in the shuttle region, returns a bitflag for allowed movements of that turf
 // returns the new move_mode (based on the old)
 /turf/proc/fromShuttleMove(turf/newT, move_mode)
 	. = move_mode
 	if((move_mode & MOVE_AREA) && isshuttleturf(src))
 		. |= MOVE_TURF | MOVE_CONTENTS
-	if(SEND_SIGNAL(src, COMSIG_SHUTTLE_TURF_SHOULD_MOVE_SPECIAL, newT, move_mode))
+	if(SEND_SHUTTLE_SIGNAL(src, COMSIG_SHUTTLE_TURF_SHOULD_MOVE_SPECIAL, newT, move_mode))
 		. |= MOVE_SPECIAL
 
 // Called from the new turf before anything has been moved
@@ -56,16 +75,28 @@ All ShuttleMove procs go here
 				qdel(thing)
 
 // Called on the old turf to move the turf data
-/turf/proc/onShuttleMove(turf/new_turf, list/movement_force, move_dir, ignore_area_change = FALSE)
+/turf/proc/onShuttleMove(turf/new_turf, list/movement_force, move_dir, ignore_area_change = FALSE, selected_depth, rotation, defer_departure = FALSE)
 	if(new_turf == src) // In case of in place shuttle rotation shenanigans.
 		return
 	// Destination turf changes.
 	// Baseturfs is definitely a list or this proc wouldnt be called.
-	var/shuttle_depth = depth_to_find_baseturf(/turf/baseturf_skipover/shuttle)
+	var/shuttle_depth = isnull(selected_depth) ? depth_to_find_baseturf(/turf/baseturf_skipover/shuttle) : selected_depth
 
 	if(!shuttle_depth)
 		CRASH("A turf queued to move via shuttle somehow had no skipover in baseturfs. [src]([type]):[loc]")
-	new_turf.CopyOnTop(src, 1, shuttle_depth, TRUE, ignore_area_change ? CHANGETURF_NO_AREA_CHANGE : NONE) // Don't automatically change space area to nearspace if we'll override it later
+	var/change_flags = CHANGETURF_SHUTTLE_MOVE | (ignore_area_change ? CHANGETURF_NO_AREA_CHANGE : NONE)
+	if(defer_departure)
+		change_flags |= CHANGETURF_IGNORE_AIR // The copy supplies the hull gas. Do not mix adjacent berth tiles during staging.
+	new_turf = new_turf.CopyOnTop(src, 1, shuttle_depth, TRUE, change_flags)
+	if(rotation && istype(src, /turf/closed/wall))
+		var/turf/closed/wall/source_wall = src
+		source_wall.rotate_copied_wall_icon(new_turf, rotation)
+	if(!defer_departure)
+		commit_shuttle_copy(new_turf)
+	return TRUE
+
+/// Publish a completed copy. Until this point the source still owns its air, attachments and occupants.
+/turf/proc/commit_shuttle_copy(turf/new_turf)
 	new_turf.blocks_air = TRUE
 	new_turf.air_update_turf(TRUE, FALSE)
 	blocks_air = TRUE
@@ -73,23 +104,31 @@ All ShuttleMove procs go here
 	if(isopenturf(new_turf))
 		var/turf/open/new_open = new_turf
 		new_open.copy_air_with_tile(src)
-	SEND_SIGNAL(src, COMSIG_TURF_ON_SHUTTLE_MOVE, new_turf)
-
-	return TRUE
+	SEND_SHUTTLE_SIGNAL(src, COMSIG_TURF_ON_SHUTTLE_MOVE, new_turf)
 
 // Called on the new turf after everything has been moved
-/turf/proc/afterShuttleMove(turf/oldT, rotation)
+/turf/proc/afterShuttleMove(turf/oldT, rotation, selected_depth, defer_finish = FALSE)
 	//Dealing with the turf we left behind
-	oldT.TransferComponents(src)
+	oldT.transfer_shuttle_components(src)
 
 	SSexplosions.wipe_turf(src)
-	var/shuttle_depth = depth_to_find_baseturf(/turf/baseturf_skipover/shuttle)
+	var/shuttle_depth = isnull(selected_depth) ? depth_to_find_baseturf(/turf/baseturf_skipover/shuttle) : selected_depth
 
 	if(shuttle_depth)
-		oldT.ScrapeAway(shuttle_depth)
+		oldT.ScrapeAway(shuttle_depth, CHANGETURF_SHUTTLE_MOVE)
 
+	if(!defer_finish)
+		finish_shuttle_copy(oldT, rotation)
+	return TRUE
+
+/// Rotate and notify the arrived tile after the underlying source has been revealed.
+/turf/proc/finish_shuttle_copy(turf/oldT, rotation, isolate_rotation = FALSE)
 	if(rotation)
-		shuttleRotate(rotation, params = ALL) //see shuttle_rotate.dm
+		var/rotate_flags = ALL
+		if(isolate_rotation)
+			set_shuttle_dir(angle2dir(rotation + dir2angle(dir)))
+			rotate_flags &= ~ROTATE_DIR
+		shuttleRotate(rotation, params = rotate_flags)
 
 	// if we have a lighting object that needs to be updated
 	if(lighting_object?.needs_update)
@@ -97,9 +136,33 @@ All ShuttleMove procs go here
 		lighting_object.needs_update = FALSE
 		SSlighting.objects_queue -= lighting_object
 
-	SEND_SIGNAL(src, COMSIG_TURF_AFTER_SHUTTLE_MOVE, oldT)
+	SEND_SHUTTLE_SIGNAL(src, COMSIG_TURF_AFTER_SHUTTLE_MOVE, oldT)
 
 	return TRUE
+
+/// A failed direction listener may itself have interrupted copy_turf_state. Preserve working listeners and their veto.
+/turf/proc/set_shuttle_dir(new_dir)
+	SHOULD_NOT_OVERRIDE(TRUE)
+	var/old_dir = dir
+	if(SEND_SHUTTLE_SIGNAL(src, COMSIG_ATOM_PRE_DIR_CHANGE, old_dir, new_dir) & COMPONENT_ATOM_BLOCK_DIR_CHANGE)
+		return
+	SEND_SHUTTLE_SIGNAL(src, COMSIG_ATOM_DIR_CHANGE, old_dir, new_dir)
+	dir = new_dir
+	SEND_SHUTTLE_SIGNAL(src, COMSIG_ATOM_POST_DIR_CHANGE, old_dir, new_dir)
+	if(smoothing_flags & SMOOTH_BORDER_OBJECT)
+		QUEUE_SMOOTH_NEIGHBORS(src)
+
+/// A component's transfer hooks may fail before or after detaching. Attempt each attachment once.
+/turf/proc/transfer_shuttle_components(turf/destination)
+	for(var/component_type in _datum_components)
+		for(var/datum/component/attachment in GetComponents(component_type))
+			// Components are also indexed under their parent types.
+			if(QDELETED(attachment) || attachment.type != component_type || !attachment.can_transfer)
+				continue
+			try
+				destination.TakeComponent(attachment)
+			catch(var/exception/failure)
+				log_world("Shuttle component [component_type] from [COORD(src)] to [COORD(destination)] failed at [failure.file]:[failure.line]: [failure]\n[failure.desc]")
 
 /turf/proc/lateShuttleMove(turf/oldT)
 	blocks_air = initial(blocks_air)
@@ -174,25 +237,47 @@ All ShuttleMove procs go here
 		return TRUE
 
 	var/area/underlying_area = shuttle.underlying_areas_by_turf[oldT]
-	oldT.change_area(src, underlying_area || fallback_area)
+	oldT.change_area(src, underlying_area || fallback_area, shuttle_move = TRUE)
 	shuttle.underlying_areas_by_turf -= oldT
 	//The old turf has now been given back to the area that turf originaly belonged to
 
 	var/area/old_dest_area = newT.loc
 	set_parallax_movedir(old_dest_area.parallax_movedir)
-	newT.change_area(old_dest_area, src)
+	newT.change_area(old_dest_area, src, shuttle_move = TRUE)
 	shuttle.underlying_areas_by_turf[newT] = old_dest_area
 	return TRUE
 
 // Called on areas after everything has been moved
 /area/proc/afterShuttleMove(new_parallax_dir)
-	set_parallax_movedir(new_parallax_dir)
+	try
+		set_parallax_movedir(new_parallax_dir)
+	catch(var/exception/failure)
+		log_world("Shuttle area [type] updated its parallax with a notification error: [failure.file]:[failure.line]: [failure]\n[failure.desc]")
 	return TRUE
 
 /area/proc/lateShuttleMove()
 	return
 
 /************************************Turf move procs************************************/
+
+/// Rotate the copied wall sprite while the destination's neighbors are still being moved.
+/turf/closed/wall/proc/rotate_copied_wall_icon(turf/destination, rotation)
+	if(!(smoothing_flags & USES_SMOOTHING) || !base_icon_state)
+		return
+
+	// The visible junction can already reflect an earlier move whose smoothing is still queued.
+	var/junction_start = length(base_icon_state) + 2
+	var/corner_start = findtextEx(icon_state, "-diagonal", junction_start)
+	var/corner_suffix = corner_start ? "-diagonal" : ""
+	var/junction = text2num(copytext(icon_state, junction_start, corner_start))
+	if(!ISINRANGE(junction, 1, ALL_SMOOTHING_JUNCTIONS) || icon_state != "[base_icon_state]-[junction][corner_suffix]")
+		return
+
+	var/rotated_junction = NONE
+	for(var/direction in GLOB.alldirs)
+		if(junction & dir_to_junction(direction))
+			rotated_junction |= dir_to_junction(turn(direction, -rotation))
+	destination.icon_state = "[base_icon_state]-[rotated_junction][corner_suffix]"
 
 /************************************Area move procs************************************/
 
@@ -298,7 +383,7 @@ All ShuttleMove procs go here
 		atmos_init()
 		for(var/obj/machinery/atmospherics/A in pipeline_expansion())
 			A.atmos_init()
-			if(A.return_pipenet())
+			if(A.return_pipenet(src))
 				A.add_member(src)
 		SSair.add_to_rebuild_queue(src)
 	else
@@ -382,14 +467,21 @@ All ShuttleMove procs go here
 	if(. & MOVE_AREA)
 		. |= MOVE_CONTENTS
 
-/obj/structure/cable/beforeShuttleMove(turf/newT, rotation, move_mode, obj/docking_port/mobile/moving_dock)
-	. = ..()
+/obj/structure/cable/onShuttleMove(turf/newT, turf/oldT, list/movement_force, move_dir, obj/docking_port/stationary/old_dock, obj/docking_port/mobile/moving_dock)
+	// Disconnect only on committed takeoff, and discard links to the source turfs before the move can yield.
 	cut_cable_from_powernet(FALSE)
+	disconnect_cable()
+	linked_dirs = NONE
+	return ..()
 
 /obj/structure/cable/lateShuttleMove(turf/oldT, list/movement_force, move_dir)
 	. = ..()
 	connect_cable(TRUE)
-	propagate_if_no_network()
+	// A neighbour's callback may have already assigned this cable to a partial network.
+	for(var/direction in GLOB.cardinals)
+		if(linked_dirs & direction)
+			mergeConnectedNetworks(direction)
+	mergeConnectedNetworksOnTurf()
 
 /obj/machinery/power/shuttle_engine/hypotheticalShuttleMove(move_mode)
 	. = ..()

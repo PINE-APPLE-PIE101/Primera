@@ -21,6 +21,8 @@
 	var/is_leader = FALSE
 	///Path of the structure we spawn after creating a pirate.
 	var/fluff_spawn = /obj/structure/showcase/machinery/oldpod/used
+	/// An event-specific crew; null preserves legacy automatic team selection.
+	var/datum/team/pirate/pirate_team
 
 	//obviously, these pirate name vars are only used if you don't override `generate_pirate_name()`
 	///json key to pirate names, the first part ("Comet" in "Cometfish")
@@ -28,10 +30,15 @@
 	///json key to pirate names, the last part ("fish" in "Cometfish")
 	var/name_endings = "generic_endings"
 
+/obj/effect/mob_spawn/ghost_role/human/pirate/Destroy()
+	pirate_team = null
+	return ..()
+
+/// Give the pirate their generated name and the crew selected by this event.
 /obj/effect/mob_spawn/ghost_role/human/pirate/special(mob/living/spawned_mob, mob/mob_possessor, apply_prefs)
 	. = ..()
 	spawned_mob.fully_replace_character_name(spawned_mob.real_name, generate_pirate_name(spawned_mob.gender))
-	spawned_mob.mind.add_antag_datum(/datum/antagonist/pirate)
+	spawned_mob.mind.add_antag_datum(/datum/antagonist/pirate, pirate_team)
 
 /obj/effect/mob_spawn/ghost_role/human/pirate/proc/generate_pirate_name(spawn_gender)
 	var/beggings = strings(PIRATE_NAMES_FILE, name_beginnings)

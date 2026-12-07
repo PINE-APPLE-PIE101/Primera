@@ -158,3 +158,8 @@
 
 #define CUSTOM_ENGINE_POWER_MULTIPLIER 25
 #define CUSTOM_ENGINE_POWER_TURF_COUNT_OFFSET 5
+
+/// Radar visibility shared by ship and station sensors.
+#define OVERMAP_RADAR_HIDDEN 0
+#define OVERMAP_RADAR_VISUAL_ONLY 1
+#define OVERMAP_RADAR_VISIBLE 2

@@ -119,11 +119,11 @@ GLOBAL_LIST_EMPTY(station_turfs)
 
 /// ChangeTurf passes the old signal tables and blocker count here so initialization can update them directly.
 /// In particular, occupant initialization can move or delete existing contents before New() returns.
-/turf/New(loc, list/inherited_listen_lookup, list/inherited_signal_procs, inherited_directional_blocker_count = 0)
+/turf/New(loc, list/inherited_listen_lookup, list/inherited_signal_procs, inherited_directional_blocker_count = 0, shuttle_move = FALSE)
 	_listen_lookup = inherited_listen_lookup
 	_signal_procs = inherited_signal_procs
 	directional_blocker_count = inherited_directional_blocker_count
-	. = ..(loc)
+	. = ..(loc, shuttle_move)
 
 /turf/vv_edit_var(var_name, new_value)
 	var/static/list/banned_edits = list(NAMEOF_STATIC(src, x), NAMEOF_STATIC(src, y), NAMEOF_STATIC(src, z))
@@ -140,7 +140,7 @@ GLOBAL_LIST_EMPTY(station_turfs)
  * If you add something relevant here add it there too
  * [/turf/open/space/Initialize]
  */
-/turf/Initialize(mapload)
+/turf/Initialize(mapload, shuttle_move = FALSE)
 	SHOULD_CALL_PARENT(FALSE)
 	if(flags_1 & INITIALIZED_1)
 		stack_trace("Warning: [src]([type]) initialized multiple times!")
@@ -173,7 +173,13 @@ GLOBAL_LIST_EMPTY(station_turfs)
 		QUEUE_SMOOTH(src)
 
 	for(var/atom/movable/content as anything in src)
-		initialize_occupant(content)
+		if(shuttle_move)
+			try
+				initialize_occupant(content)
+			catch(var/exception/failure)
+				log_world("Shuttle turf initialization at [COORD(src)] for [content?.type] failed at [failure.file]:[failure.line]: [failure]\n[failure.desc]")
+		else
+			initialize_occupant(content)
 
 	var/area/our_area = loc
 	if(!our_area.area_has_base_lighting && space_lit) //Only provide your own lighting if the area doesn't for you
@@ -252,7 +258,12 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	user.Move_Pulled(src)
 
 /// Call to move a turf from its current area to a new one
-/turf/proc/change_area(area/old_area, area/new_area)
+/turf/proc/change_area(area/old_area, area/new_area, shuttle_move = FALSE)
+	return apply_area_change(old_area, new_area, shuttle_move)
+
+/// Update membership before notifying observers, including when completing a partial shuttle area change.
+/turf/proc/apply_area_change(area/old_area, area/new_area, shuttle_move)
+	SHOULD_NOT_OVERRIDE(TRUE)
 	//don't waste our time
 	if(old_area == new_area)
 		return
@@ -263,12 +274,23 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	old_area.turfs_to_uncontain_by_zlevel[z] += src
 	new_area.turfs_by_zlevel[z] += src
 	new_area.contents += src
-	SEND_SIGNAL(src, COMSIG_TURF_AREA_CHANGED, old_area)
-	SEND_SIGNAL(new_area, COMSIG_AREA_TURF_ADDED, src, old_area)
-	SEND_SIGNAL(old_area, COMSIG_AREA_TURF_REMOVED, src, new_area)
+	if(shuttle_move)
+		SEND_SHUTTLE_SIGNAL(src, COMSIG_TURF_AREA_CHANGED, old_area)
+		SEND_SHUTTLE_SIGNAL(new_area, COMSIG_AREA_TURF_ADDED, src, old_area)
+		SEND_SHUTTLE_SIGNAL(old_area, COMSIG_AREA_TURF_REMOVED, src, new_area)
+	else
+		SEND_SIGNAL(src, COMSIG_TURF_AREA_CHANGED, old_area)
+		SEND_SIGNAL(new_area, COMSIG_AREA_TURF_ADDED, src, old_area)
+		SEND_SIGNAL(old_area, COMSIG_AREA_TURF_REMOVED, src, new_area)
 
 	//changes to make after turf has moved
-	on_change_area(old_area, new_area)
+	if(shuttle_move)
+		try
+			on_change_area(old_area, new_area)
+		catch(var/exception/failure)
+			log_world("Shuttle area change at [COORD(src)] completed with a notification error: [failure.file]:[failure.line]: [failure]\n[failure.desc]")
+	else
+		on_change_area(old_area, new_area)
 
 /// Allows for reactions to an area change without inherently requiring change_area() be called (I hate maploading)
 /turf/proc/on_change_area(area/old_area, area/new_area)
@@ -762,6 +784,11 @@ GLOBAL_LIST_EMPTY(station_turfs)
 /// Wrapper around inherent_explosive_resistance
 /// We assume this proc is cold, so we can move the "what is our block" into it
 /turf/proc/get_explosive_block()
+	return base_explosive_block()
+
+/// Read the turf's own blast resistance even when its subtype cannot calculate a custom value.
+/turf/proc/base_explosive_block()
+	SHOULD_NOT_OVERRIDE(TRUE)
 	if(inherent_explosive_resistance != -1)
 		return inherent_explosive_resistance
 	if(explosive_resistance)

@@ -217,8 +217,11 @@ SUBSYSTEM_DEF(job)
 		sortTim(department.department_jobs, GLOBAL_PROC_REF(cmp_job_display_with_departments_asc))
 		new_joinable_departments += department
 
-	// Department membership takes precedence over a job's general experience type.
 	for(var/experience_type in new_department_experience_jobs_map)
+		if(experience_type == EXP_TYPE_CREW)
+			// An individual department must not replace the shared crew playtime category.
+			new_experience_jobs_map[experience_type] |= new_department_experience_jobs_map[experience_type]
+			continue
 		new_experience_jobs_map[experience_type] = new_department_experience_jobs_map[experience_type]
 
 	all_occupations = new_all_occupations
@@ -284,7 +287,7 @@ SUBSYSTEM_DEF(job)
 		if(!player_client?.prefs || !job.can_access_donor_job(player_client))
 			return FALSE
 		if(latejoin)
-			if(player.spawning || !is_unassigned_job(player_mind.assigned_role) || player.get_latejoin_block_message() || !player.has_latejoin_job_capacity(job) || !job.special_check_latejoin(player_client))
+			if(player.spawning || !is_unassigned_job(player_mind.assigned_role) || player.get_latejoin_block_message(skip_arrivals_checks = istype(job, /datum/job/away_mission)) || !player.has_latejoin_job_capacity(job) || !job.special_check_latejoin(player_client))
 				return FALSE
 		else if(job.required_donator_level && job.spawn_positions != -1 && job.current_positions >= job.spawn_positions)
 			return FALSE
@@ -500,6 +503,15 @@ SUBSYSTEM_DEF(job)
 	assign_priority_positions()
 	job_debug("DO: Priority assignment complete")
 
+	var/list/pending_away_templates
+	if(!pure)
+		pending_away_templates = list()
+		assign_roundstart_away_missions(allow_all, pending_away_templates)
+		for(var/mob/dead/new_player/player as anything in unassigned)
+			if(QDELETED(player) || !player.client || !player.is_ready_to_play())
+				unassigned -= player
+				initial_players_to_assign--
+
 	// The overflow role has limitless slots, plus having the Overflow box ticked in prefs should (with one exception) set the priority to JP_HIGH.
 	// So everyone with overflow enabled will get that job. Thus we can assign it immediately to all players that have it enabled.
 	job_debug("DO: Assigning early overflow roles")
@@ -584,9 +596,11 @@ SUBSYSTEM_DEF(job)
 			if(!assign_role(player, get_job_type(overflow_role))) //If everything is already filled, make them an assistant
 				job_debug("DO: Forced antagonist could not be assigned any random job or the overflow role. divide_occupations failed.")
 				job_debug("---------------------------------------------------")
+				SSovermap.rollback_ship_templates(pending_away_templates)
 				run_divide_occupation_pure = FALSE
 				return FALSE //Living on the edge, the forced antagonist couldn't be assigned to overflow role (bans, client age) - just reroll
 	job_debug("DO: Ending handle unrejectable unassigned")
+	QDEL_LIST(pending_away_templates)
 
 	job_debug("All divide occupations tasks completed.")
 	job_debug("---------------------------------------------------")
@@ -743,12 +757,13 @@ SUBSYSTEM_DEF(job)
 		SSblackbox.record_feedback("nested tally", "job_preferences", young, list("[job.title]", "young"))
 		SSblackbox.record_feedback("nested tally", "job_preferences", newbie, list("[job.title]", "newbie"))
 
-/datum/controller/subsystem/job/proc/popcap_reached()
+/// Would the roundstart population reach its limit after this many additional assignments?
+/datum/controller/subsystem/job/proc/popcap_reached(additional_assignments = 0)
 	var/hpc = CONFIG_GET(number/hard_popcap)
 	var/epc = CONFIG_GET(number/extreme_popcap)
 	if(hpc || epc)
 		var/relevent_cap = max(hpc, epc)
-		if((initial_players_to_assign - unassigned.len) >= relevent_cap)
+		if((initial_players_to_assign - unassigned.len + additional_assignments) >= relevent_cap)
 			return 1
 	return 0
 

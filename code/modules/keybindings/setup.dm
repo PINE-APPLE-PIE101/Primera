@@ -43,3 +43,7 @@
 	//In case one got stuck and the previous loop didn't clean it, somehow.
 	for(var/key in key_combos_held)
 		keyUp(key_combos_held[key])
+
+/// Returns TRUE if the keybind targets a side mouse button, with or without modifiers.
+/proc/keybind_is_mouse_button(full_key)
+	return !!(findtext(full_key, MOUSE_SIDE_BUTTON_BACK) || findtext(full_key, MOUSE_SIDE_BUTTON_FORWARD))

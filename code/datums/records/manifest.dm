@@ -36,7 +36,11 @@ GLOBAL_DATUM_INIT(manifest, /datum/manifest, new)
 		var/name = target.name
 		var/rank = target.rank // user-visible job
 		var/trim = target.trim // internal jobs by trim type
+		if(trim == ROLE_SPACE_PIRATE || target.initial_rank == ROLE_SPACE_PIRATE)
+			continue
 		var/datum/job/job = SSjob.get_job(trim)
+		if(istype(job, /datum/job/away_mission) || istype(SSjob.get_job(target.initial_rank), /datum/job/away_mission))
+			continue
 		if(!job || !(job.job_flags & JOB_CREW_MANIFEST) || !LAZYLEN(job.departments_list)) // In case an unlawful custom rank is added.
 			var/list/misc_list = manifest_out[DEPARTMENT_UNASSIGNED]
 			misc_list[++misc_list.len] = list(
@@ -105,12 +109,13 @@ GLOBAL_DATUM_INIT(manifest, /datum/manifest, new)
 /// Injects a record into the manifest. Only the initial player spawn sets initial_join.
 /datum/manifest/proc/inject(mob/living/carbon/human/person, atom/appearance_proxy, initial_join = FALSE)
 	set waitfor = FALSE
-	if(!(person.mind?.assigned_role.job_flags & JOB_CREW_MANIFEST))
+	var/datum/job/assigned_role = person.mind?.assigned_role
+	if(!(assigned_role?.job_flags & JOB_CREW_MANIFEST) || istype(assigned_role, /datum/job/away_mission))
 		return
 
 	// Attempt to get assignment from ID, otherwise default to mind.
 	var/obj/item/card/id/id_card = person.get_idcard(hand_first = FALSE)
-	var/assignment = id_card?.get_trim_assignment() || person.mind.assigned_role.title
+	var/assignment = id_card?.get_trim_assignment() || assigned_role.title
 	var/display_rank = id_card?.assignment || person.mind.get_job_title()
 
 	var/mutable_appearance/character_appearance = new(appearance_proxy?.appearance || person.appearance)

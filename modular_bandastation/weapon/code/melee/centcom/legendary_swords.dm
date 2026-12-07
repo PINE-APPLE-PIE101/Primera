@@ -131,6 +131,7 @@
 		/datum/action/cooldown/legendary_sword/sister_dome,
 		/datum/action/cooldown/legendary_sword/sister_sting,
 		/datum/action/cooldown/legendary_sword/sister_dawn,
+		/datum/action/cooldown/legendary_sword/sister_petals,
 	)
 	desc = "\"Светлая Сестра\" - один из легендарных энергетических мечей Галактики. \
 	Согласно легенде, этот элегантный меч был создан для одного из лидеров Синдиката прошлого, что по иронии судьбы была им же и убита."

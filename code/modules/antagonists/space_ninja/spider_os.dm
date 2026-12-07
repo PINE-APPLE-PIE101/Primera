@@ -57,27 +57,13 @@
 	.["selected_programs"] = operative.spider_programs
 	.["can_configure"] = !active && !activating
 	.["skin"] = skin
-	var/obj/machinery/computer/shuttle/ninja/console = get_ombra_console()
-	if(console)
-		.["shuttle"] = console.ui_data(user)
-
-/obj/item/mod/control/pre_equipped/ninja/proc/get_ombra_console()
-	for(var/obj/machinery/computer/shuttle/ninja/console as anything in SSmachines.get_machines_by_type(/obj/machinery/computer/shuttle/ninja))
-		if(console.is_operational && SSshuttle.getShuttle(console.shuttleId))
-			return console
-	return null
 
 /obj/item/mod/control/pre_equipped/ninja/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
-	if(action != "choose_program" && action != "set_skin" && action != "move_ombra")
+	if(action != "choose_program" && action != "set_skin")
 		return ..()
 	var/datum/antagonist/ninja/operative = operator(ui.user)
 	if(!operative || interface_break || wearer.incapacitated || ui.status < UI_INTERACTIVE)
 		return FALSE
-	if(action == "move_ombra")
-		var/obj/machinery/computer/shuttle/ninja/console = get_ombra_console()
-		if(!console || console.admin_controlled || console.locked)
-			return FALSE
-		return console.send_shuttle(params["destination"], wearer) == "success"
 	if(active || activating)
 		return FALSE
 	if(action == "set_skin")

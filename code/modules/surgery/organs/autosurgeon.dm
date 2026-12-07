@@ -28,6 +28,15 @@
 	if(starting_organ)
 		load_organ(new starting_organ(src))
 
+/obj/item/autosurgeon/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(gone != stored_organ)
+		return
+	stored_organ = null
+	if(!QDELETED(src))
+		name = initial(name)
+		update_appearance()
+
 /obj/item/autosurgeon/update_overlays()
 	. = ..()
 	if(stored_organ)
@@ -78,7 +87,8 @@
 			span_notice("[capitalize(user.declent_ru(NOMINATIVE))] собирается использовать [declent_ru(ACCUSATIVE)] на [target.declent_ru(PREPOSITIONAL)]."),
 			span_notice("Вы собираетесь использовать [declent_ru(ACCUSATIVE)] на [target.declent_ru(PREPOSITIONAL)]."),
 		)
-		if(!do_after(user, (implant_time * surgery_speed), target))
+		var/obj/item/organ/pending_organ = stored_organ
+		if(!do_after(user, (implant_time * surgery_speed), target) || stored_organ != pending_organ)
 			return
 
 	if(target != user)
@@ -134,11 +144,9 @@
 	if(!stored_organ)
 		to_chat(user, span_warning("Внутри [declent_ru(GENITIVE)] нет имплантов!"))
 	else
-		var/atom/drop_loc = user.drop_location()
-		for(var/atom/movable/stored_implant as anything in src)
-			stored_implant.forceMove(drop_loc)
-			to_chat(user, span_notice("Вы убираете [stored_organ.declent_ru(ACCUSATIVE)] из [declent_ru(GENITIVE)]."))
-			stored_organ = null
+		var/obj/item/organ/implant = stored_organ
+		to_chat(user, span_notice("Вы убираете [implant.declent_ru(ACCUSATIVE)] из [declent_ru(GENITIVE)]."))
+		implant.forceMove(user.drop_location())
 
 		screwtool.play_tool_sound(src)
 		uses--

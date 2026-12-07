@@ -21,12 +21,19 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 /turf/proc/copyTurf(turf/copy_to_turf, copy_air = FALSE, flags = null)
 	if(copy_to_turf.type != type)
 		copy_to_turf.ChangeTurf(type, null, flags)
+	return copy_turf_state(copy_to_turf, flags & CHANGETURF_SHUTTLE_MOVE)
+
+/// Copy the state of this turf onto an already installed tile of the same type.
+/turf/proc/copy_turf_state(turf/copy_to_turf, shuttle_move = FALSE)
 	if(copy_to_turf.icon_state != icon_state)
 		copy_to_turf.icon_state = icon_state
 	if(copy_to_turf.icon != icon)
 		copy_to_turf.icon = icon
 	if(length(custom_materials))
-		copy_to_turf.set_custom_materials(custom_materials)
+		if(shuttle_move)
+			copy_to_turf.install_shuttle_materials(custom_materials)
+		else
+			copy_to_turf.set_custom_materials(custom_materials)
 	if(LAZYLEN(atom_colours))
 		copy_to_turf.atom_colours = atom_colours.Copy()
 		copy_to_turf.update_atom_colour()
@@ -34,8 +41,28 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 	else if(color)
 		copy_to_turf.color = color
 	if(copy_to_turf.dir != dir)
-		copy_to_turf.setDir(dir)
+		if(shuttle_move)
+			copy_to_turf.set_shuttle_dir(dir)
+		else
+			copy_to_turf.setDir(dir)
 	return copy_to_turf
+
+/// Keep the source's immutable material set if an effect throws partway through installation.
+/// The docking journal can then recover the rest of the tile without applying that effect twice.
+/turf/proc/install_shuttle_materials(list/materials)
+	SHOULD_NOT_OVERRIDE(TRUE)
+	var/already_copying = material_flags & MATERIAL_SHUTTLE_COPY
+	var/exception/copy_failure
+	material_flags |= MATERIAL_SHUTTLE_COPY
+	try
+		set_custom_materials(materials)
+	catch(var/exception/failure)
+		custom_materials = materials
+		copy_failure = failure
+	if(!already_copying)
+		material_flags &= ~MATERIAL_SHUTTLE_COPY
+	if(copy_failure)
+		throw copy_failure
 
 /turf/open/copyTurf(turf/open/copy_to_turf, copy_air = FALSE, flags = null)
 	. = ..()
@@ -45,7 +72,7 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 		var/datum/component/wet_floor/new_wet_floor_component = copy_to_turf.AddComponent(/datum/component/wet_floor)
 		new_wet_floor_component.InheritComponent(slip)
 	if (copy_air)
-		copy_to_turf.air.copy_from(air)
+		copy_to_turf.copy_air_with_tile(src)
 
 //wrapper for ChangeTurf()s that you want to prevent/affect without overriding ChangeTurf() itself
 /turf/proc/TerraformTurf(path, new_baseturf, flags)
@@ -54,6 +81,11 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 // Creates a new turf
 // new_baseturfs can be either a single type or list of types, formated the same as baseturfs. see turf.dm
 /turf/proc/ChangeTurf(path, list/new_baseturfs, flags)
+	return replace_turf(path, new_baseturfs, flags)
+
+/// Translate sentinel baseturfs into the physical type at these coordinates.
+/turf/proc/physical_baseturf_type(path)
+	SHOULD_NOT_OVERRIDE(TRUE)
 	switch(path)
 		if(null)
 			return
@@ -68,6 +100,35 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 			// basic doesn't initialize and this will cause issues
 			// no warning though because this can happen naturaly as a result of it being built on top of
 			path = /turf/open/space
+	return path
+
+/// Reconstruct an exact substrate even when the visible turf's own replacement handler is broken.
+/turf/proc/restore_docking_geometry(surface_type, layers, datum/weakref/ceiling_owner = current_shuttle_ceiling_owner())
+	SHOULD_NOT_OVERRIDE(TRUE)
+	var/flags = CHANGETURF_SHUTTLE_MOVE | CHANGETURF_NO_AREA_CHANGE | CHANGETURF_IGNORE_AIR
+	if(turf_flags & SHUTTLE_SOURCE_INSTANCE)
+		flags |= CHANGETURF_FORCEOP
+	if(type != surface_type || (flags & CHANGETURF_FORCEOP))
+		try
+			ChangeTurf(surface_type, layers, flags)
+		catch(var/exception/failure)
+			log_world("Shuttle substrate recovery at [COORD(src)] failed in ChangeTurf: [failure.file]:[failure.line]: [failure]\n[failure.desc]")
+		if(type != surface_type || (turf_flags & SHUTTLE_SOURCE_INSTANCE))
+			try
+				replace_turf(surface_type, layers, flags)
+			catch(var/exception/native_failure)
+				if(type != surface_type || (turf_flags & SHUTTLE_SOURCE_INSTANCE))
+					throw native_failure
+				log_world("Shuttle substrate at [COORD(src)] was replaced before its notifications failed: [native_failure.file]:[native_failure.line]: [native_failure]\n[native_failure.desc]")
+	baseturfs = layers
+	restore_shuttle_ceiling_owner(ceiling_owner)
+
+/// Native replacement, also used to restore validated geometry when a subtype's ChangeTurf override fails.
+/turf/proc/replace_turf(path, list/new_baseturfs, flags)
+	SHOULD_NOT_OVERRIDE(TRUE)
+	path = physical_baseturf_type(path)
+	if(!path)
+		return
 
 	if(!GLOB.use_preloader && path == type && !(flags & CHANGETURF_FORCEOP) && (baseturfs == new_baseturfs)) // Don't no-op if the map loader requires it to be reconstructed, or if this is a new set of baseturfs
 		return src
@@ -88,36 +149,63 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 	// This is used for a starlight optimization
 	var/old_light_on = light_on
 	// We get just the bits of explosive_resistance that aren't the turf
-	var/old_explosive_resistance = explosive_resistance - get_explosive_block()
+	var/old_turf_block
+	try
+		old_turf_block = get_explosive_block()
+	catch(var/exception/blast_failure)
+		if(!(flags & CHANGETURF_SHUTTLE_MOVE))
+			throw blast_failure
+		old_turf_block = base_explosive_block()
+		log_world("Shuttle turf replacement at [COORD(src)] used the base blast resistance: [blast_failure.file]:[blast_failure.line]: [blast_failure]")
+	var/old_explosive_resistance = explosive_resistance - old_turf_block
 	var/old_lattice_underneath = lattice_underneath
 
 	var/old_bp = blueprint_data
 	blueprint_data = null
 
 	var/list/old_baseturfs = baseturfs
+	var/datum/weakref/roof_owner = current_shuttle_ceiling_owner()
 	var/old_type = type
 	var/datum/weakref/old_ref = weak_reference
 	weak_reference = null
 
 	var/list/post_change_callbacks = list()
-	SEND_SIGNAL(src, COMSIG_TURF_CHANGE, path, new_baseturfs, flags, post_change_callbacks)
+	if(flags & CHANGETURF_SHUTTLE_MOVE)
+		SEND_SHUTTLE_SIGNAL(src, COMSIG_TURF_CHANGE, path, new_baseturfs, flags, post_change_callbacks)
+	else
+		SEND_SIGNAL(src, COMSIG_TURF_CHANGE, path, new_baseturfs, flags, post_change_callbacks)
 
 	changing_turf = TRUE
-	qdel(src) //Just get the side effects and call Destroy
+	if(flags & CHANGETURF_SHUTTLE_MOVE)
+		// Coordinates survive turf deletion. Even a partially destroyed turf must get its replacement.
+		try
+			qdel(src)
+		catch(var/exception/teardown_failure)
+			log_world("Shuttle turf teardown at [COORD(src)] failed before replacement: [teardown_failure.file]:[teardown_failure.line]: [teardown_failure]\n[teardown_failure.desc]")
+	else
+		qdel(src) //Just get the side effects and call Destroy
 	//We do this here so anything that doesn't want to persist can clear itself
 	var/list/old_listen_lookup = _listen_lookup?.Copy()
 	var/list/old_signal_procs = _signal_procs?.Copy()
 	var/carryover_turf_flags = (RESERVATION_TURF | UNUSED_RESERVATION_TURF) & turf_flags
-	var/turf/new_turf = new path(src, old_listen_lookup, old_signal_procs, directional_blocker_count)
+	var/turf/new_turf = new path(src, old_listen_lookup, old_signal_procs, directional_blocker_count, flags & CHANGETURF_SHUTTLE_MOVE)
 	new_turf.turf_flags |= carryover_turf_flags
 
 	for(var/datum/callback/callback as anything in post_change_callbacks)
-		callback.InvokeAsync(new_turf)
+		if(flags & CHANGETURF_SHUTTLE_MOVE)
+			try
+				callback.InvokeAsync(new_turf)
+			catch(var/exception/failure)
+				log_world("Shuttle turf change callback at [COORD(new_turf)] failed at [failure.file]:[failure.line]: [failure]\n[failure.desc]")
+		else
+			callback.InvokeAsync(new_turf)
 
 	if(new_baseturfs)
 		new_turf.baseturfs = baseturfs_string_list(new_baseturfs, new_turf)
 	else
 		new_turf.baseturfs = baseturfs_string_list(old_baseturfs, new_turf) //Just to be safe
+	if(roof_owner)
+		new_turf.restore_shuttle_ceiling_owner(roof_owner)
 
 	if(!(flags & CHANGETURF_DEFER_CHANGE))
 		new_turf.AfterChange(flags, old_type)
@@ -125,12 +213,8 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 	if(flags & CHANGETURF_GENERATE_SHUTTLE_CEILING)
 		var/turf/above = get_step_multiz(src, UP)
 		if(above)
-			if(!(istype(above, /turf/open/floor/engine/hull/ceiling) || above.depth_to_find_baseturf(/turf/open/floor/engine/hull/ceiling)))
-				if(istype(above, /turf/open/openspace) || istype(above, /turf/open/space/openspace))
-					above.place_on_top(/turf/open/floor/engine/hull/ceiling)
-				else
-					above.stack_ontop_of_baseturf(/turf/open/openspace, /turf/open/floor/engine/hull/ceiling)
-					above.stack_ontop_of_baseturf(/turf/open/space/openspace, /turf/open/floor/engine/hull/ceiling)
+			var/obj/docking_port/mobile/ship = SSshuttle?.get_containing_shuttle(new_turf)
+			above.add_shuttle_ceiling(ship?.shuttle_areas[1] || get_area(new_turf))
 
 	new_turf.blueprint_data = old_bp
 	new_turf.rcd_memory = old_rcd_memory

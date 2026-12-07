@@ -17,7 +17,7 @@
 	offset_location = UPPER_BODY
 
 /datum/bodypart_overlay/mutant/resomi_crest/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
-	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)
+	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR) && !bodypart_owner.wearing_expedition_helmet(SPECIES_RESOMI)
 
 /obj/item/organ/tail/resomi
 	name = "resomi tail"

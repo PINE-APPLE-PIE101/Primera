@@ -3,7 +3,7 @@
 
 /datum/unit_test/legendary_sword_sister_registry/Run()
 	var/obj/item/dualsaber/legendary_saber/sister/sword = EASY_ALLOCATE()
-	var/list/bond_by_icon = list("sister_dome" = 0, "sister_sting" = 50, "sister_dawn" = 100)
+	var/list/bond_by_icon = list("sister_dome" = 0, "sister_sting" = 50, "sister_dawn" = 100, "sister_petals" = 100)
 	TEST_ASSERT_EQUAL(sword.reach, 5, "Light Sister lost its ordinary dash reach.")
 	TEST_ASSERT_EQUAL(sword.get_legendary_bond(22.5 SECONDS - 1), 49, "Sting unlocked early.")
 	TEST_ASSERT_EQUAL(sword.get_legendary_bond(22.5 SECONDS), 50, "Sting did not unlock halfway through meditation.")
@@ -16,7 +16,46 @@
 		TEST_ASSERT_EQUAL(ability.required_bond, bond_by_icon[state], "Wrong bond requirement for [state].")
 		TEST_ASSERT(state in icon_states(ability.button_icon), "Missing Light Sister icon for [state].")
 		bond_by_icon -= state
-	TEST_ASSERT_EQUAL(length(bond_by_icon), 0, "Light Sister did not grant all three abilities.")
+	TEST_ASSERT_EQUAL(length(bond_by_icon), 0, "Light Sister did not grant every registered ability.")
+
+/datum/unit_test/legendary_sword_malice_meditation/sister/Run()
+	var/turf/start = run_loc_floor_bottom_left
+	var/mob/living/carbon/human/wielder = allocate(/mob/living/carbon/human, start)
+	var/obj/item/dualsaber/legendary_saber/sister/sword = allocate(/obj/item/dualsaber/legendary_saber/sister, get_step(start, EAST))
+	wielder.mind_initialize()
+	wielder.mind.centcom_role = SISTER_TEST_OFFICER_ROLE
+	RegisterSignal(wielder, COMSIG_MOB_SAY, TYPE_PROC_REF(/datum/unit_test/legendary_sword_malice_meditation, record_whisper))
+
+	wielder.ClickOn(sword, "left=1;alt=1")
+	var/deadline = world.time + 5 SECONDS
+	UNTIL(length(whispered_lines) || world.time >= deadline)
+	TEST_ASSERT_EQUAL(length(whispered_lines), 1, "Starting meditation did not produce the first Light Sister verse.")
+	TEST_ASSERT_EQUAL(whispered_lines[1], "Встаньте рядом, братья и сёстры. Кто ещё может держать клинок — плечом к плечу со мной. Кто больше не может — за мою спину.", "The first Light Sister verse changed.")
+	wielder.forceMove(get_step(start, NORTH))
+	deadline = world.time + 5 SECONDS
+	UNTIL(!sword.meditating || world.time >= deadline)
+	TEST_ASSERT(!sword.meditating, "Moving did not interrupt the prayer.")
+
+	// Advance only the time already earned, then cross the ten-second threshold in a real session.
+	wielder.forceMove(start)
+	sword.bond_meditation_time = 8 SECONDS
+	UNTIL(world.time > wielder.next_click)
+	var/resumed_at = world.time
+	wielder.ClickOn(sword, "left=1;alt=1")
+	deadline = world.time + 5 SECONDS
+	UNTIL(length(whispered_lines) >= 2 || world.time >= deadline)
+	TEST_ASSERT_EQUAL(length(whispered_lines), 2, "Resuming did not produce exactly one further verse.")
+	TEST_ASSERT(world.time >= resumed_at + 2 SECONDS, "The second verse was spoken before ten seconds of meditation.")
+	TEST_ASSERT_EQUAL(whispered_lines[2], "Светлая Сестра, дай мне верную руку и тихое сердце. Пусть в самый тёмный час твой свет укажет дорогу тому, кто всё ещё ищет наш круг.", "The second Light Sister verse changed.")
+
+	wielder.apply_damage(1, BRUTE, BODY_ZONE_CHEST, wound_bonus = CANT_WOUND)
+	deadline = world.time + 5 SECONDS
+	UNTIL(!sword.meditating || world.time >= deadline)
+	TEST_ASSERT(!sword.meditating, "Damage did not interrupt meditation after the second verse.")
+	sword.bond_meditation_time = 45 SECONDS - world.tick_lag
+	sword.meditate(wielder)
+	TEST_ASSERT_EQUAL(sword.get_legendary_bond(), 100, "The resumed meditation did not reach full bond.")
+	TEST_ASSERT_EQUAL(length(whispered_lines), 2, "Finishing meditation repeated a verse or added another prayer.")
 
 /datum/unit_test/legendary_sword_sister
 	var/mob/living/carbon/human/consistent/malice_audio_listener/listener
@@ -72,31 +111,31 @@
 	attacker.set_combat_mode(TRUE)
 	weapon.melee_attack_chain(attacker, patient)
 	TEST_ASSERT_EQUAL(patient.get_brute_loss(), 0, "The attacker hit a protected occupant across the perimeter.")
-	expected_loss += 5
-	TEST_ASSERT_EQUAL(round(wielder.get_stamina_loss(), DAMAGE_PRECISION), expected_loss, "An 11 damage melee blow did not cost five wielder stamina.")
+	expected_loss += 2
+	TEST_ASSERT_EQUAL(round(wielder.get_stamina_loss(), DAMAGE_PRECISION), expected_loss, "An 11 damage melee blow did not cost two wielder stamina.")
 	TEST_ASSERT_EQUAL(patient.get_stamina_loss(), 0, "The dome charged a protected occupant for the wielder's block.")
 
 	var/obj/projectile/bullet/c9mm/shot = allocate(/obj/projectile/bullet/c9mm, outside)
 	shot.firer = attacker
 	shot.damage = 22
 	shot.aim_projectile(wielder, attacker)
-	expected_loss += 10
+	expected_loss += 4
 	shot.fire(get_angle(outside, center))
 	if(!QDELETED(shot))
 		shot.process_movement(2 * ICON_SIZE_X)
 	TEST_ASSERT(QDELETED(shot) || shot.deletion_queued, "An incoming projectile crossed the dome.")
 	TEST_ASSERT_EQUAL(patient.get_brute_loss(), 0, "An incoming shot hit an occupant on the perimeter.")
-	TEST_ASSERT_EQUAL(round(wielder.get_stamina_loss(), DAMAGE_PRECISION), expected_loss, "A 22 damage projectile did not cost ten stamina exactly once.")
+	TEST_ASSERT_EQUAL(round(wielder.get_stamina_loss(), DAMAGE_PRECISION), expected_loss, "A 22 damage projectile did not cost four stamina exactly once.")
 
 	// Point-blank fire resolves the hit before moving onto the target's tile.
 	var/obj/projectile/bullet/c9mm/point_blank = allocate(/obj/projectile/bullet/c9mm, outside)
 	point_blank.firer = attacker
 	point_blank.damage = 33
 	point_blank.aim_projectile(patient, attacker)
-	expected_loss += 15
+	expected_loss += 6
 	point_blank.fire(get_angle(attacker, patient), patient)
 	TEST_ASSERT_EQUAL(patient.get_brute_loss(), 0, "Point-blank fire bypassed the dome.")
-	TEST_ASSERT_EQUAL(round(wielder.get_stamina_loss(), DAMAGE_PRECISION), expected_loss, "A 33 damage point-blank shot did not cost fifteen stamina exactly once.")
+	TEST_ASSERT_EQUAL(round(wielder.get_stamina_loss(), DAMAGE_PRECISION), expected_loss, "A 33 damage point-blank shot did not cost six stamina exactly once.")
 
 	TEST_ASSERT(attacker.Move(get_step(outside, NORTH), NORTH), "Could not place the attacker outside the dome's second segment.")
 	TEST_ASSERT(patient.Move(get_step(other_edge, WEST), NORTHWEST), "An occupant could not move within the dome.")
@@ -115,8 +154,8 @@
 
 	wielder.adjust_stamina_loss(-5)
 	var/exhaustion = wielder.maxHealth - wielder.crit_threshold
-	barrier.take_damage(132, BRUTE, MELEE)
-	TEST_ASSERT_EQUAL(round(wielder.get_stamina_loss(), DAMAGE_PRECISION), 95, "Hits to different segments did not draw on the same stamina pool after recovery.")
+	barrier.take_damage(440, BRUTE, MELEE)
+	TEST_ASSERT_EQUAL(round(wielder.get_stamina_loss(), DAMAGE_PRECISION), 97, "Hits to different segments did not draw on the same stamina pool after recovery.")
 	TEST_ASSERT(!QDELETED(dome), "The dome broke with stamina remaining.")
 	var/obj/projectile/beam/pulse/heavy/breaking_shot = allocate(/obj/projectile/beam/pulse/heavy, get_turf(attacker))
 	breaking_shot.firer = attacker
@@ -172,9 +211,9 @@
 	// Keep the sword wielded between trials. The base test exercises the actual fall and disarm.
 	ADD_TRAIT(wielder, TRAIT_STUNIMMUNE, TRAIT_SOURCE_UNIT_TESTS)
 	var/list/cases = list(
-		list("starting_loss" = 0, "unit_hits" = 219, "finisher" = 1),
-		list("starting_loss" = 0, "unit_hits" = 0, "finisher" = 220),
-		list("starting_loss" = 50, "unit_hits" = 109, "finisher" = 1),
+		list("starting_loss" = 0, "unit_hits" = 549, "finisher" = 1),
+		list("starting_loss" = 0, "unit_hits" = 0, "finisher" = 550),
+		list("starting_loss" = 50, "unit_hits" = 274, "finisher" = 1),
 	)
 	for(var/list/trial as anything in cases)
 		var/starting_loss = trial["starting_loss"]
@@ -341,6 +380,7 @@
 	sword.bond_meditation_time = 22.5 SECONDS
 	var/datum/action/cooldown/legendary_sword/sister_sting/sting = locate() in sword.actions
 	TEST_ASSERT_NOTNULL(sting, "Light Sister did not grant Silver Sting.")
+	sting.set_key("F9")
 	TEST_ASSERT(!sting.Trigger(wielder, target = eight_tiles), "Silver Sting targeted an eighth tile.")
 	TEST_ASSERT(wielder.is_holding(sword) && sting.IsAvailable(), "An out-of-range cast took the item or started recovery.")
 
@@ -359,6 +399,7 @@
 		UNTIL(!sword.throwing || world.time >= deadline)
 		TEST_ASSERT(!sword.throwing && isturf(sword.loc) && get_dist(sword, defender) <= 1, "The parried sword did not stop on the floor by [defense].")
 		TEST_ASSERT(!sword.get_embed()?.owner && !defender.has_embedded_objects(), "A block by [defense] left an embedded item.")
+		TEST_ASSERT(!(locate(/datum/action/cooldown/sister_sting_recall) in wielder.actions), "A parried Sting granted recall.")
 		TEST_ASSERT(!defender.has_movespeed_modifier(/datum/movespeed_modifier/sister_sting), "A block by [defense] slowed the defender.")
 		TEST_ASSERT_EQUAL(defender.get_brute_loss(), 0, "A block by [defense] hurt the defender.")
 		TEST_ASSERT_EQUAL(defender.get_bleed_rate(), 0, "A block by [defense] caused bleeding.")
@@ -385,10 +426,18 @@
 	UNTIL(!sword.throwing || world.time >= deadline)
 	var/datum/embedding/sister_sting/embedded = sword.get_embed()
 	TEST_ASSERT(embedded?.owner == defender && sword.loc == defender && (sword in embedded.owner_limb?.embedded_objects), "The real sword did not embed through the unlit saber's defense.")
+	var/datum/action/cooldown/sister_sting_recall/recall = locate() in wielder.actions
+	TEST_ASSERT_NOTNULL(recall, "Impaling the target did not grant the thrower recall.")
+	TEST_ASSERT(!(recall in defender.actions) && !recall.Trigger(defender), "The impaled target could activate the thrower's recall.")
+	TEST_ASSERT(istype(defender.alerts[ALERT_EMBEDDED_OBJECT], /atom/movable/screen/alert/embeddedobject/sister_sting), "The victim received the ordinary shrapnel alert for a sword.")
 	TEST_ASSERT(embedded.blade_visual in defender.vis_contents, "The impaled target did not display the through-blade.")
 	TEST_ASSERT_EQUAL(embedded.rip_time * sword.w_class, 4 SECONDS, "The embedded sword's base self-extraction time is wrong.")
 	TEST_ASSERT(defender.get_brute_loss() > 0 && defender.has_movespeed_modifier(/datum/movespeed_modifier/sister_sting), "Impaling the defender did not injure and slow them.")
 	var/obj/item/bodypart/pierced_limb = embedded.owner_limb
+	var/obj/item/wirecutters/cutters = allocate(/obj/item/wirecutters, get_turf(defender))
+	defender.zone_selected = pierced_limb.body_zone
+	var/tool_result = SEND_SIGNAL(defender, COMSIG_ATOM_ITEM_INTERACTION, defender, cutters, list())
+	TEST_ASSERT(!(tool_result & COMPONENT_NO_AFTERATTACK), "Wirecutters started plucking the sword like glass shrapnel.")
 	TEST_ASSERT(defender.get_bleed_rate() > BLEED_OVERLAY_GUSH, "Impaling a healthy defender did not cause heavy bleeding.")
 	TEST_ASSERT_EQUAL(pierced_limb.bleed_overlay_icon, "[pierced_limb.body_zone]_3", "The pierced limb did not show the gushing blood overlay.")
 	TEST_ASSERT_EQUAL(length(listener.impact_origins), 1, "A successful impalement did not play exactly one hit sound.")
@@ -401,6 +450,7 @@
 	TEST_ASSERT(pierced_limb.cached_bleed_rate > BLEED_OVERLAY_GUSH, "Heavy bleeding disappeared while the sword was still embedded.")
 	embedded.rip_out(defender)
 	TEST_ASSERT(!embedded.owner && !defender.has_embedded_objects() && !defender.has_movespeed_modifier(/datum/movespeed_modifier/sister_sting), "Pulling the sword out did not clear the embed and slow.")
+	TEST_ASSERT(QDELETED(recall) && !defender.has_alert(ALERT_EMBEDDED_OBJECT), "Manual extraction left the recall action or the impalement alert active.")
 	TEST_ASSERT_EQUAL(defender.get_bleed_rate(), 0, "Pulling the sword out left its bleeding on the defender.")
 	TEST_ASSERT_NULL(pierced_limb.bleed_overlay_icon, "The bleeding overlay remained after the sword was removed.")
 	TEST_ASSERT_NULL(embedded.blade_visual, "Extracting the sword left the through-blade visible.")
@@ -420,12 +470,15 @@
 	UNTIL(!sword.throwing || world.time >= deadline)
 	TEST_ASSERT_EQUAL(sword.loc, seven_tiles, "The missed sword did not land at the aimed tile.")
 	TEST_ASSERT(!embedded.owner && !defender.has_movespeed_modifier(/datum/movespeed_modifier/sister_sting), "The missed Sting tracked its dodging target.")
+	TEST_ASSERT(!(locate(/datum/action/cooldown/sister_sting_recall) in wielder.actions), "A missed Sting granted recall.")
 	TEST_ASSERT_EQUAL(length(listener.impact_origins), 1, "The missed throw played the flesh-impact sound.")
 
 	wielder.forceMove(seven_tiles)
 	TEST_ASSERT(wielder.put_in_active_hand(sword), "The missed Sting could not be picked up.")
 	sword.attack_self(wielder)
 	sting.ResetCooldown()
+	wielder.forceMove(origin)
+	defender.forceMove(seven_tiles)
 	ADD_TRAIT(defender, TRAIT_NOBLOOD, TRAIT_SOURCE_UNIT_TESTS)
 	TEST_ASSERT(sting.Trigger(wielder, target = defender), "Could not relaunch the recovered sword.")
 	deadline = world.time + 3 SECONDS
@@ -433,8 +486,156 @@
 	TEST_ASSERT_EQUAL(embedded.owner, defender, "The same recovered sword failed to embed a second time.")
 	TEST_ASSERT_EQUAL(embedded.owner_limb.cached_bleed_rate, 0, "Sting caused bleeding in a bloodless target.")
 	TEST_ASSERT_NULL(embedded.owner_limb.bleed_overlay_icon, "Sting showed blood on a bloodless target.")
+	recall = locate() in wielder.actions
+	TEST_ASSERT_NOTNULL(recall, "The second impalement did not grant a new recall.")
+	var/throw_ready_at = sting.next_use_time
+	var/turf/blocking_tile = get_ranged_target_turf(origin, EAST, 4)
+	var/obj/structure/barricade/blocker = allocate(/obj/structure/barricade, blocking_tile)
+	var/mob/living/carbon/human/consistent/bystander = allocate(/mob/living/carbon/human/consistent, eight_tiles)
+	TEST_ASSERT(defender.start_pulling(bystander), "Could not set up a bystander held by the impaled target.")
+	TEST_ASSERT(throw_ready_at > world.time && recall.Trigger(wielder), "Could not recall from the seventh tile during throw cooldown.")
+	deadline = world.time + 4 SECONDS
+	UNTIL(QDELETED(recall) || recall.IsAvailable() || world.time >= deadline)
+	TEST_ASSERT_EQUAL(defender.loc, get_step(blocking_tile, EAST), "The barricade did not stop the pull on the last open tile.")
+	TEST_ASSERT_EQUAL(bystander.loc, eight_tiles, "The sword pulled an unrelated bystander along with its target.")
+	TEST_ASSERT(!QDELETED(recall) && embedded.owner == defender && sword.loc == defender, "A blocked recall separated the sword from its target.")
+	qdel(blocker)
+
+	var/obj/item/shard/shard = allocate(/obj/item/shard, get_turf(defender))
+	shard.wound_bonus = CANT_WOUND
+	shard.get_embed().fall_chance = 0
+	TEST_ASSERT(shard.force_embed(defender, defender.get_bodypart(BODY_ZONE_CHEST)), "Could not set up a concurrent glass shard.")
+	TEST_ASSERT(istype(defender.alerts[ALERT_EMBEDDED_OBJECT], /atom/movable/screen/alert/embeddedobject/sister_sting), "A shard hid the sword's impalement alert.")
+	// Use the original throw hotkey to retry once the path is clear.
+	SEND_SIGNAL(wielder, COMSIG_MOB_KEYDOWN, "F9", null, "F9")
+	deadline = world.time + 4 SECONDS
+	UNTIL(wielder.is_holding(sword) || world.time >= deadline)
+	TEST_ASSERT(wielder.is_holding(sword) && defender.loc == get_step(origin, EAST), "Recall did not bring the victim alongside the caster and return the actual sword to hand.")
+	TEST_ASSERT(QDELETED(recall) && !embedded.owner && !embedded.blade_visual && !defender.has_movespeed_modifier(/datum/movespeed_modifier/sister_sting), "A completed recall left its action, impalement, blade visual or slowdown active.")
+	var/atom/movable/screen/alert/remaining_alert = defender.alerts[ALERT_EMBEDDED_OBJECT]
+	TEST_ASSERT(shard.loc == defender && remaining_alert?.type == /atom/movable/screen/alert/embeddedobject, "Recalling only the sword failed to restore the remaining shard's alert.")
+	TEST_ASSERT_EQUAL(sting.next_use_time, throw_ready_at, "Recall changed the original throw cooldown.")
+	shard.get_embed().remove_embedding()
+
+	if(!HAS_TRAIT(sword, TRAIT_WIELDED))
+		sword.attack_self(wielder)
+	sting.ResetCooldown()
+	defender.fully_heal(HEAL_DAMAGE)
+	TEST_ASSERT(sting.Trigger(wielder, target = defender), "The returned sword could not be thrown again.")
+	deadline = world.time + 3 SECONDS
+	UNTIL(!sword.throwing || world.time >= deadline)
+	recall = locate() in wielder.actions
+	TEST_ASSERT(embedded.owner == defender && recall, "Rethrowing the returned sword did not establish a new impalement.")
 	var/turf/final_target_turf = get_turf(defender)
 	qdel(defender)
 	TEST_ASSERT(!QDELETED(sword) && sword.loc == final_target_turf && !embedded.owner, "Deleting the impaled target destroyed or stranded Light Sister.")
+	TEST_ASSERT(QDELETED(recall), "Deleting the impaled target left a recall action.")
+
+/datum/unit_test/legendary_sword_sister/petals
+	var/datum/turf_reservation/field
+	var/list/wave_damage = list()
+	var/mob/living/carbon/human/consistent/sister_petals_listener/wielder
+
+/datum/unit_test/legendary_sword_sister/petals/Destroy()
+	wielder?.clear_important_client_contents()
+	wielder = null
+	QDEL_LIST(allocated)
+	QDEL_NULL(field)
+	return ..()
+
+/// Record the order and location of the three petal cues delivered by the spatial sound dispatcher.
+/mob/living/carbon/human/consistent/sister_petals_listener
+	var/list/petal_cues = list()
+	var/list/petal_origins = list()
+
+/mob/living/carbon/human/consistent/sister_petals_listener/playsound_local(turf/turf_source, soundin, vol as num, vary, frequency, falloff_exponent = SOUND_FALLOFF_EXPONENT, channel = 0, pressure_affected = TRUE, sound/sound_to_use, max_distance, falloff_distance = SOUND_DEFAULT_FALLOFF_DISTANCE, distance_multiplier = 1, use_reverb = TRUE, wait = FALSE, datum/preference/numeric/volume/volume_preference = null, min_volume = 5, audible_description)
+	switch(soundin)
+		if('modular_bandastation/weapon/sound/melee/sister_petals_rise.ogg')
+			petal_cues += "rise"
+		if('modular_bandastation/weapon/sound/melee/sister_petals_flight.ogg')
+			petal_cues += "flight"
+		if('modular_bandastation/weapon/sound/melee/sister_petals_wave.ogg')
+			petal_cues += "wave"
+		else
+			return ..()
+	petal_origins += turf_source
+	return ..()
+
+/datum/unit_test/legendary_sword_sister/petals/proc/record_wave(mob/living/source, damage, damage_type)
+	SIGNAL_HANDLER
+	if(damage_type == BRUTE)
+		wave_damage += damage
+
+/datum/unit_test/legendary_sword_sister/petals/Run()
+	field = SSmapping.request_turf_block_reservation(9, 4, 1, turf_type_override = /turf/open/indestructible)
+	TEST_ASSERT_NOTNULL(field, "Could not reserve the petal swarm field.")
+	var/turf/origin = get_step(field.bottom_left_turfs[1], NORTH)
+	var/turf/aim = get_ranged_target_turf(origin, EAST, 7)
+	var/turf/cover = get_ranged_target_turf(origin, EAST, 4)
+	wielder = allocate(/mob/living/carbon/human/consistent/sister_petals_listener, origin)
+	wielder.enable_client_mobs_in_contents()
+	var/mob/living/carbon/human/consistent/dodger = allocate(/mob/living/carbon/human/consistent, aim)
+	var/mob/living/carbon/human/consistent/bystander = allocate(/mob/living/carbon/human/consistent, get_step(aim, NORTHWEST))
+	ADD_TRAIT(bystander, TRAIT_NEVER_WOUNDED, TRAIT_SOURCE_UNIT_TESTS)
+	RegisterSignal(bystander, COMSIG_MOB_AFTER_APPLY_DAMAGE, PROC_REF(record_wave))
+	var/obj/item/dualsaber/legendary_saber/sister/sword = allocate(/obj/item/dualsaber/legendary_saber/sister, origin)
+	wielder.mind_initialize()
+	wielder.mind.centcom_role = SISTER_TEST_OFFICER_ROLE
+	TEST_ASSERT(wielder.put_in_active_hand(sword), "Could not equip Light Sister for the swarm.")
+	sword.attack_self(wielder)
+	var/datum/action/cooldown/legendary_sword/sister_petals/petals = locate() in sword.actions
+	TEST_ASSERT_NOTNULL(petals, "Light Sister did not grant the petal swarm.")
+	TEST_ASSERT(!petals.Trigger(wielder, target = aim), "The swarm activated without a full bond.")
+	sword.bond_meditation_time = 45 SECONDS
+	TEST_ASSERT(!petals.Trigger(wielder, target = get_step(aim, EAST)), "The swarm could target an eighth tile.")
+	var/obj/structure/window/reinforced/fulltile/glass = allocate(/obj/structure/window/reinforced/fulltile, cover)
+	TEST_ASSERT(!petals.Trigger(wielder, target = aim), "Transparent full-tile glass did not block targeting.")
+	qdel(glass)
+	TEST_ASSERT_EQUAL(length(wielder.petal_cues), 0, "A rejected swarm made a sound.")
+
+	TEST_ASSERT(petals.Trigger(wielder, target = dodger), "Could not target a mob at the seventh tile.")
+	TEST_ASSERT(wielder.has_status_effect(/datum/status_effect/sister_petals), "The cast did not enter its windup.")
+	TEST_ASSERT_EQUAL(petals.next_use_time - world.time, 75 SECONDS, "The swarm started the wrong cooldown.")
+	TEST_ASSERT_EQUAL(dodger.get_brute_loss(), 0, "The swarm damaged its target before the warning.")
+	TEST_ASSERT_EQUAL(jointext(wielder.petal_cues, ","), "rise", "The windup did not start with the rising blades alone.")
+	dodger.forceMove(get_ranged_target_turf(aim, NORTH, 2))
+	var/deadline = world.time + 5 SECONDS
+	UNTIL(!wielder.has_status_effect(/datum/status_effect/sister_petals) || world.time >= deadline)
+	TEST_ASSERT(!wielder.has_status_effect(/datum/status_effect/sister_petals), "The swarm did not finish its three waves.")
+	TEST_ASSERT_EQUAL(jointext(wielder.petal_cues, ","), "rise,flight,wave,wave,wave", "A full swarm played its cues in the wrong order or count.")
+	for(var/i in 1 to 5)
+		TEST_ASSERT_EQUAL(wielder.petal_origins[i], i <= 2 ? origin : aim, "Swarm cue [i] came from the wrong tile.")
+	TEST_ASSERT_EQUAL(length(wave_damage), 3, "The corner of the original target area did not receive three hits.")
+	for(var/damage in wave_damage)
+		TEST_ASSERT_EQUAL(damage, 18, "An individual wave dealt the wrong unarmored damage.")
+	TEST_ASSERT_EQUAL(dodger.get_brute_loss(), 0, "The swarm followed a target that dodged after selection.")
+
+	wielder.petal_cues.Cut()
+	petals.ResetCooldown()
+	TEST_ASSERT(petals.Trigger(wielder, target = aim), "Could not start the obstruction scenario.")
+	glass = allocate(/obj/structure/window/reinforced/fulltile, cover)
+	deadline = world.time + 5 SECONDS
+	UNTIL(!wielder.has_status_effect(/datum/status_effect/sister_petals) || world.time >= deadline)
+	TEST_ASSERT_EQUAL(length(wave_damage), 3, "The swarm passed through glass placed during the warning.")
+	TEST_ASSERT_EQUAL(jointext(wielder.petal_cues, ","), "rise", "Closing off the target during windup did not silence the flight and waves.")
+	qdel(glass)
+
+	wielder.petal_cues.Cut()
+	petals.ResetCooldown()
+	TEST_ASSERT(petals.Trigger(wielder, target = aim), "Could not start the disarm scenario.")
+	TEST_ASSERT(wielder.dropItemToGround(sword) && wielder.put_in_active_hand(sword), "Could not disarm and recover the same sword.")
+	sword.attack_self(wielder)
+	TEST_ASSERT(!wielder.has_status_effect(/datum/status_effect/sister_petals), "Re-wielding resumed a disarmed swarm.")
+	petals.ResetCooldown()
+	var/turf/nearby = get_step(origin, EAST)
+	dodger.forceMove(nearby)
+	ADD_TRAIT(dodger, TRAIT_NEVER_WOUNDED, TRAIT_SOURCE_UNIT_TESTS)
+	TEST_ASSERT(petals.Trigger(wielder, target = nearby), "Could not cast a new swarm after the interrupted one.")
+	deadline = world.time + 5 SECONDS
+	UNTIL(!wielder.has_status_effect(/datum/status_effect/sister_petals) || world.time >= deadline)
+	TEST_ASSERT_EQUAL(dodger.get_brute_loss(), 54, "The center did not take three waves from the new cast.")
+	TEST_ASSERT_EQUAL(wielder.get_brute_loss(), 0, "The wielder was harmed by their own swarm.")
+	TEST_ASSERT_EQUAL(length(wave_damage), 3, "The old cast hit its original area after the wielder recovered the sword.")
+	TEST_ASSERT_EQUAL(jointext(wielder.petal_cues, ","), "rise,rise,flight,wave,wave,wave", "A disarmed swarm continued playing over the next cast.")
 
 #undef SISTER_TEST_OFFICER_ROLE

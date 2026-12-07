@@ -469,6 +469,9 @@
 
 /obj/item/bodypart/head/generate_icon_key()
 	. = ..()
+	// A head cache change also refreshes the separate hair layer on equip and removal.
+	if(wearing_expedition_helmet())
+		. += "expedition_helmet"
 	if(lip_style)
 		. += lip_color
 		. += lip_style

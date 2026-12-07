@@ -20,7 +20,7 @@
 	plasmaman_outfit = /datum/outfit/plasmaman/captain
 
 	paycheck = PAYCHECK_COMMAND
-	paycheck_department = ACCOUNT_SEC
+	paycheck_department = ACCOUNT_COM
 
 	mind_traits = list(HEAD_OF_STAFF_MIND_TRAITS)
 	desensitized_base = DESENSITIZED_THRESHOLD
@@ -54,6 +54,10 @@
 
 /datum/job/captain/get_captaincy_announcement(mob/living/captain)
 	return "Капитан [captain.real_name] на борту!"
+
+/datum/job/captain/after_latejoin_spawn(mob/living/spawning)
+	. = ..()
+	GLOB.command_tablets.register_captain(spawning)
 
 /datum/job/captain/get_radio_information()
 	. = ..()

@@ -108,8 +108,8 @@
 		if(prob(66)) // 66% chance to reduce the chance to 0 so we get less duplicates
 			possible_organs[organ] = 0
 		var/obj/item/spawned = new organ(drop_at)
-		if(isbodypart(spawned))
-			var/obj/item/bodypart/bodypart_spawned = spawned
+		var/obj/item/bodypart/bodypart_spawned = spawned
+		if(istype(bodypart_spawned))
 			bodypart_spawned.species_color = COLOR_GREEN
 			bodypart_spawned.update_icon_dropped()
 		qdel(spawned.GetComponent(/datum/component/decomposition))

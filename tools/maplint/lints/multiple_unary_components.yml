@@ -1,3 +1,20 @@
 /obj/machinery/atmospherics/components/unary:
   banned_neighbors:
-    - /obj/machinery/atmospherics/components/unary
+    OTHER_UNARY:
+      pattern: '^/obj/machinery/atmospherics/components/unary(?:$|/(?!(?:vent_pump/on/layer4|vent_scrubber/on/layer2)$))'
+
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4:
+  banned_neighbors:
+    - =/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4
+
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2:
+  banned_neighbors:
+    - =/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2
+
+# These one-tile airlock chambers need both supply and scrubbers on separate layers.
+=/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4:
+  banned_neighbors:
+    - =/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2
+  ignore:
+    - =/area/shuttle/overmap_ship/raven/airlock_port_fore
+    - =/area/shuttle/overmap_ship/raven/airlock_starboard_fore

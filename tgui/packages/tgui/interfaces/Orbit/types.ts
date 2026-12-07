@@ -14,12 +14,14 @@ export type AntagGroup = [string, Antagonist[]];
 export type OrbitData = {
   alive: Observable[];
   antagonists: Antagonist[];
+  away_crews: Record<string, Observable[]>;
   critical: Critical[];
   dead: Observable[];
   deadchat_controlled: Observable[];
   ghosts: Observable[];
   misc: Observable[];
   npcs: Observable[];
+  delta_droids: Observable[];
   // BANDASTATION ADD - SSD INDICATOR
   ssds: Observable[];
   orbiting: Observable | null;

@@ -25,6 +25,7 @@
 	insert_tail_markings(bodypart_owner)
 
 /datum/bodypart_overlay/mutant/tail/vulpkanin
+	parent_type = /datum/bodypart_overlay/mutant/tail/expedition_fitted
 	feature_key = FEATURE_VULPKANIN_TAIL
 
 /datum/bodypart_overlay/mutant/tail/vulpkanin/get_global_feature_list()
@@ -75,6 +76,9 @@
 
 /datum/bodypart_overlay/mutant/vulpkanin_tail_markings/get_global_feature_list()
 	return SSaccessories.feature_list[FEATURE_VULPKANIN_TAIL_MARKINGS]
+
+/datum/bodypart_overlay/mutant/vulpkanin_tail_markings/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	return ..() && !get_expedition_tail_chestplate(bodypart_owner)
 
 /datum/bodypart_overlay/mutant/vulpkanin_tail_markings/override_color(rgb_value)
 	return tail_markings_color

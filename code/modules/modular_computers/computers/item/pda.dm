@@ -74,6 +74,8 @@
 	var/list/apps_to_download = list()
 	if(has_pda_programs)
 		apps_to_download += default_programs + pda_programs
+		if(GLOB.command_tablets.enabled())
+			apps_to_download += /datum/computer_file/program/command_tasks
 	apps_to_download += starting_programs
 
 	for(var/programs in apps_to_download)

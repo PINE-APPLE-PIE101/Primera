@@ -41,12 +41,12 @@
 		var/obj/item/implanter/used_implanter = tool
 		if(used_implanter.imp && !imp)
 			//implanter to case implant transfer
-			used_implanter.imp.forceMove(src)
-			imp = used_implanter.imp
-			used_implanter.imp = null
+			var/obj/item/implant/transferred_implant = used_implanter.imp
+			if(!transferred_implant.forceMove(src))
+				return ITEM_INTERACT_BLOCKING
+			imp = transferred_implant
 			update_appearance()
 			reagents = imp.reagents
-			used_implanter.update_appearance()
 		else if(!used_implanter.imp && imp)
 			//implant case to implanter implant transfer
 			imp.forceMove(used_implanter)

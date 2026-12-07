@@ -57,6 +57,26 @@
 /datum/objective/research_secrets
 	explanation_text = "Используйте свои перчатки на сервере РНД, чтобы саботировать исследовательские проекты. Помните, что ИИ будет предупрежден, как только вы начнете!"
 
+/// Prefer a quiet maintenance entrance. A damaged or unusually small station may need another room.
+/proc/get_ninja_spawn()
+	RETURN_TYPE(/turf)
+	var/list/entrances = GLOB.generic_maintenance_landmarks.Copy()
+	while(length(entrances))
+		var/turf/destination = pick_n_take(entrances)
+		if(is_safe_ninja_spawn(destination))
+			return destination
+	for(var/area/station/room in shuffle(GLOB.areas))
+		for(var/turf/open/floor/destination in room.get_turfs_from_all_zlevels())
+			if(is_safe_ninja_spawn(destination))
+				return destination
+
+/proc/is_safe_ninja_spawn(turf/destination)
+	if(!destination || !is_station_level(destination.z) || !istype(get_area(destination), /area/station))
+		return FALSE
+	if(destination.is_transition_turf() || HAS_TRAIT(destination, TRAIT_NO_TELEPORT))
+		return FALSE
+	return is_safe_turf(destination, extended_safety_checks = TRUE, no_teleport = TRUE)
+
 /datum/antagonist/ninja/greet()
 	. = ..()
 	SEND_SOUND(owner.current, sound('sound/music/antag/ninja_greeting.ogg'))
@@ -64,7 +84,7 @@
 	to_chat(owner.current, span_warning("Неожиданность - мое оружие. Тень - моя броня. Без них, Я - ничто."))
 	if(mission_name)
 		to_chat(owner.current, span_notice("Контракт клана — [mission_name]."))
-	to_chat(owner.current, span_notice("Выберите программы костюма в SpiderOS. На юге от додзё стоит шаттл «Омбра». Его навигационный компьютер позволяет выбрать место посадки."))
+	to_chat(owner.current, span_notice("Выберите программы костюма в SpiderOS."))
 	owner.announce_objectives()
 
 /datum/antagonist/ninja/can_be_owned(datum/mind/new_owner)
@@ -96,6 +116,7 @@
 		assign_clan_mission()
 	addMemories()
 	equip_space_ninja(owner.current)
+	issue_scanner_kits(owner.current)
 	owner.current.add_quirk(/datum/quirk/freerunning, announce = FALSE)
 	owner.current.add_quirk(/datum/quirk/light_step, announce = FALSE)
 	owner.current.mind.set_assigned_role(SSjob.get_job_type(/datum/job/space_ninja))
@@ -112,6 +133,6 @@
 /datum/antagonist/ninja/on_respawn(mob/new_character)
 	equip_space_ninja()
 	var/turf/spawnpoint = get_ninja_spawn()
-	if(spawnpoint)
-		new_character.forceMove(spawnpoint)
+	if(spawnpoint && new_character.forceMove(spawnpoint))
+		new /obj/effect/temp_visual/dir_setting/ninja/phase(spawnpoint, new_character.dir)
 	return TRUE

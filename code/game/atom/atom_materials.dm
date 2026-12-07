@@ -1,3 +1,5 @@
+#define SEND_MATERIAL_SIGNAL(signal, arguments...) ((material_flags & MATERIAL_SHUTTLE_COPY) ? SEND_SHUTTLE_SIGNAL(src, signal, ##arguments) : SEND_SIGNAL(src, signal, ##arguments))
+
 /atom
 	/// The custom materials this atom is made of, used by a lot of things like furniture, walls, and floors (if I finish the functionality, that is.)
 	/// The list referenced by this var can be shared by multiple objects and should not be directly modified. Instead, use [set_custom_materials][/atom/proc/set_custom_materials].
@@ -272,7 +274,7 @@
 		ru_names_rename(ru_names_toml(name, suffix = " из [prefixes]", override_base = "[prefixes] [name]"))
 		name = "[declent_ru_initial(initial(name), NOMINATIVE, name)] из [prefixes]" // BANDASTATION EDIT - Material naming
 
-	SEND_SIGNAL(src, COMSIG_ATOM_FINALIZE_MATERIAL_EFFECTS, materials, main_material)
+	SEND_MATERIAL_SIGNAL(COMSIG_ATOM_FINALIZE_MATERIAL_EFFECTS, materials, main_material)
 
 /**
  * A proc used by both finalize_material_effects() and finalize_remove_material_effects() to get the colors
@@ -344,7 +346,7 @@
 ///Apply material effects of a single material.
 /atom/proc/apply_single_mat_effect(datum/material/material, amount, multiplier)
 	SHOULD_CALL_PARENT(TRUE)
-	SEND_SIGNAL(src, COMSIG_ATOM_SINGLE_MATERIAL_EFFECT_APPLY, material, amount, multiplier)
+	SEND_MATERIAL_SIGNAL(COMSIG_ATOM_SINGLE_MATERIAL_EFFECT_APPLY, material, amount, multiplier)
 
 	// Derived and not optional, so this needs to be on base and not in the property code itself
 	var/beauty_modifier = material.get_property(MATERIAL_BEAUTY)
@@ -429,12 +431,12 @@
 			if (get_armor_rating(armor_id) == 0 && initial_rating != 0)
 				set_armor_rating(armor_id, initial_rating)
 
-	SEND_SIGNAL(src, COMSIG_ATOM_FINALIZE_REMOVE_MATERIAL_EFFECTS, materials, main_material)
+	SEND_MATERIAL_SIGNAL(COMSIG_ATOM_FINALIZE_REMOVE_MATERIAL_EFFECTS, materials, main_material)
 
 ///Remove material effects of a single material.
 /atom/proc/remove_single_mat_effect(datum/material/material, amount, multiplier)
 	SHOULD_CALL_PARENT(TRUE)
-	SEND_SIGNAL(src, COMSIG_ATOM_SINGLE_MATERIAL_EFFECT_REMOVE, material, amount, multiplier)
+	SEND_MATERIAL_SIGNAL(COMSIG_ATOM_SINGLE_MATERIAL_EFFECT_REMOVE, material, amount, multiplier)
 
 	var/beauty_modifier = material.get_property(MATERIAL_BEAUTY)
 	if(beauty_modifier)
@@ -698,3 +700,4 @@
 	return final_sheet_multiplier
 
 #undef COMPARISION_ACCEPTABLE_MATERIAL_DEVIATION
+#undef SEND_MATERIAL_SIGNAL

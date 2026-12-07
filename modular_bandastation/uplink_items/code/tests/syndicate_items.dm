@@ -322,6 +322,12 @@
 	TEST_ASSERT_EQUAL(user.get_organ_slot(ORGAN_SLOT_RIGHT_ARM_AUG), right_implant, "Kit did not install the right-arm blade.")
 	TEST_ASSERT_EQUAL(user.get_organ_slot(ORGAN_SLOT_LEFT_ARM_AUG), left_implant, "Kit's second autosurgeon replaced the first arm implant.")
 
+/datum/unit_test/autosurgeon_lost_implant/Run()
+	var/obj/item/autosurgeon/syndicate/emaggedsurgerytoolset/surgeon = allocate(__IMPLIED_TYPE__)
+	TEST_ASSERT_NOTNULL(surgeon.stored_organ, "The autosurgeon must start with an implant.")
+	qdel(surgeon.stored_organ)
+	TEST_ASSERT_NULL(surgeon.stored_organ, "The autosurgeon must release an independently deleted implant.")
+
 /datum/unit_test/syndicate_holo_cigar
 	/// Maximum bonus spread passed to each gun before randomization.
 	var/list/shot_spread = list()

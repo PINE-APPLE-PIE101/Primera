@@ -9,6 +9,7 @@
 	if(loc)
 		loc.on_log(FALSE)
 
+	client?.tooltips?.hide()
 	become_uncliented()
 
 	return TRUE

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import {
   NoticeBox,
   Section,
@@ -26,7 +27,14 @@ type ContentSection = {
  */
 export function OrbitContent(props) {
   const { act, data } = useBackend<OrbitData>();
-  const { antagonists = [], critical = [] } = data;
+  const { antagonists = [], away_crews, critical = [] } = data;
+  const awayGroups = useMemo(
+    () =>
+      Object.entries(away_crews ?? {}).sort(([first], [second]) =>
+        first.localeCompare(second, 'ru'),
+      ),
+    [away_crews],
+  );
 
   let antagGroups: AntagGroup[] = [];
   if (antagonists.length) {
@@ -59,6 +67,10 @@ export function OrbitContent(props) {
     {
       content: data.npcs,
       title: 'NPCs',
+    },
+    {
+      content: data.delta_droids || [],
+      title: 'Delta-817',
     },
     // BANDASTATION ADD START - SSD INDICATOR
     {
@@ -95,6 +107,10 @@ export function OrbitContent(props) {
             section={members}
             title={title}
           />
+        ))}
+
+        {awayGroups.map(([title, members]) => (
+          <OrbitCollapsible key={title} section={members} title={title} />
         ))}
 
         {sections.map((section) => (

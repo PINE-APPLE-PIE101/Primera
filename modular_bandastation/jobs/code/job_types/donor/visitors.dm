@@ -303,6 +303,7 @@
 	id = /obj/item/card/id/advanced/nanotrasen_official/navy_junior_officer
 	id_trim = /datum/id_trim/job/donor/navy_junior_officer
 	uniform = /obj/item/clothing/under/rank/centcom/intern
+	suit = /obj/item/clothing/suit/armor/centcom_formal/officer
 	head = /obj/item/clothing/head/hats/intern
 	ear_right = /obj/item/radio/headset/headset_cent
 	shoes = /obj/item/clothing/shoes/laceup

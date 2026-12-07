@@ -77,6 +77,8 @@
 		deltimer(parallax_animate_timers[key])
 	parallax_animate_timers = list()
 	for(var/atom/movable/screen/parallax_layer/layer as anything in parallax_layers)
+		if(layer.absolute)
+			continue
 		var/scaled_time = PARALLAX_LOOP_TIME / layer.speed
 		if(new_parallax_movedir == NONE) // If we're stopping, we need to stop on the same dime, yeah?
 			scaled_time = PARALLAX_LOOP_TIME
@@ -101,6 +103,8 @@
 
 /atom/movable/screen/parallax_home/proc/update_parallax_motionblur(atom/movable/screen/parallax_layer/layer, new_parallax_movedir, matrix/new_transform)
 	parallax_animate_timers -= layer
+	if(layer.absolute)
+		return
 	// If we are moving in a direction, we used the QUAD_EASING function with EASE_IN
 	// This means our position function is x^2. This is always LESS then the linear we're using here
 	// But if we just used the same time delay, our rate of change would mismatch. f'(1) = 2x for quad easing, rather then the 1 we get for linear
@@ -139,8 +143,13 @@
 
 	// If we aren't already moving/don't allow parallax, have made some movement, and that movement was smaller then our "glide" size, animate
 	var/run_parralax = (animate_parallax && glide_rate && !areaobj.parallax_movedir && dont_animate_parallax <= world.time && largest_change <= max_allowed_dist)
+	var/ship_view = flight_parallax || istype(areaobj, /area/shuttle/overmap_ship)
 
 	for(var/atom/movable/screen/parallax_layer/parallax_layer as anything in parallax_layers)
+		var/ship_walk = ship_view && !parallax_layer.absolute
+		// Area refreshes at the same turf must not cut an in-progress walk glide short.
+		if(ship_walk && !largest_change && !quickstart_parallax)
+			continue
 		var/our_speed = parallax_layer.speed
 		var/change_x
 		var/change_y
@@ -171,14 +180,19 @@
 
 		parallax_layer.offset_x -= change_x
 		parallax_layer.offset_y -= change_y
-		// Now that we have our offsets, let's do our positioning
-		// We're going to use an animate to "glide" that last movement out, so it looks nicer
-		// Don't do any animates if we're not actually moving enough distance yeah? thanks lad
-		if(run_parralax && (largest_change * our_speed > 1))
-			animate(parallax_layer, pixel_w = round(parallax_layer.offset_x, 1), pixel_z = round(parallax_layer.offset_y, 1), time = glide_rate)
+		var/pixel_target_x = round(parallax_layer.offset_x, 1)
+		var/pixel_target_y = round(parallax_layer.offset_y, 1)
+		if(run_parralax && ship_walk)
+			// Distant stars often move only one displayed pixel per step. Glide that pixel, too.
+			if(pixel_target_x != round(old_x, 1) || pixel_target_y != round(old_y, 1))
+				animate(parallax_layer, pixel_w = pixel_target_x, pixel_z = pixel_target_y, time = glide_rate, tag = flight_parallax ? "parallax_walk" : null)
+		else if(run_parralax && largest_change * our_speed > 1)
+			animate(parallax_layer, pixel_w = pixel_target_x, pixel_z = pixel_target_y, time = glide_rate)
 		else
-			parallax_layer.pixel_w = round(parallax_layer.offset_x, 1)
-			parallax_layer.pixel_z = round(parallax_layer.offset_y, 1)
+			if(flight_parallax && ship_walk)
+				animate(parallax_layer, tag = "parallax_walk")
+			parallax_layer.pixel_w = pixel_target_x
+			parallax_layer.pixel_z = pixel_target_y
 
 // Root object for parallax, all parallax layers are drawn onto this and it manages them
 /atom/movable/screen/parallax_home
@@ -231,6 +245,8 @@
 
 /atom/movable/screen/parallax_home/Destroy()
 	REMOVE_TRAIT(owner, TRAIT_PARALLAX_DISPLAYED(submap), TRAIT_GENERIC)
+	QDEL_LIST(bluespace_layers)
+	bluespace_animation_area = null
 	clear_layers()
 	set_perspective(null)
 	current_turf = null
@@ -250,6 +266,7 @@
 	perspective = new_perspective
 
 	if(!perspective)
+		set_perspective_area(null)
 		SEND_SIGNAL(src, COMSIG_PARALLAX_PERSPECTIVE_CHANGED, old_perspective, new_perspective)
 		return
 	var/static/list/container_connections = list(
@@ -287,7 +304,8 @@
 		UnregisterSignal(perspective_area, COMSIG_AREA_PARALLAX_DIR_CHANGED)
 
 	perspective_area = new_area
-	RegisterSignal(perspective_area, COMSIG_AREA_PARALLAX_DIR_CHANGED, PROC_REF(area_parallax_dir_changed))
+	if(perspective_area)
+		RegisterSignal(perspective_area, COMSIG_AREA_PARALLAX_DIR_CHANGED, PROC_REF(area_parallax_dir_changed))
 
 /atom/movable/screen/parallax_home/proc/area_parallax_dir_changed(datum/source)
 	SIGNAL_HANDLER

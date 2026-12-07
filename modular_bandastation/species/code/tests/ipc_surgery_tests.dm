@@ -134,6 +134,19 @@
 		chest.add_surgical_state(SURGERY_VESSELS_UNCLAMPED)
 		TEST_ASSERT(!surgery.check_availability(patient, patient, surgeon, tool, BODY_ZONE_CHEST), "[species_type] ignored unclamped vessels during implant extraction.")
 
+/datum/unit_test/implant_case_transfer/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human/consistent)
+	var/obj/item/implanter/mindshield/injector = allocate(__IMPLIED_TYPE__)
+	var/obj/item/implantcase/case = allocate(__IMPLIED_TYPE__)
+	var/obj/item/implant/implant = injector.imp
+	TEST_ASSERT_NOTNULL(implant, "The injector must start loaded.")
+	case.item_interaction(user, injector)
+	TEST_ASSERT(case.imp == implant && implant.loc == case && !injector.imp, "Moving the implant to its case must update both holders.")
+	case.item_interaction(user, injector)
+	TEST_ASSERT(injector.imp == implant && implant.loc == injector && !case.imp, "Moving the implant back must reload the injector.")
+	qdel(implant)
+	TEST_ASSERT_NULL(injector.imp, "The injector must release an independently deleted implant.")
+
 /// Use the ordinary removal operation and its implant hooks, including storage contents and damage.
 /datum/unit_test/ipc_implant_removal/Run()
 	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human/consistent)

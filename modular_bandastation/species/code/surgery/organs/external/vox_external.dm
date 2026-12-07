@@ -10,6 +10,9 @@
 	color_source = ORGAN_COLOR_FEATURE
 	dna_color_feature_key = FEATURE_VOX_SNOUT_COLOR
 
+/datum/bodypart_overlay/mutant/snout/vox/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	return ..() && !bodypart_owner.wearing_expedition_helmet(SPECIES_VOX)
+
 // MARK: Vox tail
 /obj/item/organ/tail/vox
 	name = "vox tail"
@@ -40,7 +43,7 @@
 	offset_location = UPPER_BODY
 
 /datum/bodypart_overlay/mutant/quills/vox/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
-	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)
+	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR) && !bodypart_owner.wearing_expedition_helmet(SPECIES_VOX)
 
 /datum/bodypart_overlay/mutant/quills/vox/icon_render_key(obj/item/bodypart/limb)
 	. = ..()
@@ -88,4 +91,4 @@
 	offset_location = UPPER_BODY
 
 /datum/bodypart_overlay/mutant/facial_quills/vox/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
-	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEFACIALHAIR)
+	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEFACIALHAIR) && !bodypart_owner.wearing_expedition_helmet(SPECIES_VOX)

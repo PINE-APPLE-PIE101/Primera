@@ -20,6 +20,7 @@
 		// BANDASTATION EDIT START
 		"stamp-magistrate" = 'modular_bandastation/objects/icons/stamp_icons/large_stamp-magistrate.png',
 		"stamp-nanotrasen_representative" = 'modular_bandastation/objects/icons/stamp_icons/large_stamp-nanotrasen_representative.png',
+		"stamp-nt_fleet" = 'modular_bandastation/objects/icons/stamp_icons/large_stamp-nt_fleet.png',
 		"stamp-tsf" = 'modular_bandastation/objects/icons/stamp_icons/large_stamp-tsf.png',
 		"stamp-ussp" = 'modular_bandastation/objects/icons/stamp_icons/large_stamp-ussp.png',
 		"stamp-skrell_empire" = 'modular_bandastation/objects/icons/stamp_icons/large_stamp-skrell_empire.png',

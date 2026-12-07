@@ -28,6 +28,10 @@ Notes:
 	var/atom/last_target
 	var/params
 	var/list/view_size
+	var/is_open = FALSE
+	var/pending_cancel = FALSE
+	var/last_theme = "default"
+	var/update_id = 0
 
 /datum/tooltip/New(client/C)
 	if (C)
@@ -49,6 +53,8 @@ Notes:
 	RegisterSignal(thing, COMSIG_QDELETING, PROC_REF(on_target_qdel))
 
 	last_target = thing
+	is_open = TRUE
+	last_theme = theme
 
 	if (!init)
 		//Initialize some vars
@@ -64,7 +70,9 @@ Notes:
 
 	//Send stuff to the tooltip
 	view_size = getviewsize(owner.view)
-	owner << output(list2params(list(src.params, view_size[1] , view_size[2], "[contents[TOOLTIP_TITLE]][contents[TOOLTIP_DESCRIPTION]]", theme, special)), "[control]:tooltip.update")
+	pending_cancel = TRUE
+	update_id++
+	owner << output(list2params(list(src.params, view_size[1] , view_size[2], "[contents[TOOLTIP_TITLE]][contents[TOOLTIP_DESCRIPTION]]", theme, special, update_id)), "[control]:tooltip.update")
 
 	//If a hide() was hit while we were showing, run hide() again to avoid stuck tooltips
 	showing = 0
@@ -75,13 +83,22 @@ Notes:
 
 ///Updates the user's tooltips given a new title/content, keeping everything else the same.
 /datum/tooltip/proc/update_text(list/contents)
-	if (!params || !length(contents) || !owner)
+	if (!is_open || !last_target || !params || !length(contents) || !owner)
 		return FALSE
 	set_title(contents)
-	owner << output(list2params(list(src.params, view_size[1] , view_size[2], "[contents[TOOLTIP_TITLE]][contents[TOOLTIP_DESCRIPTION]]")), "[control]:tooltip.update")
+	update_id++
+	owner << output(list2params(list(src.params, view_size[1] , view_size[2], "[contents[TOOLTIP_TITLE]][contents[TOOLTIP_DESCRIPTION]]", last_theme, "none", update_id)), "[control]:tooltip.update")
 	return TRUE
 
 /datum/tooltip/proc/hide()
+	var/was_active = is_open || showing || queueHide || pending_cancel
+	is_open = FALSE
+	if (!isnull(last_target))
+		UnregisterSignal(last_target, COMSIG_QDELETING)
+		last_target = null
+	params = null
+	if (!was_active)
+		return TRUE
 	queueHide = showing ? TRUE : FALSE
 
 	if (queueHide)
@@ -114,13 +131,21 @@ Notes:
 	SIGNAL_HANDLER
 
 	INVOKE_ASYNC(src, PROC_REF(hide))
-	last_target = null
 
 /datum/tooltip/proc/do_hide()
+	if (!owner || is_open || !pending_cancel)
+		return
+	pending_cancel = FALSE
+	update_id++
+	if (init)
+		owner << output(list2params(list(update_id)), "[control]:tooltip.cancel")
 	winshow(owner, control, FALSE)
 
 /datum/tooltip/Destroy(force)
-	last_target = null
+	if (!isnull(last_target))
+		UnregisterSignal(last_target, COMSIG_QDELETING)
+		last_target = null
+	owner = null
 	return ..()
 
 //Open a tooltip for user, at a location based on params

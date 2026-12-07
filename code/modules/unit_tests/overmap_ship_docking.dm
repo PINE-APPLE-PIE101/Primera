@@ -1,0 +1,411 @@
+/** Two real hulls, airlocks and sector registrations on existing levels for voluntary docking regressions. */
+/datum/unit_test/overmap_docking/ship_pair
+	abstract_type = /datum/unit_test/overmap_docking/ship_pair
+	standalone_fixture_berth = TRUE
+	/// Peer hull on the existing unit-test level.
+	var/obj/docking_port/mobile/overmap_ship/unit_test_docking/host_ship
+	/// Navigation of the peer hull registered in the same sector as the guest.
+	var/datum/overmap/navigation/space/host_navigation
+	/// Shared real sector registry used by the voluntary docking checks.
+	var/datum/overmap/sector/space/ship_sector
+	/// Borrowed turf -> original type, baseturfs, area, flags and space destinations.
+	var/list/borrowed_turfs = list()
+
+/datum/unit_test/overmap_docking/ship_pair/Destroy()
+	UnregisterSignal(ship, COMSIG_ATOM_AFTER_SHUTTLE_MOVE)
+	// Delete navigation first so teardown cannot start another asynchronous hull return.
+	qdel(navigation)
+	qdel(ship, force = TRUE)
+	qdel(host_navigation)
+	qdel(host_ship, force = TRUE)
+	qdel(ship_sector)
+	host_navigation = null
+	host_ship = null
+	ship_sector = null
+	for(var/turf/tile as anything in borrowed_turfs)
+		var/list/original = borrowed_turfs[tile]
+		tile = tile.ChangeTurf(original[1], original[2])
+		tile.change_area(get_area(tile), original[3])
+		tile.turf_flags = original[4]
+		if(isopenturf(tile))
+			var/turf/open/open_tile = tile
+			open_tile.destination_x = original[5]
+			open_tile.destination_y = original[6]
+			open_tile.destination_z = original[7]
+	borrowed_turfs.Cut()
+	return ..()
+
+/datum/unit_test/overmap_docking/ship_pair/New()
+	..()
+	var/host_z = run_loc_floor_bottom_left.z
+	TEST_ASSERT_NOTEQUAL(ship.z, host_z, "The two hulls must start on separate physical levels")
+	var/host_x = run_loc_floor_bottom_left.x + 12
+	var/host_y = run_loc_floor_bottom_left.y + 12
+	var/area/space/overmap_flight/host_exterior = new /area/space/overmap_flight/unit_test_docking
+	var/area/shuttle/overmap_ship/host_area = new /area/shuttle/overmap_ship/unit_test_docking
+	allocated += host_exterior
+	allocated += host_area
+	// This patch lies outside the unit-test room, on its already allocated level.
+	for(var/turf/tile as anything in block(locate(host_x - 4, host_y - 4, host_z), locate(host_x + 5, host_y + 6, host_z)))
+		var/turf/open/open_tile = isopenturf(tile) ? tile : null
+		borrowed_turfs[tile] = list(tile.type, islist(tile.baseturfs) ? tile.baseturfs.Copy() : tile.baseturfs, get_area(tile), tile.turf_flags, open_tile?.destination_x, open_tile?.destination_y, open_tile?.destination_z)
+		tile = tile.ChangeTurf(/turf/open/space)
+		tile.change_area(get_area(tile), host_exterior)
+		open_tile = tile
+		open_tile.destination_x = 0
+		open_tile.destination_y = 0
+		open_tile.destination_z = 0
+	for(var/turf/tile as anything in block(locate(host_x, host_y, host_z), locate(host_x + 1, host_y + 2, host_z)))
+		tile = tile.ChangeTurf(/turf/open/floor/plating)
+		tile.change_area(get_area(tile), host_area)
+	host_ship = allocate(/obj/docking_port/mobile/overmap_ship/unit_test_docking, locate(host_x, host_y, host_z), list(host_area))
+	host_ship.register()
+	for(var/turf/tile as anything in host_ship.return_turfs())
+		host_ship.underlying_areas_by_turf[tile] = host_exterior
+	var/datum/overmap/ship/entity = allocate(/datum/overmap/ship, host_ship)
+	entity.navigation = allocate(/datum/overmap/navigation/space, host_ship)
+	host_navigation = entity.navigation
+	host_navigation.exterior = host_exterior
+	host_navigation.preparing = FALSE
+	// Opposing outer airlocks give the real placement search a flush pairing.
+	allocate(/obj/machinery/door/airlock, locate(ship.x + 1, ship.y + 1, ship.z))
+	allocate(/obj/machinery/door/airlock, locate(host_x, host_y + 1, host_z))
+	navigation.sites.Cut()
+	navigation.selected_site_id = null
+	navigation.prepared_site = null
+	ship_sector = navigation.sector
+	TEST_ASSERT(ship_sector.register(host_ship.shuttle_id, host_navigation), "The host must join the same sector registry")
+	TEST_ASSERT(navigation.set_engines_running(TRUE), "The guest's real engine must start before docking")
+	TEST_ASSERT(navigation.can_join_ship(host_navigation), "The real voluntary docking checks must accept the two free hulls")
+
+/// Two real pilots compete for one berth. Deleting it during preflight must preserve the other pilot's grant.
+/datum/unit_test/overmap_docking/berth_contention
+	parent_type = /datum/unit_test/overmap_docking/ship_pair
+	var/obj/docking_port/stationary/overmap_berth/other_port
+
+/datum/unit_test/overmap_docking/berth_contention/Destroy()
+	if(other_port)
+		qdel(other_port, force = TRUE)
+		other_port = null
+	return ..()
+
+/datum/unit_test/overmap_docking/berth_contention/Run()
+	var/target_id = "traffic:two_berths"
+	ship_sector.sites[site.id] = site
+	TEST_ASSERT(ship_sector.register_docking_berth(site, target_id, "Test installation"), "Publish the first physical berth")
+	var/datum/overmap/docking_service/service = site.docking_target.docking_service
+	other_port = allocate(/obj/docking_port/stationary/overmap_berth, locate(bay.x - 5, bay.y + 1, bay.z))
+	other_port.width = bay.width
+	other_port.height = bay.height
+	other_port.setDir(bay.dir)
+	var/datum/overmap/site/space/other_site = allocate(/datum/overmap/site/space)
+	other_site.id = "second_berth"
+	other_site.physical_docking = TRUE
+	other_site.berth = other_port
+	other_site.sector_x = site.sector_x
+	other_site.sector_y = site.sector_y
+	ship_sector.sites[other_site.id] = other_site
+	TEST_ASSERT(ship_sector.register_docking_berth(other_site, target_id, "Test installation"), "Publish the second berth for the same dispatcher")
+	for(var/datum/overmap/navigation/space/pilot as anything in list(navigation, host_navigation))
+		TEST_ASSERT(pilot.select_site(target_id) && pilot.request_station_docking(target_id), "Both pilots must be able to request the installation")
+	var/datum/overmap/docking_request/first = navigation.get_station_docking_request()
+	var/datum/overmap/docking_request/second = host_navigation.get_station_docking_request()
+	TEST_ASSERT(service.respond(ship.shuttle_id, first.token, TRUE, site.id), "Grant the first pilot the requested berth")
+	TEST_ASSERT(!service.respond(host_ship.shuttle_id, second.token, TRUE, site.id), "The competing pilot cannot take the first grant")
+	TEST_ASSERT(service.respond(host_ship.shuttle_id, second.token, TRUE, other_site.id), "The dispatcher can assign the waiting ship its other berth")
+	var/turf/start = get_turf(ship)
+	ship.preflight_action = CALLBACK(src, PROC_REF(remove_first_port))
+	TEST_ASSERT(!navigation.dock(instant = TRUE), "Removing the physical destination during preflight must reject takeoff")
+	TEST_ASSERT(QDELETED(bay) && QDELETED(first), "Removing a mapped berth must cancel the corresponding assignment")
+	TEST_ASSERT_EQUAL(get_turf(ship), start, "The interrupted hull must remain on its original turf")
+	TEST_ASSERT(second.is_current(), "Removing the neighboring berth must leave this exact clearance valid")
+	TEST_ASSERT(host_navigation.dock(instant = TRUE), "The second pilot must still be able to complete native docking")
+	TEST_ASSERT_EQUAL(host_ship.get_docked(), other_port, "The surviving berth must physically receive the second ship")
+
+/datum/unit_test/overmap_docking/berth_contention/proc/remove_first_port()
+	qdel(bay, force = TRUE)
+
+/// The host can disappear after takeoff while native movement still owns the guest's arrival berth.
+/datum/unit_test/overmap_docking/lost_ship_peer
+	parent_type = /datum/unit_test/overmap_docking/ship_pair
+	/// A blocked flight berth must let the surviving crew retry when the obstruction is removed.
+	var/block_home = FALSE
+	var/obj/item/home_blocker
+
+/datum/unit_test/overmap_docking/lost_ship_peer/blocked
+	block_home = TRUE
+
+/datum/unit_test/overmap_docking/lost_ship_peer/Run()
+	var/obj/machinery/overmap_drop_launcher/launcher = allocate(__IMPLIED_TYPE__, get_turf(host_ship))
+	launcher.connect_to_shuttle(FALSE, host_ship)
+	TEST_ASSERT(launcher in host_ship.drop_launchers, "The peer must own its launcher before docking.")
+	var/obj/machinery/ship_engine/thruster/directional/west/thruster = allocate(__IMPLIED_TYPE__, get_turf(host_ship))
+	thruster.connect_to_shuttle(FALSE, host_ship)
+	TEST_ASSERT(thruster in host_ship.thruster_list, "The peer must own its maneuvering thruster before docking.")
+	RegisterSignal(ship, COMSIG_ATOM_AFTER_SHUTTLE_MOVE, PROC_REF(remove_peer))
+	var/datum/overmap/ship_docking/link = allocate(/datum/overmap/ship_docking, navigation, host_navigation)
+	TEST_ASSERT(!link.connect(), "An arrival cannot finish after losing the other hull")
+	TEST_ASSERT(QDELETED(host_navigation) && QDELETED(link), "The peer and its interrupted connection must have been released")
+	if(block_home)
+		var/datum/overmap/site/space/mooring = navigation.docked
+		TEST_ASSERT(!QDELETED(home_blocker) && get_turf(home_blocker) == get_turf(navigation.flight_berth), "A blocked fallback must leave the obstruction untouched")
+		TEST_ASSERT(mooring && mooring.berth_reservation?.ship == navigation, "A hull still alongside must retain an occupied mooring")
+		qdel(home_blocker)
+		TEST_ASSERT(navigation.depart(instant = TRUE), "The crew can retry native departure once its original berth is clear")
+		TEST_ASSERT(QDELETED(mooring), "Departure must retire the orphaned mooring")
+	TEST_ASSERT_EQUAL(ship.get_docked(), navigation.flight_berth, "The surviving guest must return to its physical flight berth")
+	TEST_ASSERT(!navigation.ship_docking && !navigation.preparing && !navigation.relocating, "The surviving pilot must regain control")
+	TEST_ASSERT(length(host_ship.underlying_areas_by_turf), "The peer must know which areas lie under its hull.")
+	qdel(host_ship, force = TRUE)
+	TEST_ASSERT(!length(host_ship.drop_launchers), "The deleted hull must release its launcher registry.")
+	TEST_ASSERT(!length(host_ship.underlying_areas_by_turf), "The deleted hull must release its underlying areas.")
+	TEST_ASSERT(!length(host_ship.thruster_list), "The deleted hull must release its maneuvering thruster registry.")
+
+/datum/unit_test/overmap_docking/lost_ship_peer/proc/remove_peer(obj/docking_port/mobile/source)
+	SIGNAL_HANDLER
+	UnregisterSignal(source, COMSIG_ATOM_AFTER_SHUTTLE_MOVE)
+	if(block_home)
+		home_blocker = allocate(/obj/item/crowbar, get_turf(navigation.flight_berth))
+	qdel(host_navigation)
+
+/** A committed hatch-to-hatch arrival must retain both hulls when the engines stop during native movement. */
+/datum/unit_test/overmap_docking/committed_ship_docking
+	parent_type = /datum/unit_test/overmap_docking/ship_pair
+	/// Ordinary item left in the vacated flight footprint during the native move.
+	var/obj/item/flight_blocker
+	/// Whether the shutdown executed inside the real native move.
+	var/interrupted = FALSE
+
+/datum/unit_test/overmap_docking/committed_ship_docking/Destroy()
+	flight_blocker = null
+	return ..()
+
+/datum/unit_test/overmap_docking/committed_ship_docking/Run()
+	var/starting_x = host_navigation.motion.sector_x
+	ship_sector.place_ship(host_navigation, navigation.motion.sector_x + 150, host_navigation.motion.sector_y, host_navigation.motion.heading)
+	TEST_ASSERT(navigation.can_join_ship(host_navigation), "A stationary peer on the helm ring must be in docking range")
+	ship_sector.place_ship(host_navigation, host_navigation.motion.sector_x + 1, host_navigation.motion.sector_y, host_navigation.motion.heading)
+	TEST_ASSERT(!navigation.can_join_ship(host_navigation), "A peer past the helm ring must be out of range")
+	ship_sector.place_ship(host_navigation, starting_x, host_navigation.motion.sector_y, host_navigation.motion.heading)
+	var/host_z = host_ship.z
+	RegisterSignal(ship, COMSIG_ATOM_AFTER_SHUTTLE_MOVE, PROC_REF(stop_after_native_move))
+	var/datum/overmap/ship_docking/link = allocate(/datum/overmap/ship_docking, navigation, host_navigation)
+	var/result = link.connect()
+	TEST_ASSERT(interrupted, "The shutdown must occur during actual native movement")
+	TEST_ASSERT(!ship.engines_running, "The newer engine shutdown must remain effective")
+	TEST_ASSERT_EQUAL(ship.z, host_z, "The guest must physically reach the host's level before completion is checked")
+	TEST_ASSERT(!QDELETED(flight_blocker) && get_turf(flight_blocker) == get_turf(navigation.flight_berth), "The flight footprint blocker must remain intact and unmoved")
+	TEST_ASSERT(result && !QDELETED(link), "A committed flush arrival must retain its pair despite the newer engine shutdown")
+	TEST_ASSERT(link.flush && ship.get_docked() == link.anchor, "The retained pair must describe the actual committed native dock")
+	TEST_ASSERT_EQUAL(navigation.ship_docking, link, "The guest must retain its occupied docking link")
+	TEST_ASSERT_EQUAL(host_navigation.ship_docking, link, "The host must retain the same occupied docking link")
+	TEST_ASSERT(!navigation.preparing && !host_navigation.preparing, "A completed arrival must release both preparation locks")
+	TEST_ASSERT_EQUAL(length(link.collar?.floors), 1, "A voluntary pair must deploy a sealed native gangway")
+	var/turf/passage = link.collar.floors[1]
+	var/obj/item/crowbar/left_item = allocate(/obj/item/crowbar, passage)
+	var/mob/living/carbon/human/left_passenger = allocate(/mob/living/carbon/human/consistent, passage)
+	qdel(flight_blocker)
+	flight_blocker = null
+	var/obj/structure/cable/wire = allocate(/obj/structure/cable, get_turf(ship))
+	var/datum/powernet/powernet = allocate(/datum/powernet)
+	powernet.add_cable(wire)
+	TEST_ASSERT(!navigation.relocate(navigation.flight_berth, CALLBACK(src, PROC_REF(veto_departure))), "A final movement interlock may still reject the departure")
+	TEST_ASSERT(wire.powernet == powernet && !QDELETED(powernet), "A vetoed departure must leave the real ship powernet connected")
+	TEST_ASSERT(navigation.set_engines_running(TRUE), "The stopped engine must be restartable after arrival")
+	var/obj/machinery/door/airlock/host_hatch = link.collar.doors[2]
+	TEST_ASSERT(host_hatch.open(), "The host's ordinary airlock must open onto the gangway")
+	var/mob/living/carbon/human/consistent/hatch_passenger = allocate(/mob/living/carbon/human/consistent, get_turf(host_hatch))
+	ADD_TRAIT(hatch_passenger, TRAIT_RESISTLOWPRESSURE, TRAIT_SOURCE_UNIT_TESTS)
+	TEST_ASSERT(link.release(navigation, instant = TRUE), "The ship must still depart with passengers in the doorway and on the gangway: [navigation.status]")
+	TEST_ASSERT(host_hatch.density && !host_hatch.operating, "The occupied host hatch must seal before departure")
+	TEST_ASSERT_EQUAL(hatch_passenger.loc, host_hatch.loc, "Departure must leave the hatch passenger in place")
+	TEST_ASSERT_EQUAL(hatch_passenger.get_brute_loss(), 0, "Closing for departure must not crush the hatch passenger")
+	TEST_ASSERT(isspaceturf(passage), "Departure must retract the gangway to space")
+	TEST_ASSERT_EQUAL(get_turf(left_item), passage, "Departure must leave the item on its original cell")
+	TEST_ASSERT_EQUAL(get_turf(left_passenger), passage, "Departure must leave the passenger on their original cell")
+	TEST_ASSERT_EQUAL(ship.get_docked(), navigation.flight_berth, "Departure must physically return the guest to its flight berth")
+	TEST_ASSERT_NULL(navigation.ship_docking, "Departure must release the guest's docking link")
+	TEST_ASSERT_NULL(host_navigation.ship_docking, "Departure must release the host's docking link")
+
+/datum/unit_test/overmap_docking/committed_ship_docking/proc/veto_departure()
+	return FALSE
+
+/** Reproduce an engineer's shutdown and an EVA item entering the footprint after the hull physically moved. */
+/datum/unit_test/overmap_docking/committed_ship_docking/proc/stop_after_native_move(obj/docking_port/mobile/source, turf/old_tile)
+	SIGNAL_HANDLER
+	UnregisterSignal(source, COMSIG_ATOM_AFTER_SHUTTLE_MOVE)
+	interrupted = navigation.relocating && navigation.set_engines_running(FALSE)
+	flight_blocker = allocate(/obj/item, old_tile)
+
+/** A helm request and acceptance join both hulls, then the timed cast-off returns the guest to flight. */
+/datum/unit_test/overmap_docking/ship_release_flight
+	parent_type = /datum/unit_test/overmap_docking/ship_pair
+
+/datum/unit_test/overmap_docking/ship_release_flight/Run()
+	var/obj/machinery/computer/overmap_navigation/console = allocate(/obj/machinery/computer/overmap_navigation, get_turf(ship))
+	var/obj/machinery/computer/overmap_navigation/host_console = allocate(/obj/machinery/computer/overmap_navigation, get_turf(host_ship))
+	console.vessel = ship
+	host_console.vessel = host_ship
+	navigation.observer.record_ship_observation(host_ship.shuttle_id, host_navigation, "signal")
+	var/list/contact = navigation.observer.ship_observations[host_ship.shuttle_id]
+	TEST_ASSERT_NOTNULL(contact, "The guest helm must know a crew-local contact for the host")
+	TEST_ASSERT(console.navigation_command("ship_dock", contact["id"]), "The guest helm must be able to request docking")
+	var/list/host_data = host_console.ui_data(null)
+	var/token = host_data["docking_request"]?["token"]
+	TEST_ASSERT_NOTNULL(token, "The host helm must show a reply token")
+	TEST_ASSERT(!host_console.navigation_command("accept_ship_dock", token + 1), "An invalid reply token must be rejected")
+	TEST_ASSERT(!navigation.ship_docking && !host_navigation.ship_docking, "An invalid reply must leave both hulls free")
+	TEST_ASSERT(host_console.navigation_command("accept_ship_dock", token), "The host must still be able to accept the original request")
+	var/datum/overmap/ship_docking/link = navigation.ship_docking
+	TEST_ASSERT(link && host_navigation.ship_docking == link, "Accepting must reserve both hulls for the same manoeuvre")
+	var/deadline = world.time + 30 SECONDS
+	UNTIL(QDELETED(link) || !navigation.preparing || world.time >= deadline)
+	TEST_ASSERT(!QDELETED(link) && link.flush && !navigation.preparing && !host_navigation.preparing, "The accepted manoeuvre must complete and unlock both helms")
+	var/obj/docking_port/stationary/pair_berth = ship.get_docked()
+	TEST_ASSERT(pair_berth && pair_berth == link.anchor && ship.z == host_ship.z, "The guest must physically reach the temporary berth on the host's level")
+	TEST_ASSERT_EQUAL(length(link.collar?.floors), 1, "The two exterior hatches must gain a connecting gangway")
+	var/turf/gangway = link.collar.floors[1]
+	var/list/gangway_coordinates = list(gangway.x, gangway.y, gangway.z)
+	TEST_ASSERT(isfloorturf(gangway), "The connection must provide a walkable floor")
+
+	var/started = world.time
+	TEST_ASSERT(console.navigation_command("depart"), "The guest helm must be able to start casting off")
+	sleep(1 SECONDS)
+	var/early_thrust = navigation.commanded_thrust()
+	var/still_moored = ship.get_docked() == pair_berth && hull_area.parallax_movedir == NONE
+	sleep(2 SECONDS)
+	var/thrust_increased = navigation.commanded_thrust() > early_thrust && early_thrust > 0
+	deadline = started + 12 SECONDS
+	UNTIL(ship.get_docked() == navigation.flight_berth || QDELETED(link) || world.time >= deadline)
+	var/in_flight = navigation.preparing && navigation.berth_operation?.departing && ship.get_docked() == navigation.flight_berth
+	var/list/data = console.ui_data(null)
+	var/flight_x = navigation.motion.sector_x
+	var/flight_y = navigation.motion.sector_y
+	sleep(2 SECONDS)
+	var/opening_distance = navigation.motion.sector_x != flight_x || navigation.motion.sector_y != flight_y
+	var/moving_parallax = hull_area.space_flight_parallax?.resolve() == navigation.flight_parallax && navigation.flight_parallax
+	deadline = started + 30 SECONDS
+	UNTIL(QDELETED(link) || world.time >= deadline)
+	TEST_ASSERT(QDELETED(link), "The timed cast-off must complete before its deadline")
+	TEST_ASSERT(!navigation.helm_engaged && navigation.motion.speed > 0, "The guest must coast with the helm disengaged after the cast-off")
+	TEST_ASSERT(still_moored && thrust_increased, "Engine demand must rise while the physically coupled hull and its parallax remain still")
+	TEST_ASSERT(in_flight && opening_distance && moving_parallax, "Physical release must precede the remaining automatic outward flight")
+	TEST_ASSERT_EQUAL(data["approach"]?["duration"], 20, "The paired ship's pilot must see the complete twenty-second manoeuvre")
+	TEST_ASSERT_EQUAL(data["approach"]?["site"], host_ship.name, "The departure display must identify the peer after physical separation")
+	TEST_ASSERT(world.time - started >= 20 SECONDS, "Early physical release must not shorten the complete departure")
+	TEST_ASSERT_NULL(navigation.ship_docking, "Completion must clear the departing hull's pair")
+	TEST_ASSERT_NULL(host_navigation.ship_docking, "Completion must clear the peer's pair")
+	TEST_ASSERT(!navigation.preparing && !host_navigation.preparing && !navigation.berth_operation, "Completion must unlock both helms and release the departure operation")
+	TEST_ASSERT(QDELETED(pair_berth) && isspaceturf(TURF_FROM_COORDS_LIST(gangway_coordinates)), "Departure must retire the temporary berth and restore vacuum under the gangway")
+
+/** A late obstacle must preserve the physical pair and let the host retry release. */
+/datum/unit_test/overmap_docking/ship_release_blocked
+	parent_type = /datum/unit_test/overmap_docking/ship_pair
+	/// Object introduced into the guest's flight berth during native preflight.
+	var/obj/item/flight_blocker
+
+/datum/unit_test/overmap_docking/ship_release_blocked/Run()
+	var/turf/host_origin = get_turf(host_ship)
+	var/obj/machinery/power/shuttle_engine/engine = allocate(/obj/machinery/power/shuttle_engine, host_origin)
+	engine.anchored = TRUE
+	engine.engine_state = initial(engine.engine_state)
+	engine.connect_to_shuttle(TRUE, host_ship)
+	TEST_ASSERT(host_navigation.set_engines_running(TRUE), "The host needs working propulsion to initiate release")
+	var/datum/overmap/ship_docking/link = allocate(/datum/overmap/ship_docking, navigation, host_navigation)
+	TEST_ASSERT(link.connect() && link.flush && length(link.collar?.floors) == 1, "The fixture must form a physical pair with a gangway")
+	var/obj/docking_port/stationary/pair_berth = ship.get_docked()
+	var/turf/gangway = link.collar.floors[1]
+	var/turf/flight_anchor = get_turf(navigation.flight_berth)
+	ship.preflight_action = CALLBACK(src, PROC_REF(block_flight_berth), flight_anchor)
+	TEST_ASSERT(!host_navigation.depart(instant = TRUE), "An obstacle appearing during native preflight must reject release")
+	TEST_ASSERT(flight_blocker && get_turf(flight_blocker) == flight_anchor, "Preflight must have placed the obstacle and left it untouched")
+	TEST_ASSERT_EQUAL(ship.get_docked(), pair_berth, "A rejected release must leave the guest physically docked")
+	TEST_ASSERT(navigation.ship_docking == link && host_navigation.ship_docking == link, "A rejected release must preserve the shared pair")
+	TEST_ASSERT(isfloorturf(gangway), "A rejected release must leave the gangway in place")
+	TEST_ASSERT(!navigation.preparing && !host_navigation.preparing && !host_navigation.berth_operation, "A rejected release must clear both preparation locks and its flight operation")
+
+	QDEL_NULL(flight_blocker)
+	TEST_ASSERT(host_navigation.depart(instant = TRUE), "The host must be able to retry once the guest's berth is clear")
+	TEST_ASSERT_EQUAL(ship.get_docked(), navigation.flight_berth, "A host-initiated release must return the guest to its own berth")
+	TEST_ASSERT_EQUAL(get_turf(host_ship), host_origin, "A host-initiated release must leave the host on its own level")
+	TEST_ASSERT(!navigation.ship_docking && !host_navigation.ship_docking, "A successful retry must clear the pair on both helms")
+
+/datum/unit_test/overmap_docking/ship_release_blocked/proc/block_flight_berth(turf/flight_anchor)
+	flight_blocker = allocate(/obj/item/crowbar, flight_anchor)
+
+/** Declining or superseding a docking request cannot bypass the sender's notification cooldown. */
+/datum/unit_test/overmap_docking/ship_request_cooldown
+	parent_type = /datum/unit_test/overmap_docking/ship_pair
+
+/datum/unit_test/overmap_docking/ship_request_cooldown/Run()
+	navigation.observer.record_ship_observation(host_ship.shuttle_id, host_navigation, "signal")
+	var/list/contact = navigation.observer.ship_observations[host_ship.shuttle_id]
+	TEST_ASSERT_NOTNULL(contact, "A real sensor observation must supply the crew-local recipient number")
+	var/obj/machinery/computer/overmap_navigation/console = allocate(/obj/machinery/computer/overmap_navigation, get_turf(ship))
+	console.vessel = ship
+	TEST_ASSERT(console.navigation_command("ship_dock", contact["id"]), "The sender's first real docking request must be accepted")
+	var/token = host_navigation.docking_request_sequence
+	TEST_ASSERT(host_navigation.respond_ship_docking(token, FALSE), "The recipient must decline the actual pending request")
+	TEST_ASSERT(!console.navigation_command("ship_dock", contact["id"]), "Declining a request must not permit an immediate notification repeat")
+	TEST_ASSERT_EQUAL(host_navigation.docking_request_sequence, token, "A cooldown rejection must not publish another recipient token")
+	var/revision = navigation.control_revision
+	TEST_ASSERT(console.navigation_command("stop"), "The sender must be able to issue a manual helm order")
+	TEST_ASSERT_NOTEQUAL(navigation.control_revision, revision, "The stop order must change the helm revision")
+	TEST_ASSERT(!console.navigation_command("ship_dock", contact["id"]), "A stop order must not reset the sender's docking request cooldown")
+	TEST_ASSERT_EQUAL(host_navigation.docking_request_sequence, token, "A stop order followed by a rejected request must leave the token unchanged")
+	// The elapsed interval is the notification rate contract, not an arbitrary scheduling delay.
+	sleep(30 SECONDS)
+	TEST_ASSERT(console.navigation_command("ship_dock", contact["id"]), "One new docking request must be permitted after the full cooldown")
+	TEST_ASSERT_EQUAL(host_navigation.docking_request_sequence, token + 1, "The allowed request must publish exactly one new response token")
+	TEST_ASSERT(host_navigation.respond_ship_docking(token + 1, FALSE), "The new real request must remain answerable")
+	TEST_ASSERT(!console.navigation_command("ship_dock", contact["id"]), "The allowed request must start the next cooldown")
+	TEST_ASSERT_EQUAL(host_navigation.docking_request_sequence, token + 1, "A second immediate repeat must not publish another token")
+
+/** Boarding between ordinary exterior airlocks must leave both hulls walkable on a single level. */
+/datum/unit_test/overmap_docking/physical_boarding
+	parent_type = /datum/unit_test/overmap_docking/ship_pair
+
+/datum/unit_test/overmap_docking/physical_boarding/Run()
+	TEST_ASSERT(ship_sector.set_ship_velocity(navigation, 0.5, 0.05, 2) && ship_sector.set_ship_velocity(host_navigation, 0.5, -0.05, -0.25), "Give both real hulls linear impulses and independent spin")
+	TEST_ASSERT(!navigation.can_join_ship(host_navigation), "Matched linear speeds cannot admit a fast-spinning hull")
+	ship_sector.set_ship_velocity(navigation, 0.5, 0.05, 0.25)
+	TEST_ASSERT(navigation.can_join_ship(host_navigation), "Slow relative motion and bounded spin permit approach")
+	var/guest_mass = max(1, ship.hull_mass)
+	var/host_mass = max(1, host_ship.hull_mass)
+	var/shared_y = 0.05 * (guest_mass - host_mass) / (guest_mass + host_mass)
+	navigation.observer.record_ship_observation(host_ship.shuttle_id, host_navigation, "active")
+	var/list/contact = navigation.observer.ship_sensor_observation(host_ship.shuttle_id)
+	TEST_ASSERT(navigation.request_boarding(contact["id"]), "Start capture through a real sensor contact")
+	var/deadline = navigation.boarding_attempt.end_time + 10 SECONDS
+	UNTIL((!navigation.boarding_attempt && !navigation.preparing) || world.time >= deadline)
+	TEST_ASSERT_EQUAL(ship.z, host_ship.z, "The whole guest hull must reach the host level")
+	var/datum/overmap/ship_docking/boarding/link = navigation.ship_docking
+	TEST_ASSERT(istype(link) && link.flush && length(link.collar?.floors) == 1, "One physical collar must bridge the hatches")
+	TEST_ASSERT(navigation.motion.velocity_x == 0.5 && host_navigation.motion.velocity_x == 0.5 && abs(navigation.motion.velocity_y - shared_y) < 0.001 && abs(host_navigation.motion.velocity_y - shared_y) < 0.001, "Capture must conserve the pair's combined linear momentum")
+	TEST_ASSERT(!navigation.motion.angular_velocity && !host_navigation.motion.angular_velocity, "The physical collar must lock both spins")
+	var/coupled_x = navigation.motion.sector_x
+	var/turf/passage = link.collar.floors[1]
+	var/obj/machinery/computer/overmap_navigation/initiator = allocate(/obj/machinery/computer/overmap_navigation, get_turf(ship))
+	var/obj/machinery/computer/overmap_navigation/peer = allocate(/obj/machinery/computer/overmap_navigation, get_turf(host_ship))
+	initiator.vessel = ship
+	peer.vessel = host_ship
+	TEST_ASSERT(!peer.navigation_command("release_boarding"), "A powerless hull cannot release a hostile collar")
+	TEST_ASSERT(initiator.navigation_command("release_boarding"), "A powered helm starts preparation")
+	TEST_ASSERT_EQUAL(link.release_at - world.time, (90 SECONDS), "The full countdown starts while the real collar remains in place")
+	TEST_ASSERT(!peer.navigation_command("cancel_boarding_release"), "Cancellation requires taking the initiating helm")
+	TEST_ASSERT(initiator.navigation_command("cancel_boarding_release"), "Anyone operating the initiating helm can countermand its order")
+	TEST_ASSERT(initiator.navigation_command("release_boarding"), "Immediately restarting must create a new independent order")
+	sleep(2 SECONDS)
+	TEST_ASSERT(link.release_helm == navigation && ship.z == host_ship.z, "The cancelled worker cannot clear the replacement timer")
+	TEST_ASSERT(navigation.set_engines_running(FALSE), "Cut thrust mid-preparation")
+	sleep(2 SECONDS)
+	TEST_ASSERT(!link.release_helm && !link.closing && link.collar, "Losing thrust aborts the order and leaves the gangway in place")
+	TEST_ASSERT(navigation.set_engines_running(TRUE), "Restore thrust")
+	var/obj/item/crowbar/left_item = allocate(/obj/item/crowbar, passage)
+	var/started = world.time
+	TEST_ASSERT(link.release(navigation), "A powered hull can complete the entire countdown with an item on the gangway")
+	TEST_ASSERT(world.time >= started + (90 SECONDS), "The hull cannot separate before ninety seconds")
+	TEST_ASSERT_EQUAL(ship.get_docked(), navigation.flight_berth, "The guest returns to its own native berth")
+	TEST_ASSERT(isspaceturf(passage) && !host_navigation.ship_docking, "The host regains open space at the hatch")
+	TEST_ASSERT_EQUAL(get_turf(left_item), passage, "The item must remain in space where the gangway was")
+	TEST_ASSERT(navigation.motion.sector_x > coupled_x && navigation.motion.velocity_x == 0.5 && host_navigation.motion.velocity_x == 0.5, "The pair must drift while coupled and retain its linear velocity on release")

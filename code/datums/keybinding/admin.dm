@@ -17,6 +17,17 @@
 	description = "Разговаривайте с другими менторами"
 	keybind_signal = COMSIG_KB_ADMIN_MSAY_DOWN
 	required_permissions = R_MENTOR
+
+/datum/keybinding/admin/mentor_say/down(client/user, turf/target, mousepos_x, mousepos_y)
+	. = ..()
+	if(.)
+		return
+	if(!user.prefs.read_preference(/datum/preference/toggle/tgui_input))
+		INVOKE_ASYNC(SSadmin_verbs, TYPE_PROC_REF(/datum/controller/subsystem/admin_verbs, dynamic_invoke_verb), user, /datum/admin_verb/cmd_mentor_say)
+		return TRUE
+	winset(user, null, "command=[user.tgui_say_create_open_command(MENTOR_CHANNEL)]")
+	winset(user, SKIN_TGUISAY_BROWSER, "focus=true")
+	return TRUE
 // BANDASTATION EDIT END - Mentors
 
 /datum/keybinding/admin/admin_say
@@ -26,6 +37,17 @@
 	description = "Разговаривайте с другими админами"
 	keybind_signal = COMSIG_KB_ADMIN_ASAY_DOWN
 	required_permissions = R_ADMIN // BANDASTATION EDIT - Valid permissions
+
+/datum/keybinding/admin/admin_say/down(client/user, turf/target, mousepos_x, mousepos_y)
+	. = ..()
+	if(.)
+		return
+	if(!user.prefs.read_preference(/datum/preference/toggle/tgui_input))
+		INVOKE_ASYNC(SSadmin_verbs, TYPE_PROC_REF(/datum/controller/subsystem/admin_verbs, dynamic_invoke_verb), user, /datum/admin_verb/cmd_admin_say)
+		return TRUE
+	winset(user, null, "command=[user.tgui_say_create_open_command(ADMIN_CHANNEL)]")
+	winset(user, SKIN_TGUISAY_BROWSER, "focus=true")
+	return TRUE
 
 /datum/keybinding/admin/admin_ghost
 	hotkey_keys = list("F6") // BANDASTATION EDIT

@@ -662,31 +662,9 @@
 					user.visible_message(span_warning("[req_defib ? "[defib]" : "[src]"] buzzes: Resuscitation failed - [fail_reason]"))
 					playsound(src, 'sound/machines/defib/defib_failed.ogg', 50, FALSE)
 				else
-					var/total_brute = H.get_brute_loss()
-					var/total_burn = H.get_fire_loss()
-
-					var/need_mob_update = FALSE
-					//If the body has been fixed so that they would not be in crit when defibbed, give them oxyloss to put them back into crit
-					if (H.health > HALFWAYCRITDEATH)
-						need_mob_update += H.adjust_oxy_loss(H.health - HALFWAYCRITDEATH, updating_health = FALSE)
-					else
-						var/overall_damage = total_brute + total_burn + H.get_tox_loss() + H.get_oxy_loss()
-						var/mobhealth = H.health
-						need_mob_update += H.adjust_oxy_loss((mobhealth - HALFWAYCRITDEATH) * (H.get_oxy_loss() / overall_damage), updating_health = FALSE)
-						need_mob_update += H.adjust_tox_loss((mobhealth - HALFWAYCRITDEATH) * (H.get_tox_loss() / overall_damage), updating_health = FALSE, forced = TRUE) // force tox heal for toxin lovers too
-						need_mob_update += H.adjust_fire_loss((mobhealth - HALFWAYCRITDEATH) * (total_burn / overall_damage), updating_health = FALSE)
-						need_mob_update += H.adjust_brute_loss((mobhealth - HALFWAYCRITDEATH) * (total_brute / overall_damage), updating_health = FALSE)
-					if(need_mob_update)
-						H.updatehealth() // Previous "adjust" procs don't update health, so we do it manually.
 					user.visible_message(span_notice("[req_defib ? "[defib]" : "[src]"] pings: Resuscitation successful."))
 					playsound(src, 'sound/machines/defib/defib_success.ogg', 50, FALSE)
-					H.set_heartattack(FALSE)
-					if(defib_result == DEFIB_POSSIBLE)
-						H.grab_ghost()
-					H.revive()
-					H.emote("gasp")
-					H.set_jitter_if_lower(200 SECONDS)
-					SEND_SIGNAL(H, COMSIG_LIVING_MINOR_SHOCK)
+					H.apply_defibrillation(defib_result)
 					if(HAS_MIND_TRAIT(user, TRAIT_MORBID))
 						user.add_mood_event("morbid_saved_life", /datum/mood_event/morbid_saved_life)
 					else
@@ -763,6 +741,33 @@
 /obj/item/shockpaddles/syndicate/cyborg
 	req_defib = FALSE
 
-#undef HALFWAYCRITDEATH
 #undef DEFIB_CAN_HURT
 #undef DEFIB_RESET_TIMER
+
+/// Apply the native successful defibrillator result; callers own admission, sound, and logging.
+/mob/living/carbon/proc/apply_defibrillation(defib_result)
+	var/total_brute = get_brute_loss()
+	var/total_burn = get_fire_loss()
+
+	var/need_mob_update = FALSE
+	//If the body has been fixed so that they would not be in crit when defibbed, give them oxyloss to put them back into crit
+	if (health > HALFWAYCRITDEATH)
+		need_mob_update += adjust_oxy_loss(health - HALFWAYCRITDEATH, updating_health = FALSE)
+	else
+		var/overall_damage = total_brute + total_burn + get_tox_loss() + get_oxy_loss()
+		var/mobhealth = health
+		need_mob_update += adjust_oxy_loss((mobhealth - HALFWAYCRITDEATH) * (get_oxy_loss() / overall_damage), updating_health = FALSE)
+		need_mob_update += adjust_tox_loss((mobhealth - HALFWAYCRITDEATH) * (get_tox_loss() / overall_damage), updating_health = FALSE, forced = TRUE) // force tox heal for toxin lovers too
+		need_mob_update += adjust_fire_loss((mobhealth - HALFWAYCRITDEATH) * (total_burn / overall_damage), updating_health = FALSE)
+		need_mob_update += adjust_brute_loss((mobhealth - HALFWAYCRITDEATH) * (total_brute / overall_damage), updating_health = FALSE)
+	if(need_mob_update)
+		updatehealth() // Previous "adjust" procs don't update health, so we do it manually.
+	set_heartattack(FALSE)
+	if(defib_result == DEFIB_POSSIBLE)
+		grab_ghost()
+	revive()
+	emote("gasp")
+	set_jitter_if_lower(200 SECONDS)
+	SEND_SIGNAL(src, COMSIG_LIVING_MINOR_SHOCK)
+
+#undef HALFWAYCRITDEATH

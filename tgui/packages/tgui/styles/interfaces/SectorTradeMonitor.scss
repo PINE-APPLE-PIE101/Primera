@@ -1,0 +1,276 @@
+@use 'command-terminal';
+
+.SectorTradeMonitor {
+  @include command-terminal.palette;
+  --column-header-height: 2.4rem;
+  --color-text: var(--color-white);
+  --color-label: var(--tablet-muted);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--tablet-surface);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: var(--tablet-line) var(--tablet-surface);
+
+  button, input, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button, select {
+    cursor: var(--cursor-pointer);
+  }
+
+  :focus-visible {
+    outline: var(--border-thickness-small) solid var(--tablet-accent);
+    outline-offset: calc(-1 * var(--border-thickness-small));
+  }
+
+  &__toolbar {
+    flex: none;
+    border-bottom: var(--border-thickness-tiny) solid var(--tablet-line);
+    background: var(--tablet-panel);
+  }
+
+  &__masthead {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1rem;
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    small {
+      color: var(--tablet-muted);
+      font-size: 0.95rem;
+    }
+  }
+
+  &__brand {
+    color: var(--tablet-accent);
+    font-size: 2.1rem;
+  }
+
+  &__refresh, &__empty button {
+    min-height: 2.25rem;
+    padding: 0.25rem 0.75rem;
+    border: 0;
+    border-radius: var(--button-border-radius);
+    background: var(--tablet-raised);
+
+    &:enabled:hover {
+      background: var(--tablet-line);
+    }
+
+    &:disabled {
+      color: var(--tablet-muted);
+      cursor: default;
+    }
+  }
+
+  &__refresh {
+    margin-inline-start: auto;
+  }
+
+  &__filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27%) minmax(0, 24%);
+    gap: 0.5rem;
+    padding: 0 1rem 0.75rem;
+
+    select, input {
+      box-sizing: border-box;
+      min-width: 0;
+      width: 100%;
+      height: 2.25rem;
+      padding: 0.2rem 0.5rem;
+      border: var(--border-thickness-tiny) solid var(--tablet-line);
+      border-radius: var(--input-border-radius);
+      background: var(--tablet-surface);
+      color-scheme: dark;
+    }
+  }
+
+  &__search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+
+    .Icon {
+      position: absolute;
+      left: 0.65rem;
+      color: var(--tablet-muted);
+      pointer-events: none;
+    }
+
+    input {
+      padding-inline-start: 2.1rem;
+      &::placeholder {
+        color: var(--tablet-muted);
+      }
+    }
+  }
+
+  &__body {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: auto;
+    padding: 0 1rem 1rem;
+    background: var(--tablet-surface) url('tgui-core/assets/bg-nanotrasen.svg')
+      no-repeat right 1rem bottom 1rem / min(36%, 19rem) auto;
+
+    > p, > .SectorTradeMonitor__empty {
+      margin: 1.25rem 0;
+      color: var(--tablet-muted);
+    }
+
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-spacing: 0;
+      text-align: left;
+      background: var(--tablet-panel);
+    }
+
+    th, td {
+      padding: 0.55rem 0.65rem;
+      overflow-wrap: anywhere;
+      vertical-align: middle;
+    }
+
+    tr > :not(:first-child) {
+      text-align: right;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      height: var(--column-header-height);
+      box-sizing: border-box;
+      padding-block: 0.2rem;
+      background: var(--tablet-surface);
+      color: var(--tablet-muted);
+      font-weight: normal;
+    }
+
+    thead th:nth-child(2) { width: 22%; }
+    thead th:last-child { width: 25%; }
+
+    // Clip a sticky hub heading to its own rows as the next hub enters view.
+    tbody { clip-path: inset(0); }
+
+    tbody th, tbody td {
+      border-bottom: var(--border-thickness-tiny) solid var(--tablet-line);
+    }
+
+    th[scope='row'] { font-weight: normal; }
+    td:last-child:not([colspan]) { font-weight: bold; }
+
+    small {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.95rem;
+      font-weight: normal;
+      color: var(--tablet-muted);
+    }
+  }
+
+  &__hub > th {
+    position: sticky;
+    top: var(--column-header-height);
+    z-index: 1;
+    background: var(--tablet-raised);
+  }
+
+  &__hubName {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+
+    span {
+      color: var(--tablet-muted);
+      font-weight: normal;
+    }
+  }
+
+  &__unavailable { color: var(--tablet-muted); }
+  &__body &__premium { color: var(--tablet-accent); }
+  &__body &__warning {
+    color: color-mix(in srgb, var(--color-red) 58%, var(--color-white));
+  }
+
+  &__packToggle {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    max-width: 100%;
+    padding: 0.25rem;
+    margin-inline-start: -0.25rem;
+    border: 0;
+    background: transparent;
+    font-weight: bold;
+    text-align: start;
+    overflow-wrap: anywhere;
+
+    .Icon { color: var(--tablet-muted); }
+    &:hover { background: var(--tablet-raised); }
+    &[aria-expanded='true'] .Icon { color: var(--tablet-accent); }
+  }
+
+  &__detail > td {
+    background: var(--tablet-surface);
+  }
+
+  &__contents {
+    padding: 0.25rem 0.75rem 0.5rem;
+    line-height: 1.4;
+
+    p { margin: 0.25rem 0; color: var(--tablet-muted); }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: 0.25rem 1.5rem;
+      margin: 0.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  }
+
+  &__directions {
+    @include command-terminal.navigation;
+  }
+
+  @media (max-width: 35em) {
+    &__masthead { gap: 0.35rem 0.65rem; padding: 0.6rem; }
+    &__filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 0 0.6rem 0.6rem;
+    }
+    &__search { grid-column: 1 / -1; }
+    &__body {
+      padding-inline: 0.5rem;
+      th, td { padding-inline: 0.4rem; }
+      thead th:nth-child(2) { width: 24%; }
+      thead th:last-child { width: 28%; }
+    }
+    &__contents { padding-inline: 0.2rem; }
+  }
+}

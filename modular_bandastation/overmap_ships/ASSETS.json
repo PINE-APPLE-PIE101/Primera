@@ -1,0 +1,49 @@
+{
+	"version": 1,
+	"scope": "Maps of ships flown on the space overmap and their mapper area icons, introduced or modified by the overmap_ships module. Embedded code and existing referenced assets retain their original notices.",
+	"assets": [
+		{
+			"path": "_maps/map_files/overmap_ships/pocketrocket.dmm",
+			"sha256": "7e798eefb65e094e0042da938557460e59c219d86cbac4d3f94570f7cedd6acd",
+			"license": "CC-BY-SA-3.0",
+			"authors": ["Voidcrew-LRP, Shiptest, Whitesands and TG contributors"],
+			"source": {
+				"repository": "Void-Crew/Voidcrew-LRP",
+				"commit": "66c552922bf2a28963c2a8f5d89993623a141a1f",
+				"path": "_maps/shuttles/shiptest/voidcrew/pocketrocket.dmm",
+				"url": "https://github.com/Void-Crew/Voidcrew-LRP/blob/66c552922bf2a28963c2a8f5d89993623a141a1f/_maps/shuttles/shiptest/voidcrew/pocketrocket.dmm",
+				"sha256": "ae47dacb12e728844a303b5e3eb56687c21bf47152bb8fc8823a3c644f120b8a",
+				"license_policy_url": "https://github.com/Void-Crew/Voidcrew-LRP/blob/66c552922bf2a28963c2a8f5d89993623a141a1f/README.md"
+			},
+			"changes": "Adapted layout; incompatible entities, area IDs, equipment, loot and inhabitants replaced with local types. Vessel/camp maps have overmap consoles and docking/landing integration.",
+			"byte_identical": false
+		},
+		{
+			"path": "_maps/map_files/overmap_ships/raven.dmm",
+			"sha256": "cc89b9ca21eb1049c496db705892eb5c5bb0ad74ca684abe58249affa33ac2e4",
+			"license": "CC-BY-SA-3.0",
+			"authors": [
+				"TG, BandaStation and Primera contributors",
+				"Junkkky (revised layout)"
+			],
+			"source": {
+				"repository": "SpaceStation220/Primera",
+				"commit": "65a9bd040b816783f0b6c24ba1e84ee7aab48456",
+				"path": "_maps/shuttles/emergency/emergency_raven.dmm",
+				"url": "https://github.com/SpaceStation220/Primera/blob/65a9bd040b816783f0b6c24ba1e84ee7aab48456/_maps/shuttles/emergency/emergency_raven.dmm",
+				"sha256": "92cea4ce13f09b84782d96f7339fc6738e5ef18d6a9e7b58771a0ff2277f599b",
+				"license_policy_url": "https://github.com/SpaceStation220/Primera/blob/65a9bd040b816783f0b6c24ba1e84ee7aab48456/README.md"
+			},
+			"changes": "Reworked Raven layout with a centred 3x3 fusion core, exterior gas ports, gas-fed nozzles, overmap equipment and per-compartment areas; original Raven attribution retained.",
+			"byte_identical": false
+		},
+		{
+			"path": "modular_bandastation/overmap_ships/icons/raven_areas.dmi",
+			"sha256": "1a2bdb829c087a465ae6cbdfcb8a8a084dba7aea5fb2dabc9cba45111a154eca",
+			"license": "CC-BY-SA-3.0",
+			"authors": ["StationTrauma / BandaStation contributors"],
+			"source": null,
+			"changes": "Original mapper-only area icons for Raven compartments."
+		}
+	]
+}

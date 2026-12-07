@@ -103,9 +103,22 @@
 	air_update_turf(FALSE, FALSE)
 	return removed
 
-/turf/open/proc/copy_air_with_tile(turf/open/target_turf)
-	if(istype(target_turf))
-		air.copy_from(target_turf.air)
+/// Transfer gas values between tiles. Air-blocking turf types can legitimately have no mixture.
+/turf/open/proc/copy_air_with_tile(turf/open/source)
+	SHOULD_NOT_OVERRIDE(TRUE)
+	if(!istype(source) || source == src)
+		return
+	var/datum/gas_mixture/sample = source.air
+	if(!sample)
+		if(initial(blocks_air))
+			air = null
+		return
+	// copy_from clears the receiving gas list first. A partial write may have aliased the live source.
+	if(!air || (air == sample && !istype(sample, /datum/gas_mixture/immutable)))
+		air = sample.copy()
+		air.volume = sample.volume
+	else if(air != sample)
+		air.copy_from(sample)
 
 /turf/open/proc/copy_air(datum/gas_mixture/copy)
 	if(copy)

@@ -64,7 +64,7 @@
 
 		var/list/prefs_jobs = client.prefs.job_preferences
 		var/has_roster_assignment = SEND_SIGNAL(SSjob, COMSIG_BYPASS_JOB_PREFERENCES, src) & BYPASS_JOB_PREFERENCES
-		if(!length(prefs_jobs) && !has_roster_assignment)
+		if(!length(prefs_jobs) && !client.prefs.has_away_job_preferences() && !has_roster_assignment)
 			to_chat(usr, span_boldwarning("Ошибка настроек персонажа. Выберите предпочитаемую должность."))
 			return
 

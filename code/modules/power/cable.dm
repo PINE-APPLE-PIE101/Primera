@@ -205,7 +205,7 @@ GLOBAL_LIST_INIT(wire_node_generating_types, typecacheof(list(
 		return
 	for (var/check_dir in GLOB.cardinals)
 		if (banned_links & check_dir)
-			. += mutable_appearance(icon, "l[cable_layer]-clasp-[check_dir]", layer, src, appearance_flags = KEEP_APART | RESET_COLOR)
+			. += mutable_appearance(icon, "l[cable_layer]-clasp-[check_dir]", appearance_flags = KEEP_APART | RESET_COLOR)
 
 /obj/structure/cable/wirecutter_act(mob/living/user, obj/item/tool)
 	var/turf/our_turf = get_turf(src)

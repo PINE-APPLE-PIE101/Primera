@@ -46,7 +46,7 @@
 /// Returns a list of all hair/facial hair related overlays, or alternatively the debrained overlay if applicable
 /obj/item/bodypart/head/proc/get_hair_overlays(dropped)
 	. = list()
-	if(is_invisible)
+	if(is_invisible || (!dropped && wearing_expedition_helmet()))
 		return .
 
 	if(!is_husked && !(owner?.obscured_slots & HIDEFACIALHAIR) && (head_flags & HEAD_FACIAL_HAIR))

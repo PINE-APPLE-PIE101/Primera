@@ -44,6 +44,10 @@
 #define ACCOUNT_CAR_NAME "Бюджет снабжения"
 #define ACCOUNT_SEC "SEC"
 #define ACCOUNT_SEC_NAME "Оборонный бюджет"
+#define ACCOUNT_EXP "EXP"
+#define ACCOUNT_EXP_NAME "Экспедиционный бюджет"
+#define ACCOUNT_COM "COM"
+#define ACCOUNT_COM_NAME "Бюджет командования"
 
 #define IS_DEPARTMENTAL_CARD(card) (card in SSeconomy.dep_cards)
 #define IS_DEPARTMENTAL_ACCOUNT(account) (account in SSeconomy.departmental_accounts)

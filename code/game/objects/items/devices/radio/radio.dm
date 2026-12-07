@@ -346,14 +346,14 @@
 		freq = LAZYACCESS(secure_radio_connections, channel)
 		if (!channels[channel]) // if the channel is turned off, don't broadcast
 			return
-	else if(channel == RADIO_CHANNEL_SPIDER_CLAN)
+	else if(channel == RADIO_CHANNEL_NT_PATROL || channel == RADIO_CHANNEL_SPIDER_CLAN)
 		return
 	else
 		freq = frequency
 		channel = null
 
 	var/independent_channel_flag = get_independent_radio_flag(freq)
-	if(freq == FREQ_SPIDER_CLAN && !(special_channels & independent_channel_flag))
+	if((freq == FREQ_NT_PATROL || freq == FREQ_SPIDER_CLAN) && !(special_channels & independent_channel_flag))
 		return
 
 	// Nearby active jammers prevent the message from transmitting
@@ -365,7 +365,6 @@
 
 	// Construct the signal
 	var/datum/signal/subspace/vocal/signal = new(src, freq, speaker, language, radio_message, spans, message_mods)
-
 
 	// Superspace reaches all radios with a key for this independent frequency.
 	if(special_channels & independent_channel_flag)
@@ -444,6 +443,8 @@
 			return FALSE
 
 	if (input_frequency == FREQ_SYNDICATE && !(special_channels & RADIO_SPECIAL_SYNDIE))
+		return FALSE
+	if (input_frequency == FREQ_NT_PATROL && !(special_channels & RADIO_SPECIAL_NT_PATROL))
 		return FALSE
 	if(input_frequency == FREQ_SPIDER_CLAN && !(special_channels & RADIO_SPECIAL_SPIDER_CLAN))
 		return FALSE

@@ -394,6 +394,10 @@
 		target.set_tlv_kitchen()
 	if(target.tlv_no_checks)
 		target.set_tlv_no_checks()
+	if(target.tlv_ignore_cold)
+		var/datum/tlv/temperature_thresholds = target.tlv_collection["temperature"]
+		temperature_thresholds.warning_min = TLV_VALUE_IGNORE
+		temperature_thresholds.hazard_min = TLV_VALUE_IGNORE
 	if(target.tlv_no_checks + target.tlv_cold_room + target.tlv_kitchen > 1)
 		CRASH("Tried to apply incompatible air alarm threshold helpers!")
 
@@ -485,6 +489,13 @@
 		var/area/area = get_area(target)
 		log_mapping("[src] at [AREACOORD(src)] [(area.type)] tried to adjust [target]'s tlv to cold_room but it's already changed!")
 	target.tlv_cold_room = TRUE
+
+/obj/effect/mapping_helpers/airalarm/tlv_ignore_cold
+	name = "airalarm ignore low temperature helper"
+	icon_state = "airalarm_tlv_cold_room_helper"
+
+/obj/effect/mapping_helpers/airalarm/tlv_ignore_cold/payload(obj/machinery/airalarm/target)
+	target.tlv_ignore_cold = TRUE
 
 /obj/effect/mapping_helpers/airalarm/tlv_kitchen
 	name = "airalarm kitchen tlv helper"

@@ -125,7 +125,7 @@ Unlike normal organs, we're actually inside a persons limbs at all times
 	offset_location = UPPER_BODY
 
 /datum/bodypart_overlay/mutant/horns/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
-	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)
+	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR) && !bodypart_owner.wearing_expedition_helmet(SPECIES_LIZARD)
 
 ///The frills of a lizard (like weird fin ears)
 /obj/item/organ/frills
@@ -153,7 +153,7 @@ Unlike normal organs, we're actually inside a persons limbs at all times
 	color_source = ORGAN_COLOR_OVERRIDE
 
 /datum/bodypart_overlay/mutant/frills/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
-	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)
+	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR) && !bodypart_owner.wearing_expedition_helmet(SPECIES_LIZARD)
 
 /datum/bodypart_overlay/mutant/frills/override_color(obj/item/bodypart/bodypart_owner)
 	if(bodypart_owner.owner?.get_organ_by_type(/obj/item/organ/tail/fish/cerulean)) //if we are fish frills
@@ -228,7 +228,7 @@ Unlike normal organs, we're actually inside a persons limbs at all times
 	offset_location = UPPER_BODY
 
 /datum/bodypart_overlay/mutant/snout/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
-	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDESNOUT)
+	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDESNOUT) && !bodypart_owner.wearing_expedition_helmet(SPECIES_LIZARD)
 
 ///A moth's antennae
 /obj/item/organ/antennae
@@ -313,7 +313,10 @@ Unlike normal organs, we're actually inside a persons limbs at all times
 	return burnt ? burn_datum.icon_state : sprite_datum.icon_state
 
 /datum/bodypart_overlay/mutant/antennae/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
-	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEANTENNAE)
+	if(!..() || (bodypart_owner.owner?.obscured_slots & HIDEANTENNAE))
+		return FALSE
+	var/obj/item/bodypart/head/moth/moth_head = bodypart_owner
+	return !istype(moth_head) || !moth_head.wearing_expedition_helmet()
 
 ///The leafy hair of a podperson
 /obj/item/organ/pod_hair

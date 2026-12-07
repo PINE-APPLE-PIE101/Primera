@@ -28,7 +28,6 @@
 /turf/open/floor/carpet/green,
 /area/centcom/ninja_dojo)
 "aF" = (
-/obj/machinery/ninja_mind_scanner,
 /turf/open/floor/plating,
 /area/centcom/ninja_dojo/laboratory)
 "aN" = (
@@ -93,7 +92,6 @@
 "cw" = (
 /obj/structure/table/reinforced,
 /obj/structure/sign/poster/contraband/cc64k_ad/directional/north,
-/obj/machinery/ninja_blood_scanner,
 /turf/open/floor/plating,
 /area/centcom/ninja_dojo/laboratory)
 "cB" = (
@@ -436,11 +434,6 @@
 	dir = 8
 	},
 /turf/open/floor/carpet/black,
-/area/centcom/ninja_dojo)
-"lk" = (
-/obj/effect/turf_decal/siding,
-/obj/effect/landmark/ninja_dojo,
-/turf/open/floor/iron,
 /area/centcom/ninja_dojo)
 "lQ" = (
 /obj/effect/turf_decal/siding/wood{
@@ -1333,7 +1326,6 @@
 /obj/effect/turf_decal/siding{
 	dir = 1
 	},
-/obj/effect/landmark/ninja_dojo,
 /turf/open/floor/iron,
 /area/centcom/ninja_dojo)
 "Fp" = (
@@ -1782,12 +1774,6 @@
 /obj/structure/flora/grass/both,
 /turf/open/misc/asteroid/snow/ninja_dojo,
 /area/centcom/ninja_dojo/outside)
-"Oh" = (
-/obj/effect/turf_decal/siding{
-	dir = 1
-	},
-/turf/open/floor/iron,
-/area/centcom/ninja_dojo)
 "Or" = (
 /obj/structure/fermenting_barrel,
 /obj/effect/turf_decal/siding/wood{
@@ -1885,9 +1871,6 @@
 	},
 /turf/open/floor/iron,
 /area/centcom/ninja_dojo)
-"Rc" = (
-/turf/open/floor/plating,
-/area/centcom/ninja_dojo/laboratory)
 "Rr" = (
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 1
@@ -2203,10 +2186,6 @@
 /obj/effect/turf_decal/siding/wood,
 /turf/open/floor/carpet/green,
 /area/centcom/ninja_dojo)
-"Zx" = (
-/obj/docking_port/stationary/ninja,
-/turf/open/misc/asteroid/snow/ninja_dojo,
-/area/centcom/ninja_dojo/outside)
 "ZO" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 5
@@ -3480,10 +3459,10 @@ md
 md
 md
 md
-Rc
-Rc
-Rc
-Rc
+aF
+aF
+aF
+aF
 zJ
 md
 md
@@ -3494,7 +3473,7 @@ JR
 uN
 Zw
 JR
-Oh
+Fn
 rW
 JR
 ht
@@ -3545,8 +3524,8 @@ JQ
 md
 md
 md
-Rc
-Rc
+aF
+aF
 xa
 xl
 om
@@ -3610,11 +3589,11 @@ tJ
 JQ
 md
 md
-Rc
-Rc
-Rc
+aF
+aF
+aF
 md
-Rc
+aF
 md
 zJ
 zJ
@@ -3638,8 +3617,8 @@ UZ
 CB
 bd
 Mz
-Oh
-lk
+Fn
+lb
 JR
 Uc
 rz
@@ -3809,13 +3788,13 @@ tJ
 md
 md
 Kt
-Rc
+aF
 PY
 ok
 dL
 uh
 md
-Rc
+aF
 PY
 EX
 EX
@@ -3877,9 +3856,9 @@ md
 kp
 Dg
 md
-Rc
+aF
 PP
-Rc
+aF
 md
 Up
 PY
@@ -4075,9 +4054,9 @@ md
 md
 Sy
 wd
-Rc
+aF
 nP
-Rc
+aF
 wd
 Mw
 md
@@ -4140,11 +4119,11 @@ JQ
 md
 md
 aF
-Rc
+aF
 Ox
 eT
 cw
-Rc
+aF
 KV
 md
 md
@@ -4206,11 +4185,11 @@ JQ
 md
 md
 aF
-Rc
+aF
 Ox
 xj
 wx
-Rc
+aF
 Nh
 md
 md
@@ -4272,11 +4251,11 @@ tJ
 md
 md
 nk
-Rc
-Rc
-Rc
-Rc
-Rc
+aF
+aF
+aF
+aF
+aF
 Uw
 md
 md
@@ -4316,7 +4295,7 @@ tJ
 LE
 fl
 nv
-Zx
+tJ
 tJ
 tJ
 tJ
@@ -4418,7 +4397,7 @@ JR
 yA
 tf
 gT
-Oh
+Fn
 hi
 hi
 hi
@@ -4484,7 +4463,7 @@ JR
 JD
 tf
 gT
-Oh
+Fn
 hi
 hi
 hi
@@ -4550,7 +4529,7 @@ JR
 tH
 tf
 gT
-Oh
+Fn
 hi
 hi
 hi
@@ -4616,7 +4595,7 @@ JR
 tl
 tf
 gT
-Oh
+Fn
 hi
 hi
 hi

@@ -296,11 +296,11 @@
 	icon_state = MAP_SWITCH("shuttle_wall-0", "shuttle_overspace")
 	fixed_underlay = list("space" = TRUE)
 
-/turf/closed/wall/mineral/titanium/interior/copyTurf(turf/copy_to_turf, copy_air = FALSE, flags = null)
+/turf/closed/wall/mineral/titanium/interior/copy_turf_state(turf/copy_to_turf, shuttle_move)
 	. = ..()
 	copy_to_turf.transform = transform
 
-/turf/closed/wall/mineral/titanium/copyTurf(turf/copy_to_turf, copy_air = FALSE, flags = null)
+/turf/closed/wall/mineral/titanium/copy_turf_state(turf/copy_to_turf, shuttle_move)
 	. = ..()
 	copy_to_turf.transform = transform
 
@@ -411,6 +411,6 @@
 /turf/closed/wall/mineral/plastitanium/hulk_recoil(obj/item/bodypart/arm, mob/living/carbon/human/hulkman, damage = 41)
 	return ..()
 
-/turf/closed/wall/mineral/plastitanium/copyTurf(turf/copy_to_turf, copy_air = FALSE, flags = null)
+/turf/closed/wall/mineral/plastitanium/copy_turf_state(turf/copy_to_turf, shuttle_move)
 	. = ..()
 	copy_to_turf.transform = transform

@@ -55,9 +55,14 @@
 
 		var/treatment_distance = isliving(user) && get_dist(src, user) <= CARBON_EXAMINE_EMBEDDING_MAX_DIST
 		for(var/obj/item/embedded as anything in body_part.embedded_objects)
-			if(embedded.get_embed().stealthy_embed)
+			var/datum/embedding/embed = embedded.get_embed()
+			if(embed.stealthy_embed)
 				continue
-			var/harmless = embedded.get_embed().is_harmless()
+			var/custom_text = embed.get_examine_text(user)
+			if(custom_text)
+				. += custom_text
+				continue
+			var/harmless = embed.is_harmless()
 			var/stuck_wordage = harmless ? "застревает" : "впивается"
 			var/embed_line = "\a [embedded]"
 			if (treatment_distance)

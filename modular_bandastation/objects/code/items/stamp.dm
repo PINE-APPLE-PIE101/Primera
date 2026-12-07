@@ -3,6 +3,12 @@
 	icon_state = "stamp-nanotrasen_representative"
 	dye_color = DYE_YELLOW
 
+/obj/item/stamp/nt_fleet
+	name = "Nanotrasen Fleet rubber stamp"
+	desc = "Этой печатью офицеры флота Нанотрейзен заверяют приказы и донесения."
+	icon_state = "stamp-nt_fleet"
+	dye_color = DYE_BLUE
+
 /obj/item/stamp/magistrate
 	name = "Magistrate's rubber stamp"
 	icon_state = "stamp-magistrate"

@@ -230,6 +230,42 @@
 			contract.cancel_unavailable_target()
 	return TRUE
 
+/// Field scanners are issued with the contract. A replacement body can still use the original machines.
+/datum/antagonist/ninja/proc/issue_scanner_kits(mob/living/carbon/human/operative)
+	if(locate(/datum/objective/ninja_mindscan) in objectives)
+		operative.put_in_hands(new /obj/item/ninja_scanner_kit/memory(operative.drop_location()))
+	if(locate(/datum/objective/ninja_blood) in objectives)
+		operative.put_in_hands(new /obj/item/ninja_scanner_kit/blood(operative.drop_location()))
+		// The consumables belong to the contract. Redeploying a machine or cloning the operative cannot issue them again.
+		operative.put_in_hands(new /obj/item/storage/box/syringes(operative.drop_location()))
+
+/obj/item/ninja_scanner_kit
+	abstract_type = /obj/item/ninja_scanner_kit
+	desc = "Складной прибор клана Паука. Для установки встаньте лицом к свободному месту и активируйте комплект в руке."
+	icon = 'icons/obj/storage/medkit.dmi'
+	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/equipment/medical_righthand.dmi'
+	w_class = WEIGHT_CLASS_SMALL
+	/// Machine assembled when the operative unfolds the kit.
+	var/scanner_type
+
+/obj/item/ninja_scanner_kit/Initialize(mapload)
+	. = ..()
+	if(scanner_type)
+		AddComponent(/datum/component/deployable, deploy_time = 3 SECONDS, thing_to_be_deployed = scanner_type, direction_setting = FALSE)
+
+/obj/item/ninja_scanner_kit/memory
+	name = "комплект сканера памяти"
+	icon_state = "medkit_surgery"
+	inhand_icon_state = "medkit-surgical"
+	scanner_type = /obj/machinery/ninja_mind_scanner
+
+/obj/item/ninja_scanner_kit/blood
+	name = "комплект анализатора крови"
+	icon_state = "medkit_brute"
+	inhand_icon_state = "medkit-brute"
+	scanner_type = /obj/machinery/ninja_blood_scanner
+
 /// Prefer a crew member who is already the target of an assassination contract.
 /datum/objective/protect/ninja/find_target(dupe_search_range, list/blacklist)
 	var/list/priority = list()
@@ -340,7 +376,7 @@
 		to_chat(operative, span_notice("Анализатор обновил костюм. При включённом питании он прерывает попытку подчинения ценой повреждения мозга."))
 
 /datum/objective/ninja_blood/update_explanation_text()
-	explanation_text = "Доставьте чистую кровь вампиров в анализатор лаборатории клана. Требуемое число разных доноров — [target_amount]."
+	explanation_text = "Разверните выданный анализатор крови на станции. Поместите в него чистую кровь вампиров из шприцев или лабораторных стаканов. Требуемое число разных доноров — [target_amount]."
 
 /datum/objective/ninja_mindscan
 	/// Job titles given to the operative as leads.
@@ -372,7 +408,7 @@
 	var/list/hints = list()
 	for(var/role in roles)
 		hints += job_title_ru(role)
-	explanation_text = "Извлеките сведения из памяти сотрудника. Клан сузил круг поиска до следующих профессий — [hints.Join(", ")]. Доставляйте людей этих профессий живыми к сканеру памяти в лаборатории. Найдите информатора либо соберите [target_amount] [declension_ru(target_amount, "отчёт", "отчёта", "отчётов")] от разных сотрудников."
+	explanation_text = "Разверните выданный сканер памяти на станции. Клан сузил круг поиска до следующих профессий — [hints.Join(", ")]. Доставляйте сотрудников этих профессий к сканеру живыми. Найдите информатора либо соберите [target_amount] [declension_ru(target_amount, "отчёт", "отчёта", "отчётов")] от разных сотрудников."
 
 #undef NINJA_CONTRACT_GENERIC
 #undef NINJA_CONTRACT_PROTECTOR
